@@ -1,0 +1,339 @@
+{
+  "url": "https://www.corepoweryoga.com/yoga-schedules/studio",
+  "title": "CorePower Yoga | Yoga Studios Near You | Yoga Classes Near You",
+  "description": "Book a class at a CorePower Yoga studio near you. With over 200 studios across the US, it's easy to find a convenient location nearby. ",
+  "ogTitle": "CorePower Yoga | Yoga Studios Near You | Yoga Classes Near You",
+  "h1": "Class Schedule",
+  "h1Font": "Poppins, sans-serif",
+  "bodyFont": "Poppins, sans-serif",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(27, 27, 27)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(242, 242, 242) (15%)",
+    "rgb(255, 255, 255) (11%)",
+    "rgb(255, 132, 4) (7%)",
+    "rgb(0, 0, 0) (3%)",
+    "rgb(27, 27, 27) (1%)",
+    "rgb(224, 224, 224) (0%)"
+  ],
+  "textByArea": [
+    "rgb(27, 27, 27) (671%)",
+    "rgb(255, 255, 255) (145%)",
+    "rgb(0, 0, 0) (2%)",
+    "rgb(158, 158, 158) (2%)",
+    "rgb(15, 111, 163) (1%)",
+    "rgb(35, 185, 123) (0%)"
+  ],
+  "heroText": [
+    {
+      "t": "Class Schedule",
+      "size": 40,
+      "y": 216
+    },
+    {
+      "t": "Find a studio by searching studio name, city or zipcode",
+      "size": 32,
+      "y": 479
+    },
+    {
+      "t": "All Studios",
+      "size": 32,
+      "y": 824
+    },
+    {
+      "t": "Arizona",
+      "size": 24,
+      "y": 894
+    },
+    {
+      "t": "Hawaii",
+      "size": 24,
+      "y": 894
+    },
+    {
+      "t": "CorePower Yoga offers a wide range of yoga classes throughout the day, for all levels, from beginner to advanced. To book a yoga class, brow",
+      "size": 18,
+      "y": 272
+    },
+    {
+      "t": "Studio",
+      "size": 18,
+      "y": 400
+    },
+    {
+      "t": "Live",
+      "size": 18,
+      "y": 400
+    },
+    {
+      "t": "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and ta",
+      "size": 16,
+      "y": 813
+    },
+    {
+      "t": "Privacy Policy",
+      "size": 16,
+      "y": 832
+    },
+    {
+      "t": "Accept",
+      "size": 16,
+      "y": 796
+    },
+    {
+      "t": "Deny Non-Essential",
+      "size": 16,
+      "y": 838
+    },
+    {
+      "t": "20 mi.",
+      "size": 16,
+      "y": 589
+    },
+    {
+      "t": "BOOK",
+      "size": 15,
+      "y": 96
+    }
+  ],
+  "ctas": [
+    {
+      "t": "Privacy Policy",
+      "href": "https://www.corepoweryoga.com/content/privacy-policy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(35, 185, 123)",
+      "y": 832
+    },
+    {
+      "t": "Accept",
+      "href": "",
+      "bg": "rgb(255, 132, 4)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 796
+    },
+    {
+      "t": "Deny Non-Essential",
+      "href": "",
+      "bg": "rgb(255, 132, 4)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 838
+    },
+    {
+      "t": "Unlock early access",
+      "href": "/content/sweepstakes",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "Learn more",
+      "href": "/content/new-studio-openings",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "CorePower Shop",
+      "href": "https://shop.corepoweryoga.com/",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Gift Cards",
+      "href": "/content/gift-cards",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Start My Free Week",
+      "href": "/yoga-schedules/studio#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "BOOK",
+      "href": "/yoga-schedules",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BUY",
+      "href": "/content/buy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "STUDIOS",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "LEARN",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "/content/yoga-teacher-training",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BOOK A CLASS",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 87
+    },
+    {
+      "t": "Studio",
+      "href": "/yoga-schedules/studio",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 400
+    },
+    {
+      "t": "Live",
+      "href": "/yoga-schedules/live",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(158, 158, 158)",
+      "y": 400
+    }
+  ],
+  "nav": [
+    {
+      "t": "BOOK",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "BUY",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "STUDIOS",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "LEARN",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "https://www.corepoweryoga.com/content/yoga-teacher-training"
+    },
+    {
+      "t": "Studio",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio"
+    },
+    {
+      "t": "Live",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/live"
+    }
+  ],
+  "links": [
+    {
+      "t": "New studios opening! Sign up early to lock-in 25% off member",
+      "href": "https://www.corepoweryoga.com/content/new-studio-openings"
+    },
+    {
+      "t": "Start My Free Week",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio#"
+    },
+    {
+      "t": "Book",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "Studio Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio"
+    },
+    {
+      "t": "Live Stream Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/live"
+    },
+    {
+      "t": "View All",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes"
+    },
+    {
+      "t": "CorePower 1",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-1/studio"
+    },
+    {
+      "t": "CorePower 2",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-2/studio"
+    },
+    {
+      "t": "Yoga Sculpt",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/yoga-sculpt/studio"
+    },
+    {
+      "t": "CorePower Strength X",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-strength-x/studio"
+    },
+    {
+      "t": "Hot Power Fusion",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/hot-power-fusion/studio"
+    },
+    {
+      "t": "CoreRestore",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corerestore/studio"
+    },
+    {
+      "t": "Memberships & Class Packs",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "Discounted First Month",
+      "href": "https://www.corepoweryoga.com/content/membership-offers"
+    },
+    {
+      "t": "Verify & Save",
+      "href": "https://www.corepoweryoga.com/content/special-pricing-eligible-groups-overview"
+    },
+    {
+      "t": "Studios",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "In-Studio Experience",
+      "href": "https://www.corepoweryoga.com/content/our-studios"
+    },
+    {
+      "t": "Find a Teacher",
+      "href": "https://www.corepoweryoga.com/content/teachers"
+    },
+    {
+      "t": "Free Week",
+      "href": "https://www.corepoweryoga.com/content/new-student-offers"
+    },
+    {
+      "t": "First-Timers",
+      "href": "https://www.corepoweryoga.com/content/first-timers-studio"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/CorePowerYoga"
+    },
+    {
+      "t": "Android App",
+      "href": "https://play.google.com/store/apps/details?id=com.corepowerschedule"
+    }
+  ],
+  "headings": [],
+  "bodyText": "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and targeted advertising. Privacy Policy Accept Deny Non-Essential Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access CorePower Shop Gift Cards Start My Free Week BOOK BUY STUDIOS LEARN TEACHER TRAINING BOOK A CLASS Class Schedule CorePower Yoga offers a wide range of yoga classes throughout the day, for all levels, from beginner to advanced. To book a yoga class, browse the full class schedule and find a yoga class by time, class format, studio and teacher. Studio Live Find a studio by searching studio name, city or zipcode 20 mi. Studio Temporary Closed New Studio Coming Soon All Studios Arizona PHOENIX YOGA STUDIOS Central Phoenix Chandler North Scottsdale Old Town Scottsdale Paradise Valley Tempe/ASU California SAN DIEGO YOGA STUDIOS 4S Commons Clairemont Mesa Del Mar - Flower Hill Del Mar Highlands Encinitas Hillcrest La Costa La Mesa Little Italy Mission Valley North Park Pacific Beach Point Loma Poway UTC/La Jolla EAST BAY YOGA STUDIOS Berkeley West Blackhawk Grand Lake Rockridge Walnut Creek LOS ANGELES YOGA STUDIOS Beverly Grove Culver City Downtown LA Encino Hermosa Beach Hollywood La Cañada Manhattan Beach Marina del Rey Pasadena San Vicente Santa Monica - 2nd Street Sherman Oaks Studio City The Circle - Long Beach Torrance USC Village Westwood Wilshire ORANGE COUNTY YOGA STUDIOS Brea Costa Mesa Fashion Island Huntington Beach Mission Viejo Tustin Woodbridge SOUTH BAY YOGA STUDIOS Campbell Downtown San Jose Golden Triangle Santa Clara Square Winchester SAN FRANCISCO YOGA STUDIOS Cow Hollow Duboce Fremont Street Mission Bay NoPa Nob Hill The Marina SACRAMENTO YOGA STUDIOS Fair Oaks SANTA BARBARA YOGA STUDIOS Goleta La Cumbre State Street - Santa Barbara Thousand Oaks Ventura Westlake Village PENINSULA YOGA STUDIOS Palo Alto - Town & Country Redwood City San Mateo Colorado DENVER YOGA STUDIOS Aurora Belmar Broadway Central Park Cherry Creek Cherry Hills Colorado Boulevard DTC Grant Highlands Highlands Ranch Ken Caryl Littleton LoDo LoHi Park Meadows Parker RiNo Tennyson BOULDER YOGA STUDIOS Boulder on the Hill Broomfield East Broomfield Flatirons Louisville North Boulder South Boulder Westminster FORT COLLINS YOGA STUDIOS Fort Collins COLORADO SPRINGS YOGA STUDIOS Garden of the Gods Nevada District of Columbia GREATER DC YOGA STUDIOS Adams Morgan CityCenterDC Dupont Circle Georgetown Glover Park H Street Shaw Tenleytown Florida MIAMI YOGA STUDIOS Brickell Coral Gables Midtown Miami Georgia ATLANTA YOGA STUDIOS Atlanta Midtown Buckhead North Druid Hills Ponce City Market Sandy Springs Plaza Hawaii HONOLULU YOGA STUDIOS Kahala Kailua Kapolei Ward Illinois CHICAGO YOGA STUDIOS Arlington Heights Bucktown Deerfield Elmhurst Glenview Gold Coast Hinsdale La Grange Lakeview Lincoln Park Naperville South Oak Park/River Forest Old Orchard Old Town Park Ridge River North Roscoe Village Sauganash South Loop Streeterville The Loop Uptown Chicago West Loop Winnetka Massachusetts BOSTON YOGA STUDIOS Back Bay Charlestown Comm Ave Downtown Crossing Fenway Fresh Pond Ink Block Kendall Square Medford Newton Seaport Southie Maryland GREATER DC YOGA STUDIOS Bethesda Rockville BALTIMORE YOGA STUDIOS Brewers Hill Federal Hill Rotunda Minnesota TWIN CITIES YOGA STUDIOS Apple Valley Downtown Minneapolis Eden Prairie Edina Grand Avenue/St Paul Highland Park Maple Grove Minnetonka Northeast Minneapolis Rosedale St. Louis Park Woodbury Missouri KANSAS CITY YOGA STUDIOS Country Club Plaza North Carolina RALEIGH YOGA STUDIOS Cary Chapel Hill North Raleigh Village District CHARLOTTE YOGA STUDIOS Charlotte Midtown Park Road South End Waverly New Jersey NEW JERSEY YOGA STUDIOS Hoboken New York NEW YORK CITY YOGA STUDIOS Bryant Park Downtown Brooklyn East Village Flatiron Gramercy Long Island City Midtown East NoHo NoMad Park Slope Rock Center The Village Tribeca UES - 85th and Lex UWS/70th and Broadway Williamsburg LONG ISLAND YOGA STUDIOS Huntington Roslyn Ohio COLUMBUS YOGA STUDIOS Short North Upper Arlington Oregon PORTLAND YOGA STUDIOS Bridgeport Village Northwest Portland Southeast Portland Pennsylvania PHILADELPHIA YOGA STUDIOS Ardmore Northern Liberties Walnut Street South Carolina CHARLESTON YOGA STUDIOS Mount Pleasant Tennessee NASHVILLE YOGA STUDIOS Brentwood Green Hills The Gulch Texas DALLAS/FORT WORTH YOGA STUDIOS Camp Bowie Henderson Mockingbird Preston Forest Preston Hollow Southlake Victory Park West Village-Dallas WestBend AUSTIN YOGA STUDIOS Cedar Park Monarch Mueller South Lamar Triangle Utah SALT LAKE CITY YOGA STUDIOS Cottonwood Heights Foothill Highlands SLC Trolley Square Virginia GREATER DC YOGA STUDIOS Ballston Clarendon Fairfax Corner Falls Church McLean Merrifield Pentagon City Washington SEATTLE YOGA STUDIOS Ballard Bellevue Belltown Capitol Hill Queen Anne University District Stay Connected Email Address Zip Phone Number By submitting this form, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from CorePower Yoga, LLC at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Msg frequency varies. Msg & data rates may apply. View Terms & Privacy. SUBSCRIBE FOR STUDENTS Memberships CorePower Shop Gift Cards Verify & Save HELP Help Center Contact Us COREPOWER About Us Careers Our Team Our Teachers #POWERTOGETHER iPhone App Android App ©2026 CorePower Yoga Terms of UsePrivacy PolicyCookie PolicyCalifornia PrivacyAccessibilityGift Card Terms & ConditionsPr",
+  "status": 200,
+  "pageHeight": 9681,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/corepower-04-schedule.png"
+}

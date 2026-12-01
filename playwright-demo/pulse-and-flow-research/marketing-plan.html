@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse &amp; Flow — Marketing Action Plan</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#111a2c;--muted:#5b6475;--line:#e4dfd6;--pulse:#5a3df0;--flow:#0f9d8c;--soft:#efeafd;--softflow:#e2f5f2;--warn:#8a5200;--warnbg:#fff2d9;--bad:#b3261e;--badbg:#fde8e6;--ok:#177a45;--okbg:#e4f3ea;--info:#44506a;--infobg:#e9edf5;--li:#0a66c2;--ig:#c2307a}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1118;--card:#151b26;--ink:#e9edf5;--muted:#9aa5b8;--line:#273044;--pulse:#9a88ff;--flow:#3fd1bf;--soft:#201c3d;--softflow:#10302d;--warn:#f1c35a;--warnbg:#2c2410;--bad:#ff8a80;--badbg:#321513;--ok:#5fd394;--okbg:#12281d;--info:#a9b4c6;--infobg:#202633;--li:#6aaeea;--ig:#f080b8}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:var(--pulse)}code{background:var(--infobg);padding:1px 5px;border-radius:4px;font-size:.92em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 80px}
+.hero{padding:44px 0 18px;position:relative}.hero::before{content:"";display:block;height:6px;width:140px;border-radius:6px;background:linear-gradient(90deg,var(--pulse),var(--flow));margin-bottom:22px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 8px;letter-spacing:-.02em}.hero .tag{font-size:clamp(18px,2.4vw,24px);margin:0;font-weight:600;background:linear-gradient(90deg,var(--pulse),var(--flow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .meta{margin:12px 0 0;color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:20;display:flex;gap:2px;overflow-x:auto;padding:8px 0;margin:10px 0 0;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}nav.toc a{flex:none;padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}nav.toc a:hover{background:var(--card);color:var(--ink)}
+section{margin:52px 0}h2{font-size:28px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:50%;background:var(--pulse);color:#fff;font-size:16px;vertical-align:3px}
+.lede{color:var(--muted);margin:0 0 20px;max-width:760px}h3{font-size:19px;margin:0 0 6px}h4{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.read{border-left:5px solid var(--pulse)}.read h2{font-size:21px}.read ul{margin:8px 0 0;padding-left:20px}.read li{margin:6px 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.ok{color:var(--ok);background:var(--okbg)}.badge.warn{color:var(--warn);background:var(--warnbg)}.badge.bad{color:var(--bad);background:var(--badbg)}.badge.info{color:var(--info);background:var(--infobg)}
+.statement{font-size:clamp(18px,2.2vw,22px);line-height:1.5;background:linear-gradient(135deg,var(--soft),var(--softflow));border-radius:16px;padding:24px 28px;margin:0 0 22px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 26px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.pillar b{display:block;font-size:20px;margin-bottom:4px}.pillar:nth-child(1) b{color:var(--pulse)}.pillar:nth-child(2) b{color:var(--flow)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+svg.map{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+svg.map .q{fill:var(--bg);stroke:var(--line)}svg.map .q.us{fill:var(--soft)}svg.map .frame{stroke:var(--line);stroke-width:1.5}
+svg.map text{fill:var(--ink);font:13px system-ui,sans-serif}svg.map .us{font-weight:700;fill:var(--pulse)}svg.map .axis{fill:var(--muted);font-size:12.5px;letter-spacing:.04em}svg.map .tick{fill:var(--muted);font-size:11px}svg.map .corner{fill:var(--pulse);font-size:12px;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.vs{display:grid;gap:12px}.vsrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:6px 22px}
+.vsrow .who{font-weight:700}.vsrow h4{margin:0 0 3px}.vsrow p{margin:0;font-size:15px}.vsrow .line{font-weight:600;color:var(--pulse)}
+@media (max-width:900px){.vsrow{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}.rules ul{margin:6px 0 0;padding-left:20px}.rules li{margin:4px 0}
+.rules .do h4{color:var(--ok)}.rules .dont h4{color:var(--bad)}
+/* calendar */
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;align-items:center}.filter span{color:var(--muted);font-size:14px}
+.filter button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week{margin:26px 0}.week h3{font-size:21px}.goal{margin:0 0 10px;color:var(--muted)}
+table.cal{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+table.cal th{background:var(--bg);text-align:left;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:1px solid var(--line)}
+table.cal td{padding:12px;vertical-align:top;border-bottom:1px solid var(--line)}table.cal tr:last-child td{border-bottom:0}
+table.cal td:nth-child(1){white-space:nowrap;width:86px;color:var(--muted)}table.cal td:nth-child(2){width:128px}table.cal td:nth-child(3){width:21%}
+.dn{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--infobg);color:var(--ink);font-size:12px;font-weight:700;margin-right:3px}
+.pf{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}.pf.LI{background:var(--li)}.pf.IG{background:var(--ig)}.fmt{font-size:12.5px;color:var(--muted);margin-top:4px}
+.cal-wrap[data-filter=IG] tr[data-p=LI],.cal-wrap[data-filter=LI] tr[data-p=IG]{display:none}
+@media (max-width:820px){table.cal thead{display:none}table.cal,table.cal tbody,table.cal tr,table.cal td{display:block;width:auto!important}table.cal tr{padding:12px 14px;border-bottom:1px solid var(--line)}table.cal td{border:0;padding:4px 0}table.cal td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}table.cal td:nth-child(1)::before{display:none}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+/* landing page */
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 24px}
+.order div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pulse);border-radius:10px;padding:10px 12px;font-size:13.5px}.order b{display:block;font-size:15px}.order small{color:var(--muted)}.order div:nth-child(n+4){border-top-color:var(--flow)}
+.imp{display:grid;gap:14px;counter-reset:i;padding:0;list-style:none;margin:0}
+.imp>li{counter-increment:i;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px 16px 68px}
+.imp>li::before{content:counter(i);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:50%;background:var(--pulse);color:#fff;display:grid;place-items:center;font-weight:700}
+.imp h3{margin:0 0 8px}.lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 3px}.imp ul{margin:0;padding-left:20px}.imp li li{margin:3px 0}.imp p{margin:0}
+.acq{display:grid;gap:16px}.acqc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}.acqc h3{display:flex;gap:10px;align-items:baseline}.acqc h3 .k{color:var(--flow);font-weight:800}
+.acqc dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;margin:12px 0 0}.acqc dt{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.acqc dd{margin:2px 0 0;font-size:14.5px}
+.pill{display:inline-block;margin-top:8px;font-size:13px;color:var(--muted)}
+/* quick wins */
+.qw{display:grid;gap:16px}.qwc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;border-top:4px solid var(--flow)}.qwc header{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}.qwc header .time{margin-left:auto;color:var(--muted);font-size:14px}
+.qwc label{display:flex;gap:10px;align-items:flex-start;margin:7px 0;cursor:pointer}.qwc input{margin-top:5px;width:17px;height:17px;accent-color:var(--flow);flex:none}
+.copy{background:var(--infobg);border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:10px}
+/* competitors */
+.brand{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}.brand>header{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.brand>header h3{font-size:22px;margin:0}.site{margin-left:auto;font-size:13px;color:var(--muted)}
+.swatches{display:flex;gap:6px;margin:12px 0 2px}.sw{width:30px;height:30px;border-radius:8px;border:1px solid var(--line)}
+dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 24px;margin:14px 0}dl.facts dt{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}dl.facts dd{margin:2px 0 0;font-size:14.5px}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 28px}.twocol p{margin:0;font-size:15px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}figure.shot{margin:0}.frame{height:300px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+figure.shot a{text-decoration:none}figcaption{font-size:13px;margin-top:6px;display:flex;flex-direction:column;gap:1px}figcaption span{color:var(--muted);font-size:12px}
+.cmp{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}.cmp th,.cmp td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}.cmp tr:last-child>*{border-bottom:0}.cmp tbody th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);width:120px}
+.kpi{display:grid;gap:8px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.kpi b{display:block}.kpi span{color:var(--muted);font-size:14.5px}
+.risk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 16px;margin:8px 0}.risk b{display:block}.risk span{font-size:14.5px;color:var(--muted)}
+footer{margin-top:60px;color:var(--muted);font-size:13px}
+@media print{nav.toc,.filter{display:none}body{background:#fff}section{break-inside:avoid-page}.frame{height:auto;max-height:260px}}
+</style></head>
+<body><div class="wrap">
+
+<header class="hero">
+  <h1>Pulse &amp; Flow Studio — Marketing Action Plan</h1>
+  <p class="tag">Strength meets stillness.</p>
+  <p class="meta">Austin, TX · Prepared 2026-11-17 · Built on the competitor research of Barry's, CorePower Yoga and Orangetheory (Pure Barre was blocked)</p>
+</header>
+<nav class="toc" aria-label="Sections"><a href="#read">Read first</a><a href="#positioning">1 · Positioning</a><a href="#content">2 · Content calendar</a><a href="#website">3 · Website</a><a href="#acquisition">4 · Acquisition</a><a href="#quick">5 · Quick wins</a><a href="#evidence">6 · Competitor evidence</a><a href="#measure">7 · Measure &amp; risks</a></nav>
+
+<section id="read" class="box read">
+  <h2>Read this first</h2>
+  <ul>
+    <li><strong>What this is based on.</strong> Live captures of <strong>Barry's</strong> and <strong>CorePower Yoga</strong> (full), <strong>Orangetheory</strong> (homepage and memberships page), and a blocked attempt at <strong>Pure Barre</strong>. Section 6 shows the screenshots and the notes.</li>
+    <li><strong>Pure Barre was not observed.</strong> Its site returned Cloudflare's "you have been blocked" page to the automated browser, so I didn't try to get around it. Anything about Pure Barre here is marked as from search results, and unverified.</li>
+    <li><strong>Fill the [brackets].</strong> I don't know your class length, prices, opening date or offer, and I haven't made them up. Every bracket is a decision for you.</li>
+    <li><strong>"The only studio in Austin" is unverified.</strong> See Section 7 for a safer line until you've checked the market.</li>
+  </ul>
+</section>
+
+
+<section id="positioning">
+  <h2><span class="n">1</span>Brand positioning</h2>
+  <p class="lede">What makes Pulse &amp; Flow different in the Austin market, and how to say it against each competitor.</p>
+  <div class="statement"><strong>Positioning statement.</strong> For busy Austin professionals (25–45) who want a hard workout <em>and</em> the recovery to keep doing it, Pulse &amp; Flow is the HIIT studio where <strong>every class ends in a yoga recovery</strong>. Unlike intensity-only studios that send you home wired and sore, or yoga studios where the hard part is optional, we make restoring part of the workout.</div>
+  <div class="grid2">
+    <div>
+      <h3>Your unique angle: the finish is the feature</h3>
+      <p>Every competitor I captured sells the <em>workout</em>: the burn, the data, the yoga. None sells the <em>whole session</em>. Barry&#39;s and Orangetheory showed no recovery offer on the pages captured; CorePower offers recovery as a separate class. That open corner is yours.</p>
+      <p><strong>Keep the tagline, add a plain descriptor.</strong> &quot;Strength meets stillness&quot; is memorable but abstract. Pair it everywhere with the functional line: <strong>&quot;HIIT with a yoga recovery, every class.&quot;</strong> That also helps people searching for exactly that.</p>
+      <p><strong>Suggested look (a direction, not a rule).</strong> Barry&#39;s is black and red; Orangetheory and CorePower are orange. A violet for <em>Pulse</em> and a teal for <em>Flow</em> sits apart from all three, and it is the palette this page uses.</p>
+    </div>
+    <div><svg viewBox="0 0 620 410" role="img" aria-label="Positioning map: workout intensity versus recovery built into the class" class="map">
+    <rect x="70" y="30" width="250" height="160" class="q"/>
+    <rect x="320" y="30" width="250" height="160" class="q us"/>
+    <rect x="70" y="190" width="250" height="160" class="q"/>
+    <rect x="320" y="190" width="250" height="160" class="q"/>
+    <rect x="70" y="30" width="500" height="320" fill="none" class="frame"/>
+    <text x="320" y="392" text-anchor="middle" class="axis">Recovery built into the class →</text>
+    <text x="70" y="372" text-anchor="start" class="tick">none</text><text x="570" y="372" text-anchor="end" class="tick">every class</text>
+    <text transform="translate(18 190) rotate(-90)" text-anchor="middle" class="axis">Workout intensity →</text>
+    <text x="62" y="350" text-anchor="end" class="tick">gentle</text><text x="62" y="40" text-anchor="end" class="tick">intense</text>
+    <text x="562" y="50" text-anchor="end" class="corner">The open corner</text>
+    <g><circle cx="130" cy="62" r="8" fill="var(--muted)" stroke="var(--muted)" stroke-width="2" />
+      <text x="146" y="67" text-anchor="start" class="">Barry&#39;s</text></g><g><circle cx="150" cy="100.39999999999998" r="8" fill="var(--muted)" stroke="var(--muted)" stroke-width="2" />
+      <text x="166" y="105.39999999999998" text-anchor="start" class="">Orangetheory</text></g><g><circle cx="270" cy="174" r="8" fill="var(--muted)" stroke="var(--muted)" stroke-width="2" />
+      <text x="286" y="179" text-anchor="start" class="">CorePower</text></g><g><circle cx="210" cy="254" r="8" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="226" y="259" text-anchor="start" class="">Pure Barre ?</text></g><g><circle cx="520" cy="87.60000000000002" r="11" fill="var(--pulse)" stroke="var(--pulse)" stroke-width="2" />
+      <text x="501" y="92.60000000000002" text-anchor="end" class="us">Pulse &amp; Flow</text></g></svg><p class="note">Placement is my judgment from the pages captured. Pure Barre (dashed) is unverified.</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">Three message pillars</h3>
+  <div class="pillars"><div class="pillar"><b>Push hard</b>Real, coached HIIT. Intense, not intimidating: every move has an option.</div><div class="pillar"><b>Restore fully</b>Every class ends in a yoga recovery. It is part of the workout, not an add-on you skip.</div><div class="pillar"><b>Fit a busy week</b>One booking, one price, one place. Book in two taps. <em>(Add your real class length and times: [__ min].)</em></div></div>
+
+  <h3>How to talk about each competitor</h3>
+  <div class="vs"><div class="vsrow"><div class="who">Barry&#39;s</div><div><h4>What they own</h4><p>Intensity and the experience: &quot;The Red Room&quot;, &quot;the best workout in the world&quot;, premium amenities. Nothing on the pages captured about recovery.</p></div><div><h4>Our counter-position</h4><p>Don&#39;t out-swagger them. Compete on the part they don&#39;t offer: <strong>the finish</strong>. Intensity people still have to get up for work tomorrow.</p></div><div><h4>Message line</h4><p class="line">Love the burn? Finish like you mean it.</p></div></div><div class="vsrow"><div class="who">Orangetheory</div><div><h4>What they own</h4><p>Data and risk-reversal: heart-rate-based intervals, a free first class, a 30-day money-back guarantee, a Newsweek Readers&#39; Choice badge. Recovery isn&#39;t part of the pitch on the pages captured.</p></div><div><h4>Our counter-position</h4><p>Meet the guarantee, don&#39;t fight it, and answer the unspoken worry of busy people: <em>can I keep this up?</em> Recovery is what makes the schedule sustainable.</p></div><div><h4>Message line</h4><p class="line">Train hard. Come back Thursday.</p></div></div><div class="vsrow"><div class="who">CorePower Yoga <em>(the yoga-side competitor; not in your list)</em></div><div><h4>What they own</h4><p>Yoga with a strength edge, a free week, intensity and heat sliders, and a separate recovery class (CoreRestore). Yoga Sculpt is cardio + weights inside a yoga room.</p></div><div><h4>Our counter-position</h4><p>You are the <em>HIIT</em> studio that takes recovery seriously, not a yoga studio that adds weights. Lead with real intervals, then the stillness.</p></div><div><h4>Message line</h4><p class="line">Real intervals. Real stillness.</p></div></div><div class="vsrow"><div class="who">Pure Barre</div><div><h4>What they own</h4><p><strong>Not observed</strong> — its site blocked the automated browser. Search results show a free intro class and Austin studios in Eastside, Southwest Austin, Domain, Westlake and Cedar Park.</p></div><div><h4>Our counter-position</h4><p>Treat it as a low-impact, boutique alternative until you&#39;ve looked at it yourself. Your contrast is higher intensity, plus a calm finish.</p></div><div><h4>Message line</h4><p class="line">Hold off on a Pure Barre-specific line until you&#39;ve seen the site.</p></div></div></div>
+  <p>Don&#39;t name competitors in public marketing. Use the contrast in your own words and let people connect it themselves.</p>
+
+  <div class="rules">
+    <div class="box do"><h4>Voice: do</h4><ul class=""><li>Calm confidence: &quot;intense, not intimidating&quot;.</li><li>Plain words: &quot;Push hard. Restore fully.&quot;</li><li>Austin specifics: heat, trails, live music, long workdays.</li></ul></div>
+    <div class="box dont"><h4>Voice: don't</h4><ul class=""><li>&quot;No pain, no gain&quot; or hustle-culture swagger (Barry&#39;s owns that).</li><li>Medical or weight-loss promises.</li><li>Unproven superlatives (&quot;the only&quot;, &quot;the best&quot;) until checked.</li></ul></div>
+    <div class="box"><h4>Austin angles to reuse</h4><ul class=""><li>Summer heat and recovery.</li><li>Lady Bird Lake and trail runners.</li><li>Desk-bound tech and startup schedules.</li><li>Late nights after live music, early mornings after.</li></ul></div>
+  </div>
+</section>
+
+<section id="content">
+  <h2><span class="n">2</span>4-week content calendar</h2>
+  <p class="lede">28 posts, one per day. <strong>LinkedIn</strong> on Mon, Tue and Thu (busy professionals, weekday); <strong>Instagram</strong> on Wed, Fri, Sat and Sun. Shift the weeks so <strong>Week 4 lands on your opening week</strong>. If you meant one post per day <em>on each</em> platform, any Instagram idea adapts to a LinkedIn text post and vice versa; I can expand it into both.</p>
+  <div class="cal-wrap" id="cal" data-filter="all">
+    <div class="filter" role="group" aria-label="Filter by platform"><span>Show:</span><button type="button" data-f="all" aria-pressed="true">All 28</button><button type="button" data-f="LI" aria-pressed="false">LinkedIn</button><button type="button" data-f="IG" aria-pressed="false">Instagram</button></div>
+    <div class="week"><h3>Week 1 — Meet Pulse &amp; Flow</h3><p class="goal"><strong>Goal:</strong> Introduce the idea and start the waitlist.</p>
+    <table class="cal"><thead><tr><th>Day</th><th>Platform</th><th>Topic</th><th>Angle</th><th>Suggested visual</th></tr></thead><tbody>
+    <tr data-p="LI">
+      <td data-label="Day"><span class="dn">1</span> Mon</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Text post + photo</div></td>
+      <td data-label="Topic"><strong>Why I&#39;m opening a studio in Austin</strong></td>
+      <td data-label="Angle">Founder story: a brutal workout, then going home stiff and wired. &quot;I wanted the part after the workout to be part of the workout.&quot; Ends with the tagline.</td>
+      <td data-label="Suggested visual">Founder in the empty studio (build-out stage), tagline as a text overlay.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">2</span> Tue</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Native poll</div></td>
+      <td data-label="Topic"><strong>How do you recover after a hard workout?</strong></td>
+      <td data-label="Angle">Options: Nothing / Stretch at home / Yoga / Skip the next session. Free market research; the results become a post in Week 3.</td>
+      <td data-label="Suggested visual">None needed (native poll). Pin a comment with the studio link.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">3</span> Wed</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel, 15 sec</div></td>
+      <td data-label="Topic"><strong>Push hard. Restore fully.</strong></td>
+      <td data-label="Angle">Split-screen: 10 seconds of HIIT cuts, then the exhale into slow yoga. The sound drops from a beat to near-silence.</td>
+      <td data-label="Suggested visual">Split-screen reel: burpees / kettlebell on the left, child&#39;s pose in window light on the right.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">4</span> Thu</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Carousel, 5 slides</div></td>
+      <td data-label="Topic"><strong>A realistic week: where recovery fits when you&#39;re busy</strong></td>
+      <td data-label="Angle">A sample 3-session week for a professional with meetings (Mon / Wed / Sat), with recovery built in rather than &quot;when I get to it&quot;.</td>
+      <td data-label="Suggested visual">Carousel styled as a calendar grid, with Pulse and Flow blocks in the brand colors.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">5</span> Fri</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Carousel</div></td>
+      <td data-label="Topic"><strong>What is a Pulse &amp; Flow session?</strong></td>
+      <td data-label="Angle">The two halves explained: <strong>Pulse</strong> (HIIT) then <strong>Flow</strong> (yoga recovery). Use the real timing: [__ min] + [__ min].</td>
+      <td data-label="Suggested visual">Two-part timeline graphic, a clear take on Barry&#39;s &quot;your class, in two parts&quot; idea.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">6</span> Sat</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Story series + question sticker</div></td>
+      <td data-label="Topic"><strong>Studio build-out sneak peek</strong></td>
+      <td data-label="Angle">Behind the scenes, with a question sticker: &quot;What should we call the recovery room?&quot; Invites replies.</td>
+      <td data-label="Suggested visual">Raw phone video of the space, mat and floor samples, a hand-drawn floor plan.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">7</span> Sun</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Photo + caption</div></td>
+      <td data-label="Topic"><strong>Sunday reset</strong></td>
+      <td data-label="Angle">A calm ritual post that introduces the founding-member waitlist (link in bio).</td>
+      <td data-label="Suggested visual">Soft morning light, a rolled mat, water bottle. Text: &quot;Founding members open&quot;.</td></tr>
+    </tbody></table></div><div class="week"><h3>Week 2 — Why recovery is part of the workout</h3><p class="goal"><strong>Goal:</strong> Be useful so people save and share.</p>
+    <table class="cal"><thead><tr><th>Day</th><th>Platform</th><th>Topic</th><th>Angle</th><th>Suggested visual</th></tr></thead><tbody>
+    <tr data-p="LI">
+      <td data-label="Day"><span class="dn">8</span> Mon</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Text post</div></td>
+      <td data-label="Topic"><strong>The recovery nobody schedules</strong></td>
+      <td data-label="Angle">You block time for meetings but not for recovery. Challenge: calendar-block 20 minutes after your next hard session.</td>
+      <td data-label="Suggested visual">Screenshot-style calendar with a &quot;Recovery — 20 min&quot; block.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">9</span> Tue</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Carousel, 5 slides</div></td>
+      <td data-label="Topic"><strong>Three signs you&#39;re training hard but recovering badly</strong></td>
+      <td data-label="Angle">Common signs (stiffness that lingers, restless sleep, dreading the next session) and one small fix each. Add &quot;not medical advice; see a professional for persistent pain&quot;.</td>
+      <td data-label="Suggested visual">Three icon cards with plain, friendly copy.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">10</span> Wed</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel, 60 sec</div></td>
+      <td data-label="Topic"><strong>Desk-to-floor mobility</strong></td>
+      <td data-label="Angle">Three moves for people who sit all day (hip flexor stretch, thoracic twist, hamstring fold). Free, shareable value.</td>
+      <td data-label="Suggested visual">Instructor on a mat in the studio, on-screen captions, a timer ring.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">11</span> Thu</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Text + image</div></td>
+      <td data-label="Topic"><strong>Austin heat and hard workouts: our rules</strong></td>
+      <td data-label="Angle">Practical hot-weather habits (hydrate, avoid midday peaks, cool down, listen to your body) from an Austin studio.</td>
+      <td data-label="Suggested visual">Your own photo of the Austin skyline or trail at sunrise; large temperature number overlay.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">12</span> Fri</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Carousel</div></td>
+      <td data-label="Topic"><strong>A day in the life of a Pulse &amp; Flow member</strong></td>
+      <td data-label="Angle">A realistic day: early session, work, an evening off. Shows where Pulse and Flow fit around a job.</td>
+      <td data-label="Suggested visual">Carousel with an orange/violet &quot;Pulse&quot; half and a teal &quot;Flow&quot; half.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">13</span> Sat</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel</div></td>
+      <td data-label="Topic"><strong>Instructor spotlight #1: why I teach recovery</strong></td>
+      <td data-label="Angle">Person-first: credentials, a short story, their favorite post-class ritual. Builds trust before opening.</td>
+      <td data-label="Suggested visual">Instructor talking to camera in the studio, with B-roll of the space.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">14</span> Sun</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Story quiz</div></td>
+      <td data-label="Topic"><strong>Myth vs fact: &quot;Recovery means doing nothing&quot;</strong></td>
+      <td data-label="Angle">Quick myth-buster: active recovery (breath, mobility, calm) vs. couch-time. Ends with &quot;where do you stand?&quot; quiz sticker.</td>
+      <td data-label="Suggested visual">Bold text-on-photo Story frames with quiz sticker.</td></tr>
+    </tbody></table></div><div class="week"><h3>Week 3 — Proof and people</h3><p class="goal"><strong>Goal:</strong> Turn followers into founding members.</p>
+    <table class="cal"><thead><tr><th>Day</th><th>Platform</th><th>Topic</th><th>Angle</th><th>Suggested visual</th></tr></thead><tbody>
+    <tr data-p="LI">
+      <td data-label="Day"><span class="dn">15</span> Mon</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Text + card</div></td>
+      <td data-label="Topic"><strong>Founding members: the first [N] people in the room</strong></td>
+      <td data-label="Angle">Invite the audience in with the founding-member perk [decide the offer]. A live counter creates honest scarcity.</td>
+      <td data-label="Suggested visual">Simple card: &quot;[__ / __] founding spots taken&quot;.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">16</span> Tue</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Chart image + text</div></td>
+      <td data-label="Topic"><strong>You told us: the recovery poll results</strong></td>
+      <td data-label="Angle">Share the Week 1 poll results and what you&#39;ll do about them. Shows you listen.</td>
+      <td data-label="Suggested visual">Clean bar chart of poll results in the brand colors.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">17</span> Wed</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel</div></td>
+      <td data-label="Topic"><strong>The sound of a class</strong></td>
+      <td data-label="Angle">How the playlist travels from high-energy beats to ambient quiet; nod to Austin live music with local artists [if you use them].</td>
+      <td data-label="Suggested visual">Phone screen-recording of the playlist, studio speakers close-up.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">18</span> Thu</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Carousel, 6 slides</div></td>
+      <td data-label="Topic"><strong>Building a workout habit with back-to-back meetings</strong></td>
+      <td data-label="Angle">Five practical tips: same slot weekly, pre-book, a buddy, recovery as the reward, one-minute minimum.</td>
+      <td data-label="Suggested visual">Checklist-style carousel.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">19</span> Fri</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Carousel</div></td>
+      <td data-label="Topic"><strong>Meet the founding crew</strong></td>
+      <td data-label="Angle">Team intros with each person&#39;s favorite way to recover.</td>
+      <td data-label="Suggested visual">Portraits on mats, one line each.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">20</span> Sat</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel, POV style</div></td>
+      <td data-label="Topic"><strong>First-timer walk-through</strong></td>
+      <td data-label="Angle">From the door to the mat: check-in, lockers, warm-up, intervals, recovery. Takes away the intimidation.</td>
+      <td data-label="Suggested visual">Chest-mounted or POV phone footage with subtitles.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">21</span> Sun</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Photo + Stories</div></td>
+      <td data-label="Topic"><strong>Our Austin recovery route</strong></td>
+      <td data-label="Angle">Shout out 3 partner businesses near the studio (coffee, juice, massage) with permission.</td>
+      <td data-label="Suggested visual">Illustrated mini-map with partner logos.</td></tr>
+    </tbody></table></div><div class="week"><h3>Week 4 — Doors open</h3><p class="goal"><strong>Goal:</strong> Convert attention into first-class bookings.</p>
+    <table class="cal"><thead><tr><th>Day</th><th>Platform</th><th>Topic</th><th>Angle</th><th>Suggested visual</th></tr></thead><tbody>
+    <tr data-p="LI">
+      <td data-label="Day"><span class="dn">22</span> Mon</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Announcement</div></td>
+      <td data-label="Topic"><strong>We&#39;re open: [date]</strong></td>
+      <td data-label="Angle">Thanks, first-week schedule and the founding-member perk. Personal, not corporate.</td>
+      <td data-label="Suggested visual">Photo of the front door/signage with the team.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">23</span> Tue</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Text + schedule image</div></td>
+      <td data-label="Topic"><strong>How to fit it into a work day</strong></td>
+      <td data-label="Angle">Practical: early and lunch-hour options [times], how to book in two taps.</td>
+      <td data-label="Suggested visual">Schedule graphic with Push/Restore meters.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">24</span> Wed</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel</div></td>
+      <td data-label="Topic"><strong>Opening day highlights</strong></td>
+      <td data-label="Angle">Fast cuts of the first class, then the quiet of the first Flow. Faces after Flow tell the story.</td>
+      <td data-label="Suggested visual">Fast-cut reel of the first class and faces after the Flow half.</td></tr><tr data-p="LI">
+      <td data-label="Day"><span class="dn">25</span> Thu</td>
+      <td data-label="Platform"><span class="pf LI">LinkedIn</span><div class="fmt">Carousel</div></td>
+      <td data-label="Topic"><strong>Bring your team: a Friday reset</strong></td>
+      <td data-label="Angle">Offer a team session (small group, flat price [$__]). Starts a workplace route without a corporate sales pitch.</td>
+      <td data-label="Suggested visual">Group on mats, office-casual.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">26</span> Fri</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Reel collage</div></td>
+      <td data-label="Topic"><strong>First-week member reactions</strong></td>
+      <td data-label="Angle">Repost members&#39; tags and short clips with permission. Hashtag: #PushHardRestoreFully.</td>
+      <td data-label="Suggested visual">Collage of member clips with the hashtag.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">27</span> Sat</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Live / Story event</div></td>
+      <td data-label="Topic"><strong>Saturday community Flow: open to all</strong></td>
+      <td data-label="Angle">Open-door recovery session for non-members (see acquisition idea 2). Live Q&amp;A sticker.</td>
+      <td data-label="Suggested visual">Event poster plus a live Q&amp;A.</td></tr><tr data-p="IG">
+      <td data-label="Day"><span class="dn">28</span> Sun</td>
+      <td data-label="Platform"><span class="pf IG">Instagram</span><div class="fmt">Carousel</div></td>
+      <td data-label="Topic"><strong>Your first month: a 3-session plan</strong></td>
+      <td data-label="Angle">A simple plan new members can copy, with a booking link.</td>
+      <td data-label="Suggested visual">Weekly planner graphic: Mon Pulse+Flow, Wed, Sat.</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="tips">
+    <div class="box"><h4>Free production kit</h4><ul class=""><li>A phone and window light are enough.</li><li>Batch-shoot 2 hours once a week.</li><li>Canva (free) for carousels, CapCut for reels.</li></ul></div>
+    <div class="box"><h4>Hashtags and handle</h4><ul class=""><li>#PushHardRestoreFully · #StrengthMeetsStillness</li><li>#ATXFitness · #AustinFitness · #AustinYoga</li><li>Put the waitlist link in both bios.</li></ul></div>
+    <div class="box"><h4>Rules that keep you safe</h4><ul class=""><li>No outcome or medical claims; add &quot;not medical advice&quot; to educational posts.</li><li>Get written permission for member photos and testimonials.</li><li>Reply to every comment within a day, because early replies shape reach.</li></ul></div>
+  </div>
+</section>
+
+<section id="website">
+  <h2><span class="n">3</span>Landing page: 7 improvements</h2>
+  <p class="lede">Based on what the competitors do well and what they miss. Each shows the evidence, then what to build.</p>
+  <h3>Suggested page order</h3>
+  <div class="order"><div><b>1 · Hero</b><small>Promise + offer + one button + a peek at the schedule</small></div><div><b>2 · How a session works</b><small>Pulse → Flow timeline</small></div><div><b>3 · Schedule</b><small>Live, with Push/Restore meters and spots left</small></div><div><b>4 · Prices</b><small>Everything on one screen</small></div><div><b>5 · Proof</b><small>Named Austin members, ratings, partners</small></div><div><b>6 · First-timer FAQ</b><small>&quot;Can I skip the HIIT?&quot; and other worries</small></div><div><b>7 · Find us</b><small>Map, parking, bike and transit, hours</small></div></div>
+  <ol class="imp"><li><h3>Lead with the promise and the offer, above the fold.</h3><span class="lbl">Evidence from the research</span><p>Orangetheory&#39;s hero packs headline, offer, one orange button and a studio finder into one screen. CorePower&#39;s hero on capture day was a Black Friday banner with no promise. Barry&#39;s hero is a bold claim plus a studio search; the reasons to believe come further down the page.</p><span class="lbl">What to build</span><ul class=""><li><strong>H1:</strong> Strength meets stillness.</li><li><strong>Subhead:</strong> HIIT that ends in yoga recovery, every class. Push hard. Restore fully.</li><li><strong>Button:</strong> Book your first class — [free / $__]. Secondary link: See the schedule.</li><li><strong>Trust line under the button:</strong> No credit card · [cancel anytime] · [location, parking].</li></ul></li><li><h3>Explain the session in two parts with a timeline graphic.</h3><span class="lbl">Evidence from the research</span><p>Barry&#39;s Austin page has a clear &quot;Your class, in two parts&quot; section (Run + Lift), and its homepage a similar &quot;Run x Lift&quot; block. Your concept has a two-part story with a stronger payoff, and nobody else tells it.</p><span class="lbl">What to build</span><ul class=""><li>A simple bar: <strong>Pulse</strong> ([__] min) → <strong>Flow</strong> ([__] min).</li><li>One line each: what you&#39;ll do, how it feels, and that every move has an easier option.</li><li>Place it directly under the hero so a visitor understands the concept in 10 seconds.</li></ul></li><li><h3>Show every price on the homepage.</h3><span class="lbl">Evidence from the research</span><p>CorePower: &quot;prices vary by studio&quot;, so you can&#39;t see a price until you pick one. Orangetheory&#39;s memberships page lists tiers (Premier unlimited, Elite 8 classes, Basic 4, packs of 10/20/30) with no dollar amounts on the page. Barry&#39;s Austin prices are visible, on their own Pricing tab.</p><span class="lbl">What to build</span><ul class=""><li>One table: first class · drop-in · 5-pack · 10-pack · monthly unlimited · <strong>recovery-only drop-in</strong>.</li><li>You have one studio, so there is no &quot;varies by location&quot; excuse. Use that.</li><li>Keep fine print short and next to the price. Orangetheory&#39;s heavy asterisks read as small-print.</li></ul></li><li><h3>Make the first visit risk-free and say so plainly.</h3><span class="lbl">Evidence from the research</span><p>Orangetheory: &quot;First Class Free*&quot; plus a 30-day money-back guarantee. CorePower: a free week with no credit card required. Barry&#39;s: $55 for 3 classes. Free or near-free first visits are the norm, so yours needs to be at least as easy.</p><span class="lbl">What to build</span><ul class=""><li>Decide your offer: [free first class] or [first week / 3 for $__].</li><li>State &quot;no credit card needed&quot; if true. CorePower&#39;s free week does.</li><li>Add your own reassurance: &quot;Not for you? Tell us after your first week.&quot;</li></ul></li><li><h3>Embed a live schedule with Push and Restore meters and spots left.</h3><span class="lbl">Evidence from the research</span><p>Barry&#39;s Austin schedule shows &quot;spots left&quot; or a waitlist button on the classes I captured. CorePower&#39;s class cards show physical-intensity and heat-intensity sliders so people can self-select.</p><span class="lbl">What to build</span><ul class=""><li>Each class card: time, coach photo, <strong>Push ●●●●○ / Restore ●●●●○</strong>, spots left, one-tap book.</li><li>Show the waitlist. Scarcity is honest when it&#39;s real.</li><li>Keep booking on your own site where you can; don&#39;t push people to a separate login page.</li></ul></li><li><h3>Build real Austin proof and logistics.</h3><span class="lbl">Evidence from the research</span><p>Barry&#39;s Austin page has parking validation details and a Lady Bird Lake / &quot;Live Music Capital&quot; line, but the same three testimonials as its homepage (none tied to Austin), and a leftover Bethesda mention in the offer&#39;s fine print.</p><span class="lbl">What to build</span><ul class=""><li>Named Austin members with a neighborhood (&quot;Maya, Zilker&quot;), and your Google rating.</li><li>Parking, bike racks, nearest bus/rail, shower and locker details.</li><li>Local partners&#39; logos, and one honest Austin-heat tip. Proofread for leftover copy.</li></ul></li><li><h3>Do the local SEO basics.</h3><span class="lbl">Evidence from the research</span><p>Barry&#39;s Austin page title: &quot;Gym Near Me in Austin, TX: Book a Workout Class&quot;. Orangetheory&#39;s: &quot;Group Fitness Classes &amp; Heart Rate-Based Interval Training&quot;. In my check, CorePower&#39;s homepage had no H1 heading.</p><span class="lbl">What to build</span><ul class=""><li><strong>Title:</strong> HIIT + Yoga Recovery Studio in Austin, TX | Pulse &amp; Flow.</li><li>One H1, a 150-character meta description, and LocalBusiness schema (name, address, hours).</li><li>Link your Google Business Profile, compress images for mobile, and make booking work in two taps on a phone.</li></ul></li></ol>
+</section>
+
+<section id="acquisition">
+  <h2><span class="n">4</span>5 ways to get members that the captured sites don't show</h2>
+  <p class="lede">All organic or near-free. "Not shown" means I didn't see it on the pages I captured (Barry's, CorePower, Orangetheory's homepage and memberships page); Pure Barre is unknown. Corporate wellness is deliberately <em>not</em> on the list: Barry's footer already links to Corporate Events.</p>
+  <div class="acq"><div class="acqc"><h3><span class="k">1</span>The Recovery Pass: a free &quot;Flow&quot; for people who train elsewhere</h3><p>Partner with Austin run clubs, climbing gyms, CrossFit boxes and cycling studios. Their members get a free Flow (recovery) session; the partner gets a perk for their community and does no work.</p><dl>
+    <div><dt>Why it's different</dt><dd>Every first-timer offer I captured (Barry&#39;s $55 three-pack, CorePower&#39;s free week, Orangetheory&#39;s free class) is for the competitor&#39;s own workout. None offered recovery as a way in for people who train elsewhere.</dd></div><div><dt>Cost</dt><dd>Instructor time only.</dd></div>
+    <div><dt>First step</dt><dd>Email 5 partners with a one-line pitch and a date for a free session.</dd></div><div><dt>How to measure</dt><dd>Partners signed, passes redeemed, pass-to-member conversion.</dd></div></dl></div><div class="acqc"><h3><span class="k">2</span>&quot;Flow Free for Friends&quot;: guests join the recovery half</h3><p>Any member can bring a friend to the Flow half of a class for free. People who are scared of HIIT can try the calm part first, and see the room.</p><dl>
+    <div><dt>Why it's different</dt><dd>Referral offers I saw center on a full class (Pure Barre&#39;s &quot;free intro class&quot; referral in search results). Barry&#39;s and Orangetheory showed none on the pages captured. A half-class guest pass is unique to your concept.</dd></div><div><dt>Cost</dt><dd>Near zero (an empty mat).</dd></div>
+    <div><dt>First step</dt><dd>Add &quot;Bring a friend to Flow&quot; to your founding-member welcome email.</dd></div><div><dt>How to measure</dt><dd>Guest sign-ins per week, guests who book a full class.</dd></div></dl></div><div class="acqc"><h3><span class="k">3</span>The health-pro referral loop</h3><p>Give physical therapists, chiropractors, sports-massage therapists and dietitians a small co-branded card and a free session. They send clients who need movement after treatment; you send members who need a professional.</p><dl>
+    <div><dt>Why it's different</dt><dd>Nothing on the captured sites points to health-professional partnerships. It&#39;s trusted word of mouth for a &quot;recovery&quot; brand.</dd></div><div><dt>Cost</dt><dd>Printing and coffee.</dd></div>
+    <div><dt>First step</dt><dd>List 10 clinics within 3 miles; visit 3 this week with cards and a free-class code.</dd></div><div><dt>How to measure</dt><dd>Referrals logged by code, partner count.</dd></div></dl></div><div class="acqc"><h3><span class="k">4</span>Finish-line recovery tents at Austin runs</h3><p>With organizers&#39; permission, offer a free 10-minute guided cool-down for finishers at charity 5Ks and community runs, with a QR code for a free recovery class.</p><dl>
+    <div><dt>Why it's different</dt><dd>Barry&#39;s lists pop-up events in Austin, but nothing recovery-specific appeared on any captured site. This meets runners at the exact moment they need recovery, which is the most natural fit for your brand.</dd></div><div><dt>Cost</dt><dd>A mat, a speaker, an instructor&#39;s morning. Confirm permissions first.</dd></div>
+    <div><dt>First step</dt><dd>Find 3 upcoming local runs and ask organizers about a recovery partner slot.</dd></div><div><dt>How to measure</dt><dd>QR scans, class redemptions.</dd></div></dl></div><div class="acqc"><h3><span class="k">5</span>The Neighborhood Perks Passport</h3><p>Team up with 6–8 local businesses (coffee, juice, massage, a co-working space). Your members get a perk at each; their customers get a Pulse &amp; Flow intro card.</p><dl>
+    <div><dt>Why it's different</dt><dd>Competitors keep post-class spend in-house (Barry&#39;s Fuel Bar and shop; CorePower&#39;s shop). Sending members to neighbors fits Austin&#39;s keep-it-local culture and costs almost nothing.</dd></div><div><dt>Cost</dt><dd>Cards and goodwill.</dd></div>
+    <div><dt>First step</dt><dd>Ask the 3 businesses you&#39;d visit yourself after class.</dd></div><div><dt>How to measure</dt><dd>Partners, card redemptions, tagged posts.</dd></div></dl></div></div>
+</section>
+
+<section id="quick">
+  <h2><span class="n">5</span>3 quick wins for this week</h2>
+  <p class="lede">Tick them off as you go; this page remembers your checkmarks in your browser.</p>
+  <div class="qw"><div class="qwc"><header><h3>Claim and finish your Google Business Profile</h3><span class="time">1–2 hours</span></header>
+    <label><input type="checkbox" data-key="qw1-0"><span>Create or claim the listing (category: gym / fitness center; add yoga studio if available).</span></label><label><input type="checkbox" data-key="qw1-1"><span>Write the description around &quot;HIIT + yoga recovery in Austin&quot; and add services.</span></label><label><input type="checkbox" data-key="qw1-2"><span>Upload 8–10 real photos, hours, booking link; add Apple Maps and Yelp listings too.</span></label>
+    <span class="lbl">Why it matters</span><p>It is free, and local search is how nearby people find studios. Barry&#39;s even titles its Austin page &quot;Gym Near Me in Austin, TX&quot;.</p><span class="lbl">Done when</span><p>Profile verified and showing your booking link.</p>
+    </div><div class="qwc"><header><h3>Put up a one-page Founding Members page</h3><span class="time">3–4 hours</span></header>
+    <label><input type="checkbox" data-key="qw2-0"><span>Use the hero from Section 3 (headline, subhead, button).</span></label><label><input type="checkbox" data-key="qw2-1"><span>Add a short form (name, email, phone) and the founding-member offer [decide it].</span></label><label><input type="checkbox" data-key="qw2-2"><span>Link it from Instagram, LinkedIn and the Google profile.</span></label>
+    <span class="lbl">Why it matters</span><p>CorePower already runs &quot;sign up early to lock in 25% off&quot; for its new studios, so early-signup offers work. It also gives every other task in this plan somewhere to send people.</p><span class="lbl">Done when</span><p>Live page, form tested on your phone, link in both bios.</p>
+    </div><div class="qwc"><header><h3>Send 10 partner messages and post Days 1–3</h3><span class="time">2–3 hours</span></header>
+    <label><input type="checkbox" data-key="qw3-0"><span>List 10: 3 run clubs, 2 health pros, 2 co-working spaces, 2 coffee shops, 1 climbing gym.</span></label><label><input type="checkbox" data-key="qw3-1"><span>Send the message below (personalize the first line).</span></label><label><input type="checkbox" data-key="qw3-2"><span>Post Day 1 (LinkedIn), Day 2 (LinkedIn poll), Day 3 (Instagram reel).</span></label>
+    <span class="lbl">Why it matters</span><p>Partners and the first posts feed the Recovery Pass, the Perks Passport and the waitlist. Personal messages beat mass emails.</p><span class="lbl">Done when</span><p>10 messages sent, 3 posts live, replies tracked in a simple list.</p>
+    <span class="lbl">Copy-paste outreach message</span><div class="copy">Hi [Name], I&#39;m opening Pulse &amp; Flow in [neighborhood], a HIIT studio where every class ends in a yoga recovery. Before we open I&#39;d love to host a few of your [members / clients] for a free recovery session — no pitch, just honest feedback. Could I send you the details?</div></div></div>
+</section>
+
+<section id="evidence">
+  <h2><span class="n">6</span>Competitor evidence</h2>
+  <p class="lede">Screenshots and notes from the research. Captured with a real Chrome browser on 2026-11-17. Click any thumbnail to open the full-page screenshot.</p>
+  <div class="cmp"><table><thead><tr><th></th><th>Barry's</th><th>Orangetheory</th><th>CorePower</th><th>Pure Barre</th></tr></thead><tbody>
+    <tr><th scope="row">Hero</th><td>"Try the best workout in the world™"</td><td>"A stronger 2027 starts now." + 50% off</td><td>A promo carousel</td><td>Not observed</td></tr>
+    <tr><th scope="row">Palette</th><td>Black, white, red</td><td>Cream, orange, black</td><td>White, orange, gold</td><td>Not observed</td></tr>
+    <tr><th scope="row">First visit</th><td>$55 for 3 classes</td><td>First class free* + 30-day guarantee</td><td>Free week, no card</td><td>Free intro class (search)</td></tr>
+    <tr><th scope="row">Prices shown?</th><td>Yes, on the city page</td><td>Tiers only; no dollar amounts</td><td>No: "varies by studio"</td><td>Varies (search)</td></tr>
+    <tr><th scope="row">Recovery?</th><td>None seen</td><td>None seen</td><td>Separate class</td><td>Not observed</td></tr>
+    <tr><th scope="row">Pulse &amp; Flow</th><td colspan="4"><strong>Recovery in every class, every price on the page, a risk-free first visit.</strong></td></tr>
+  </tbody></table></div>
+  <article class="brand"><header><h3>Barry&#39;s</h3><span class="badge ok">Fully captured</span><a class="site" href="https://www.barrys.com" target="_blank" rel="noopener">barrys.com</a></header>
+    <div class="swatches"><span class="sw" style="background:#ff0000" title="#ff0000"></span><span class="sw" style="background:#020202" title="#020202"></span><span class="sw" style="background:#ffffff" title="#ffffff"></span></div>
+    <dl class="facts"><div><dt>Hero</dt><dd>&quot;TRY THE BEST WORKOUT IN THE WORLD™&quot; + find-a-studio search</dd></div><div><dt>Look</dt><dd>Near-black, white, signal red; heavy uppercase type; &quot;The Red Room&quot;</dd></div><div><dt>Main CTA</dt><dd>White pill &quot;BOOK YOUR FIRST CLASS&quot;</dd></div><div><dt>Offer / price (Austin)</dt><dd>$55 for 3 classes + shake; $35 single, $170 for 5, $335 for 10</dd></div><div><dt>Recovery?</dt><dd>Nothing seen</dd></div></dl>
+    <div class="twocol"><div><h4>Does well</h4><p>One promise, one CTA, a clear &quot;two parts&quot; explainer, visible Austin prices, scarcity on the schedule.</p></div><div><h4>Missing / to note</h4><p>No recovery story; Austin page has copy-paste leftovers (a Bethesda mention).</p></div></div>
+    <div class="shots"><figure class="shot"><a href="screenshots/barrys-01-homepage.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/barrys-01-homepage.png" alt="Homepage"></div></a><figcaption><strong>Homepage</strong><a href="https://www.barrys.com" target="_blank" rel="noopener">www.barrys.com</a><span>click to open full size</span></figcaption></figure><figure class="shot"><a href="screenshots/barrys-04-austin-pricing.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/barrys-04-austin-pricing.png" alt="Austin pricing"></div></a><figcaption><strong>Austin pricing</strong><a href="https://www.barrys.com/pricing/austin" target="_blank" rel="noopener">www.barrys.com/pricing/austin</a><span>click to open full size</span></figcaption></figure><figure class="shot"><a href="screenshots/barrys-05-austin-schedule.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/barrys-05-austin-schedule.png" alt="Austin schedule"></div></a><figcaption><strong>Austin schedule</strong><a href="https://www.barrys.com/schedule/austin" target="_blank" rel="noopener">www.barrys.com/schedule/austin</a><span>click to open full size</span></figcaption></figure></div></article><article class="brand"><header><h3>Orangetheory Fitness</h3><span class="badge warn">Homepage + memberships captured</span><a class="site" href="https://www.orangetheory.com" target="_blank" rel="noopener">orangetheory.com</a></header>
+    <div class="swatches"><span class="sw" style="background:#f4eddf" title="#f4eddf"></span><span class="sw" style="background:#ff8633" title="#ff8633"></span><span class="sw" style="background:#0a0a0a" title="#0a0a0a"></span></div>
+    <dl class="facts"><div><dt>Hero</dt><dd>&quot;A stronger 2027 starts now.&quot; + &quot;50% off memberships for the rest of this year.**&quot;</dd></div><div><dt>Look</dt><dd>Warm cream and orange, near-black, a rounded grotesk; a Newsweek Readers&#39; Choice 2026 badge</dd></div><div><dt>Main CTA</dt><dd>Orange pill &quot;Free Class*&quot; + &quot;Try A Class&quot; / &quot;Join Now&quot;</dd></div><div><dt>Offer / price</dt><dd>First class free*; 30-day money-back guarantee; tiers: Premier unlimited, Elite 8/month, Basic 4/month, packs of 10/20/30 — no dollar amounts on the page</dd></div><div><dt>Local</dt><dd>Detects your closest studio (it showed a Florida one in my capture) and offers a city search</dd></div><div><dt>Recovery?</dt><dd>Nothing seen</dd></div></dl>
+    <div class="twocol"><div><h4>Does well</h4><p>The hero does four jobs at once (promise, offer, button, local finder). Strong risk-reversal. Named testimonials with studio names.</p></div><div><h4>Missing / to note</h4><p>Promo-first (the discount is the headline), heavy asterisks, no dollar prices on the memberships page. I did not capture an Austin studio page.</p></div></div>
+    <div class="shots"><figure class="shot"><a href="screenshots/orangetheory-01-homepage.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/orangetheory-01-homepage.png" alt="Homepage"></div></a><figcaption><strong>Homepage</strong><a href="https://www.orangetheory.com" target="_blank" rel="noopener">www.orangetheory.com</a><span>click to open full size</span></figcaption></figure><figure class="shot"><a href="screenshots/orangetheory-03-memberships.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/orangetheory-03-memberships.png" alt="Memberships"></div></a><figcaption><strong>Memberships</strong><a href="https://www.orangetheory.com/en-us/memberships" target="_blank" rel="noopener">www.orangetheory.com/en-us/memberships</a><span>click to open full size</span></figcaption></figure></div></article><article class="brand"><header><h3>CorePower Yoga</h3><span class="badge info">Fully captured (added by me)</span><a class="site" href="https://www.corepoweryoga.com" target="_blank" rel="noopener">corepoweryoga.com</a></header>
+    <div class="swatches"><span class="sw" style="background:#ff8404" title="#ff8404"></span><span class="sw" style="background:#1b1b1b" title="#1b1b1b"></span><span class="sw" style="background:#f2f2f2" title="#f2f2f2"></span></div>
+    <dl class="facts"><div><dt>Hero</dt><dd>A promo carousel (&quot;Get Early Access to Savings&quot;); brand line lower down</dd></div><div><dt>Look</dt><dd>White and light gray with orange and gold; Poppins; friendly and rounded</dd></div><div><dt>Main CTA</dt><dd>Black pill &quot;BOOK A CLASS&quot;; &quot;Start My Free Week&quot;</dd></div><div><dt>Offer / price</dt><dd>Free week, no credit card; intro month from $99–$109; &quot;prices vary by studio&quot;</dd></div><div><dt>Austin</dt><dd>5 studios; region page with local events and music-themed classes</dd></div><div><dt>Recovery?</dt><dd>A separate class (CoreRestore)</dd></div></dl>
+    <div class="twocol"><div><h4>Does well</h4><p>Risk-free entry, intensity/heat sliders, strong local programming (themed music classes), free community classes.</p></div><div><h4>Missing / to note</h4><p>Prices hidden until you choose a studio; busy promo-stacked pages; not a true HIIT format.</p></div></div>
+    <div class="shots"><figure class="shot"><a href="screenshots/corepower-01-homepage.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/corepower-01-homepage.png" alt="Homepage"></div></a><figcaption><strong>Homepage</strong><a href="https://www.corepoweryoga.com" target="_blank" rel="noopener">www.corepoweryoga.com</a><span>click to open full size</span></figcaption></figure><figure class="shot"><a href="screenshots/corepower-02-austin.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/corepower-02-austin.png" alt="Austin region page"></div></a><figcaption><strong>Austin region page</strong><a href="https://www.corepoweryoga.com/yoga-studio/all-locations/austin" target="_blank" rel="noopener">www.corepoweryoga.com/yoga-studio/all-locations/austin</a><span>click to open full size</span></figcaption></figure></div></article><article class="brand"><header><h3>Pure Barre</h3><span class="badge bad">Blocked by the site</span><a class="site" href="https://www.purebarre.com" target="_blank" rel="noopener">purebarre.com</a></header>
+    
+    <dl class="facts"><div><dt>What happened</dt><dd>Cloudflare returned &quot;Sorry, you have been blocked&quot; (HTTP 403) to the automated browser. No workaround was attempted.</dd></div><div><dt>From search results</dt><dd>Free intro class; drop-in $25–$40 depending on studio; Austin studios: Eastside, Southwest Austin, Domain, Westlake, Cedar Park (unverified)</dd></div></dl>
+    <div class="twocol"><div><h4>Does well</h4><p>Can&#39;t be assessed from the site.</p></div><div><h4>Missing / to note</h4><p>Nothing observed. Open purebarre.com in your own browser and add screenshots to the screenshots folder if you want it in this section.</p></div></div>
+    <div class="shots"><figure class="shot"><a href="screenshots/purebarre-01-homepage-BLOCKED-by-cloudflare.png" target="_blank" rel="noopener" title="Open full size"><div class="frame"><img loading="lazy" src="screenshots/purebarre-01-homepage-BLOCKED-by-cloudflare.png" alt="Cloudflare block page (evidence)"></div></a><figcaption><strong>Cloudflare block page (evidence)</strong><a href="https://www.purebarre.com" target="_blank" rel="noopener">www.purebarre.com</a><span>click to open full size</span></figcaption></figure></div></article>
+</section>
+
+<section id="measure">
+  <h2><span class="n">7</span>Measure it, and what could go wrong</h2>
+  <p class="lede">No paid ads are assumed. The cost is mostly your time, roughly 6–8 hours a week for the first month if you batch the content.</p>
+  <div class="grid2">
+    <div><h3>What to track weekly</h3><div class="kpi"><div><b>Waitlist / founding-member signups</b><span>Primary. Pick a number you can defend, e.g. [200] signups and [40] founding members by opening week.</span></div><div><b>First-class bookings</b><span>Opening week. Booked ÷ waitlist = your best early signal.</span></div><div><b>Partner conversations</b><span>10 messages sent → aim for [3] yes by Week 3.</span></div><div><b>Google reviews</b><span>Ask every founding member; aim for [10] real reviews by the end of Week 4.</span></div><div><b>Post saves and shares</b><span>Better than likes for the educational posts in Weeks 2–3.</span></div></div></div>
+    <div><h3>Risks to handle early</h3><div class="risk"><b>&quot;The only studio in Austin…&quot; is unverified.</b><span>I checked three brands, not the whole market. Before you print &quot;only&quot;, search Austin for other HIIT-plus-yoga studios. Until then use: <strong>&quot;the HIIT studio where every class ends in recovery.&quot;</strong></span></div><div class="risk"><b>Health claims.</b><span>Keep posts experiential (&quot;how it feels&quot;) and don&#39;t promise outcomes (weight loss, stress or cortisol numbers). Add &quot;not medical advice&quot; to educational posts.</span></div><div class="risk"><b>Pure Barre is a blind spot.</b><span>It blocked the automated browser; the plan treats it as unobserved. Look at it yourself before finalizing positioning against it.</span></div><div class="risk"><b>Consistency beats volume.</b><span>One post a day is ambitious for a small team. Batch-shoot once a week; drop to 4–5 a week rather than going quiet.</span></div><div class="risk"><b>Offers and terms.</b><span>Competitors use asterisks and eligibility rules. Write yours plainly, and have the final wording reviewed before you advertise it.</span></div></div>
+  </div>
+</section>
+
+<footer>Built from the competitor-analysis research in this folder (<code>report.html</code>, <code>competitive-analysis.md</code>) and the marketing plugin's campaign-plan and content guidelines. Screenshots are in <code>screenshots/</code>. Numbers in [brackets] are suggestions or blanks for you to decide.</footer>
+</div>
+<script>
+(function(){
+  var cal=document.getElementById('cal');
+  if(cal){cal.querySelectorAll('.filter button').forEach(function(b){b.addEventListener('click',function(){
+    cal.setAttribute('data-filter',b.dataset.f);
+    cal.querySelectorAll('.filter button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+  })})}
+  var KEY='pf-marketing-plan-checks';
+  var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  document.querySelectorAll('input[data-key]').forEach(function(c){
+    c.checked=!!saved[c.dataset.key];
+    c.addEventListener('change',function(){saved[c.dataset.key]=c.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  });
+})();
+</script>
+</body></html>

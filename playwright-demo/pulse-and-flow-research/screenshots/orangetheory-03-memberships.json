@@ -1,0 +1,286 @@
+{
+  "finalUrl": "https://www.orangetheory.com/en-us/memberships",
+  "title": "Join Orangetheory Fitness & Explore Our Gym Membership Options",
+  "description": "Choose from Premier unlimited, Elite 8 classes/month, Basic 4 classes/month, or class packs. 30-day risk-free guarantee. Access 1,300+ studios nationwide.",
+  "ogTitle": "Join Orangetheory Fitness & Explore Our Gym Membership Options",
+  "themeColor": "",
+  "h1": "Flexible Memberships for Everyone.",
+  "fonts": {
+    "heading": "PPRightGrotesk, Arial, sans-serif",
+    "body": "PPRightGrotesk, Arial, sans-serif"
+  },
+  "pageBackground": "rgb(244, 237, 223)",
+  "pageTextColor": "rgb(10, 10, 10)",
+  "colorsByAreaBackground": [
+    "rgb(244, 237, 223) (111% of first screen, overlaps counted)",
+    "rgb(255, 134, 51) (8% of first screen, overlaps counted)"
+  ],
+  "colorsByAreaText": [
+    "rgb(10, 10, 10) (623% of first screen, overlaps counted)",
+    "rgb(255, 255, 255) (6% of first screen, overlaps counted)",
+    "rgb(0, 0, 0) (1% of first screen, overlaps counted)",
+    "rgb(34, 34, 34) (0% of first screen, overlaps counted)"
+  ],
+  "hexSwatches": [
+    "#f4eddf",
+    "#ff8633",
+    "#0a0a0a",
+    "#ffffff",
+    "#000000",
+    "#222222"
+  ],
+  "heroText": [
+    {
+      "text": "Flexible Memberships for Everyone.",
+      "fontSize": 56,
+      "y": 381
+    },
+    {
+      "text": "Membership Options.",
+      "fontSize": 44,
+      "y": 841
+    },
+    {
+      "text": "Find Your Studio",
+      "fontSize": 24,
+      "y": 545
+    },
+    {
+      "text": "Workouts",
+      "fontSize": 19.2,
+      "y": 92
+    },
+    {
+      "text": "Locations",
+      "fontSize": 19.2,
+      "y": 92
+    },
+    {
+      "text": "Memberships",
+      "fontSize": 19.2,
+      "y": 92
+    },
+    {
+      "text": "Own A Studio",
+      "fontSize": 19.2,
+      "y": 92
+    },
+    {
+      "text": "Shop",
+      "fontSize": 19.2,
+      "y": 92
+    },
+    {
+      "text": "Free Class*",
+      "fontSize": 19.2,
+      "y": 92
+    },
+    {
+      "text": "Start now and get 50% off the rest of the year.**",
+      "fontSize": 17.92,
+      "y": 16
+    }
+  ],
+  "ctas": [
+    {
+      "text": "Locations",
+      "href": "/en-us/locations",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "y": 92
+    },
+    {
+      "text": "Memberships",
+      "href": "/en-us/memberships",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "y": 92
+    },
+    {
+      "text": "Own A Studio",
+      "href": "/en-us/franchising",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "y": 92
+    },
+    {
+      "text": "Shop",
+      "href": "https://www.shoporangetheory.com/",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "y": 92
+    },
+    {
+      "text": "Free Class*",
+      "href": "#",
+      "background": "rgb(255, 134, 51)",
+      "color": "rgb(10, 10, 10)",
+      "y": 80
+    },
+    {
+      "text": "Find Your Studio",
+      "href": "/en-us/locations",
+      "background": "rgb(255, 134, 51)",
+      "color": "rgb(10, 10, 10)",
+      "y": 545
+    }
+  ],
+  "nav": [
+    {
+      "text": "Locations",
+      "href": "https://www.orangetheory.com/en-us/locations"
+    },
+    {
+      "text": "Memberships",
+      "href": "https://www.orangetheory.com/en-us/memberships"
+    },
+    {
+      "text": "Own A Studio",
+      "href": "https://www.orangetheory.com/en-us/franchising"
+    },
+    {
+      "text": "Shop",
+      "href": "https://www.shoporangetheory.com/"
+    },
+    {
+      "text": "Free Class*",
+      "href": "https://www.orangetheory.com/en-us/memberships#"
+    },
+    {
+      "text": "Select Your Location",
+      "href": "https://www.orangetheory.com/en-us/country-site-selector"
+    },
+    {
+      "text": "Our Mission, Vision & Values",
+      "href": "https://www.orangetheory.com/en-us/our-commitment"
+    },
+    {
+      "text": "FAQ (including Mobile App)",
+      "href": "https://www.orangetheory.com/en-us/faq"
+    },
+    {
+      "text": "Press",
+      "href": "https://www.orangetheory.com/en-us/press"
+    },
+    {
+      "text": "US Franchising",
+      "href": "https://www.orangetheory.com/en-us/franchising"
+    },
+    {
+      "text": "International Franchising",
+      "href": "https://www.orangetheory.com/en-us/international-opportunities"
+    },
+    {
+      "text": "Customer Service",
+      "href": "https://www.orangetheory.com/en-us/contact-us"
+    },
+    {
+      "text": "Global Studios",
+      "href": "https://www.orangetheory.com/en-us/studio-location"
+    },
+    {
+      "text": "Jobs",
+      "href": "https://www.orangetheory.com/en-us/careers"
+    },
+    {
+      "text": "Articles",
+      "href": "https://www.orangetheory.com/en-us/articles"
+    },
+    {
+      "text": "Real Estate",
+      "href": "https://www.orangetheory.com/en-us/real-estate"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "https://www.orangetheory.com/en-us/privacy-policy"
+    },
+    {
+      "text": "Terms of Use",
+      "href": "https://www.orangetheory.com/en-us/terms-of-use"
+    },
+    {
+      "text": "Promotion Terms",
+      "href": "https://www.orangetheory.com/en-us/promotion-terms"
+    },
+    {
+      "text": "Accessibility Statement",
+      "href": "https://www.orangetheory.com/en-us/accessibility-statement"
+    }
+  ],
+  "links": [
+    {
+      "text": "Skip to main content",
+      "href": "https://www.orangetheory.com/en-us/memberships#main-content"
+    },
+    {
+      "text": "Continue",
+      "href": "https://www.orangetheory.com/en-us/memberships#"
+    },
+    {
+      "text": "Locations",
+      "href": "https://www.orangetheory.com/en-us/locations"
+    },
+    {
+      "text": "Memberships",
+      "href": "https://www.orangetheory.com/en-us/memberships"
+    },
+    {
+      "text": "Own A Studio",
+      "href": "https://www.orangetheory.com/en-us/franchising"
+    },
+    {
+      "text": "Shop",
+      "href": "https://www.shoporangetheory.com/"
+    },
+    {
+      "text": "Download on the App Store",
+      "href": "https://apps.apple.com/us/app/orangetheory-fitness/id1424351827"
+    },
+    {
+      "text": "Get it on Google Play",
+      "href": "https://play.google.com/store/apps/details?id=com.orangetheoryfitness.orangetheory&hl=en_US"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/OrangetheoryFitness/"
+    },
+    {
+      "text": "Membership Cancellation",
+      "href": "https://www.orangetheory.com/en-us/cancellation-information"
+    },
+    {
+      "text": "Select Your Location",
+      "href": "https://www.orangetheory.com/en-us/country-site-selector"
+    },
+    {
+      "text": "Global Studios",
+      "href": "https://www.orangetheory.com/en-us/studio-location"
+    },
+    {
+      "text": "Affordable Care Act: Transparency in Coverage",
+      "href": "https://www.floridablue.com/members/tools-resources/transparency"
+    }
+  ],
+  "headings": [
+    "Membership Options.",
+    "Premier",
+    "Elite",
+    "Basic",
+    "Class Packs",
+    "Membership Benefits.",
+    "Get the most out of your membership with the OTF app.",
+    "Love it or your money back.",
+    "Start your fitness journey today."
+  ],
+  "visibleText": "Skip to main content Start now and get 50% off the rest of the year.** Workouts Locations Memberships Own A Studio Shop Free Class* Flexible Memberships for Everyone. Find Your Studio Membership Options. Premier Unlimited Classes (recommended for usage of 3x/week or more) 30-Day Risk Free Guarantee† Elite 8 Classes Monthly (avg. usage of 2x/week) Discounted Add-On Classes Basic 4 Classes Monthly (avg. usage of 1x/week) Discounted Add-On Classes Class Packs 10 Classes 20 Classes 30 Classes Membership Benefits. Fitness is personal, which means having flexible membership options that work best for you. Studio staff are ready to help you decide based on how often you want to take classes at Orangetheory. 2-3 classes a week are recommended to maximize results and get the minimal weekly exercise recommended by the American Heart Association. With access to over 1,300 nationwide studios open 364 days a year, Orangetheory is a convenient way to stay on track toward your fitness goals. Access to 1,300 Studios Nationwide Privileges‡ Month-to-Month Contract 30-Day Cancellation Flexible Class Times Open 7 Days Per Week Mobile App to Book Classes and Track Performance Freeze Privileges Max 60 Days up to 2x/Year Flexible Contract Terms Get the most out of your membership with the OTF app. Quick and easy class bookings at any studio Find and save your favorite studio locations Track your workout performance over time Track your body composition changes from your InBodyTM scans See your challenge and benchmark results Track out-of-studio and guided on-demand workouts Download on the App Store Get it on Google Play Love it or your money back. Orangetheory's total body workout energizes you from the inside out with results you'll see and feel. We're so confident you'll love Orangetheory that we guarantee it and offer a 30-day risk-free guarantee.** Start your fitness journey today. Search For Studios Membership Cancellation Select Your Location Our Mission, Vision & Values FAQ (including Mobile App) Press US Franchising International Franchising Customer Service Global Studios Jobs Articles Shop Real Estate Affordable Care Act: Transparency in Coverage Your Privacy Choices Privacy Policy Terms of Use Promotion Terms Accessibility Statement Download Our App Download on the App Store Get it on Google Play United States (English) © 2011-2026 OTF Franchisor, LLC and its affiliations. All rights reserved. *The “Free Class” offer is open only to first-time visitors and local residents aged 18 years and older; however, minors aged 14 and above may participate if special conditions are met. Valid at participating studios only. Conditions apply. See studios for details. Recommended retail price of a casual visit is $35; however, prices do vary, as each studio is individually owned and operated. Offer may be subject to satisfactory completion of pre-exercise screening and/or standard temporary/guest membership terms. Restrictions may apply; inquire at local studio for additional information. 1Based on internal Orangetheory data from over 3,000 members who participated in an 8-week Transformation Challenge, measuring average fat loss and lean muscle gain. Supported by third-party findings in Quindry et al., 2021: “Physiologic and Psychologic Responses to a High Intensity Functional Training Program.” Journal of Exercise Physiology Online, 24(2), 79–91. †Offer limited to Premier members who complete 12 sessions within a month of membership start date. All sessions must be at the member’s home studio. Member must notify their home studio within 30 days of membership start date to initiate cancellation and receive refund of membership dues. OTBeat® sales are not refundable. Restrictions may apply; inquire at local studio for additional information. §New members only. Former members must not have had an active membership or package for sixty (60) days prior to rejoin date. Participating studios only. Additional restrictions may apply, inquire at local studio for more information. **Valid 10/27/26 - 11/30/26. Non-members only. Must purchase Premier or Elite Membership & qualifying performance monitor or Apple Watch activation fee (participating studios only). Discount for first two months of membership only. Membership automatically converts to standard pricing after second month. Void where prohibited. For add'l terms see orangetheory.com/en-us/promotion-terms.",
+  "requestedUrl": "https://www.orangetheory.com/en-us/memberships",
+  "status": 200,
+  "pageHeight": 4308,
+  "truncatedFullPage": false,
+  "cookieBanner": "none found (hidden via CSS if present)",
+  "capturedAt": "2026-11-17T02:12:37.134Z",
+  "screenshots": {
+    "full": "d:/git/vscode1/pulse-and-flow-research/screenshots/orangetheory-03-memberships.png",
+    "aboveTheFold": "d:/git/vscode1/pulse-and-flow-research/screenshots/orangetheory-03-memberships-above-the-fold.png"
+  }
+}

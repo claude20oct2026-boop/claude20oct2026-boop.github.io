@@ -1,0 +1,164 @@
+{
+  "title": "Pulse & Flow — Austin competitive analysis",
+  "business": { "name": "Pulse & Flow", "location": "Austin, TX" },
+  "date": "2026-11-17",
+  "summary": [
+    "Both brands we could see lead with a **first-timer offer** (Barry's $55 for 3 classes; CorePower a free week with no credit card). Pure Barre reportedly does too.",
+    "**Nobody sells hard training and recovery as one session.** Barry's is all intensity; CorePower sells yoga and sculpt as separate classes.",
+    "**Pricing is half-hidden.** Barry's shows Austin prices on its city page, but CorePower says \"prices vary by studio\" until you pick one.",
+    "**Local pages are templated.** Barry's Austin pricing page still mentions its *Bethesda* studio; the testimonials are the same on every page.",
+    "**Pure Barre could not be captured** — Cloudflare blocked the automated browser. Its column is mostly empty on purpose."
+  ],
+  "coverage": [
+    { "brand": "Barry's", "status": "full", "note": "Homepage, studio finder, Austin page, Austin pricing, Austin schedule." },
+    { "brand": "CorePower Yoga", "status": "added", "note": "Added by the analyst: the brief said \"all three\" but listed two, and yoga is half the Pulse & Flow concept. Homepage, Austin region page, pricing, schedule captured." },
+    { "brand": "Pure Barre", "status": "blocked", "note": "Cloudflare returned HTTP 403 \"Sorry, you have been blocked\". Evidence screenshot saved; no workaround attempted. Facts below come from web-search results and are unverified." }
+  ],
+  "competitors": [
+    {
+      "name": "Barry's",
+      "url": "https://www.barrys.com",
+      "status": "full",
+      "tagline": "High-energy group fitness — \"The Red Room\".",
+      "colors": ["#ff0000", "#020202", "#ffffff", "#f7f7f7"],
+      "profile": {
+        "Hero message": "\"TRY THE BEST WORKOUT IN THE WORLD™\" beside a \"Find a studio\" search box.",
+        "Colors & type": "Near-black, white and signal red (#ff0000); heavy uppercase display type (Antenna) over a dark red-lit video.",
+        "Vibe": "Nightclub-intense, premium amenities (Fuel Bar, Dyson dryers, OUAI products).",
+        "Main CTA": "White pill **BOOK YOUR FIRST CLASS**, repeated on almost every section.",
+        "First-timer offer": "Austin: **$55 for 3 classes** + free Fuel Bar shake (valid 21 days).",
+        "Pricing": "Visible on the Austin page: 1 class $35 · 5 for $170 · 10 for $335 · 20 for $650 · 50 for $1,540. A Memberships tab exists (not captured).",
+        "Schedule": "7-day tabs, each labelled with a muscle focus (\"Arms | Abs\", \"Lower\"…), instructor photos, \"spots left\" / waitlist.",
+        "Austin presence": "1 permanent studio at 408 W 2nd St (downtown) plus a pop-up listing at 200 Academy Dr. Austin-only **LIFT** strength class; 90-minute validated parking."
+      },
+      "does_well": [
+        "One promise, one repeated CTA — impossible to miss what to do next.",
+        "Sells the studio experience (lockers, Fuel Bar, amenities) as part of the product.",
+        "Austin pricing is posted openly, on a per-city page with Studio / Pricing / Workout / Schedule tabs.",
+        "Live scarcity on the schedule (\"2 spots left\", \"Join waitlist\").",
+        "A genuine Austin hook: LIFT-only classes and a \"Live Music Capital of the World\" line."
+      ],
+      "missing": [
+        "No recovery or mobility story anywhere — it's all intensity.",
+        "No free trial; the first visit costs $55.",
+        "Templated local page: the first-timer offer's fine print on the pricing page refers to the *Bethesda* studio, and the same three non-Austin testimonials appear on the Austin pages.",
+        "Only one permanent Austin location, downtown."
+      ],
+      "screenshots": [
+        { "label": "Homepage", "file": "screenshots/barrys-01-homepage.png", "url": "https://www.barrys.com" },
+        { "label": "Studio finder", "file": "screenshots/barrys-02-studios.png", "url": "https://www.barrys.com/studios" },
+        { "label": "Austin page", "file": "screenshots/barrys-03-austin.png", "url": "https://www.barrys.com/studio/austin" },
+        { "label": "Austin pricing", "file": "screenshots/barrys-04-austin-pricing.png", "url": "https://www.barrys.com/pricing/austin" },
+        { "label": "Austin schedule", "file": "screenshots/barrys-05-austin-schedule.png", "url": "https://www.barrys.com/schedule/austin" }
+      ]
+    },
+    {
+      "name": "CorePower Yoga",
+      "url": "https://www.corepoweryoga.com",
+      "status": "added",
+      "tagline": "Yoga with a strength edge — warm, welcoming, on-and-off-the-mat.",
+      "status_note": "Not one of the two brands in the original brief — added as the third competitor because yoga is half of Pulse & Flow's concept.",
+      "colors": ["#ff8404", "#1b1b1b", "#ffffff", "#f2f2f2", "#e7dfcf"],
+      "profile": {
+        "Hero message": "A rotating promo; on capture day \"Get Early Access to Savings\" (Black Friday sign-up). The brand line sits lower: \"We believe yoga can power transformation — on and off the mat.\"",
+        "Colors & type": "White and light-gray canvas, vivid orange (#ff8404) and gold accents, charcoal buttons; Poppins, rounded and friendly.",
+        "Vibe": "Warm, welcoming wellness. Class cards with physical-intensity and heat-intensity sliders.",
+        "Main CTA": "Black pill **BOOK A CLASS**, plus \"Start My Free Week\" in the utility bar.",
+        "First-timer offer": "**Free week of unlimited classes, no credit card**; intro month from $99 (homepage) / $109 (pricing page).",
+        "Pricing": "All Access Membership and class packs (1 / 5 / 10 / 20) — \"prices vary by studio\", so no price is shown until you pick one. At-home membership $19.99/mo; single livestream class $18; 20% off for eligible groups.",
+        "Schedule": "Region schedule with filters; themed music classes (\"Glow Club: Sculpt After Dark\", \"The Weeknd & Friends\", \"Noah Kahan Flow\").",
+        "Austin presence": "5 studios: Cedar Park, Monarch, Mueller, South Lamar, Triangle. An \"Austin Yoga Studios\" region page with local events and free community classes."
+      },
+      "does_well": [
+        "Risk-free entry: a free week with no credit card, then a discounted first month.",
+        "Class cards show intensity and heat, grouped by goal (functional strength, flow & cardio, mobility & active recovery) — people can self-select.",
+        "Local voice: a region page with events, free community classes and music-themed programming.",
+        "Studio, livestream, on-demand and an app, all under one membership.",
+        "Five Austin locations — neighborhood coverage."
+      ],
+      "missing": [
+        "Prices hidden until you choose a studio.",
+        "The first impression is a discount banner rather than a promise (and my check found no H1 heading on the homepage).",
+        "Busy page: the same promo bar stacked three times, plus a carousel.",
+        "No true high-intensity interval format — Sculpt is cardio + weights inside a yoga brand."
+      ],
+      "screenshots": [
+        { "label": "Homepage", "file": "screenshots/corepower-01-homepage.png", "url": "https://www.corepoweryoga.com" },
+        { "label": "Austin region page", "file": "screenshots/corepower-02-austin.png", "url": "https://www.corepoweryoga.com/yoga-studio/all-locations/austin" },
+        { "label": "Memberships & class packs", "file": "screenshots/corepower-03-pricing.png", "url": "https://www.corepoweryoga.com/content/buy" },
+        { "label": "Studio schedule", "file": "screenshots/corepower-04-schedule.png", "url": "https://www.corepoweryoga.com/yoga-schedules/studio" }
+      ]
+    },
+    {
+      "name": "Pure Barre",
+      "url": "https://www.purebarre.com",
+      "status": "blocked",
+      "tagline": "Barre fitness.",
+      "status_note": "The site returned Cloudflare's \"Sorry, you have been blocked\" page (HTTP 403) to the automated browser. Hero, colors, CTA and vibe were **not observed**. The few facts below are from web-search results and are unverified.",
+      "profile": {
+        "First-timer offer": "Free intro class (usually Barre Foundations) at participating studios — search results.",
+        "Pricing": "Drop-in \"varies by location, $25 to $40\" per Pure Barre's own membership blog; third-party articles from about 2024 quote ~$22 single and 5 / 10 / 20 packs at roughly $100–105 / $190–200 / $340 (conflicting, possibly out of date).",
+        "Austin presence": "Eastside, Southwest Austin, Domain, Westlake, Cedar Park — search results."
+      },
+      "does_well": ["From search results only: a free intro class and studios across several Austin neighborhoods."],
+      "missing": ["Can't be assessed without capturing the site."],
+      "screenshots": [
+        { "label": "Cloudflare block page (evidence)", "file": "screenshots/purebarre-01-homepage-BLOCKED-by-cloudflare.png", "url": "https://www.purebarre.com" }
+      ]
+    }
+  ],
+  "patterns": [
+    { "title": "The first-timer offer is the main CTA", "detail": "Barry's $55 three-pack, CorePower's free week, Pure Barre's free intro class." },
+    { "title": "Find-a-studio-first navigation", "detail": "Each location gets a page with its own schedule and pricing." },
+    { "title": "Class-pack ladders", "detail": "1 / 5 / 10 / 20 classes, with memberships behind them." },
+    { "title": "\"Community\" language and generic testimonials", "detail": "\"8+ million strong\", \"Join the hustle\", \"community class\" — with short star-rated quotes that aren't tied to a city." },
+    { "title": "Templated local pages", "detail": "Little Austin-specific voice beyond Barry's \"Live Music Capital\" line and CorePower's music-themed classes." },
+    { "title": "Capture-everything funnel", "detail": "Email and SMS forms, app promotion, embedded third-party booking widgets." }
+  ],
+  "whitespace": [
+    "Nobody packages hard training and recovery as one booking (CorePower's CoreRestore is a separate class).",
+    "Nobody leads with a promise about how you'll *feel after* — they lead with offers.",
+    "Nobody shows a single, complete price list on the homepage."
+  ],
+  "recommendations_heading": "5 things Pulse & Flow should do differently in Austin",
+  "recommendations": [
+    {
+      "title": "Sell the whole session, not a modality.",
+      "why": "Barry's has no recovery half; CorePower sells yoga and sculpt as separate classes. Nobody owns \"train hard, then recover in the same booking\".",
+      "how": "Make \"HIIT, then yoga recovery\" one named session and one price, and lead the hero with the promise (for example \"Hit hard. Recover on purpose.\") instead of a discount."
+    },
+    {
+      "title": "Put every price on one page and make the first visit risk-free.",
+      "why": "Both brands lead with an intro offer but hide most pricing — Barry's behind tabs, CorePower behind \"pick a studio\". CorePower's free week needs no credit card.",
+      "how": "As a single studio you can show every price, pack and membership on the homepage, and offer a free or no-credit-card first class."
+    },
+    {
+      "title": "Be unmistakably one Austin place.",
+      "why": "Local pages are templates: Barry's Austin pricing page still mentions Bethesda; testimonials are global. CorePower's music-themed classes show local flavor works.",
+      "how": "Neighborhood-specific copy and photography, named local-member testimonials, Austin-flavored programming (for example a local-musician recovery flow). Proofread every page for leftover copy."
+    },
+    {
+      "title": "Own a look that is neither \"Red Room\" nor \"orange wellness\".",
+      "why": "Barry's is black and red; CorePower is orange and gold. Pure Barre's look wasn't observed.",
+      "how": "Design for the two halves of the name: an energetic accent for *Pulse* and a calm, light palette for *Flow*. The site can shift from high-energy to calm as you scroll."
+    },
+    {
+      "title": "Offer a cheap recovery-only door, and hours the big brands fill.",
+      "why": "Barry's Austin morning classes showed \"2 spots left\" or a waitlist on the day we looked. CorePower's single livestream class is $18; Barry's single in-studio class is $35.",
+      "how": "Add an evening recovery-only drop-in as a low-commitment way in, and test early-morning and lunch HIIT slots.",
+      "watch_out": "The morning-demand signal is one day's schedule snapshot — validate it (for example with a pre-launch waitlist) before building your timetable on it."
+    }
+  ],
+  "caveats": [
+    "Snapshots taken on 2026-11-17; prices, offers and schedules change.",
+    "Not captured: Barry's membership prices, CorePower's per-studio prices, CorePower's Monarch, Mueller and Triangle studio pages, and everything on purebarre.com.",
+    "A single day of schedule data is weak evidence about demand.",
+    "Pages were captured with a real Chrome browser driven by Playwright. On Barry's the cookie banner was declined; on other sites a banner may still show in the screenshots."
+  ],
+  "sources": [
+    { "label": "Pure Barre Austin Eastside", "url": "https://www.purebarre.com/location/austin-eastside-tx", "note": "appeared in search results; the page itself was blocked to the automated browser" },
+    { "label": "Pure Barre: how membership works", "url": "https://blog.purebarre.com/how-membership-works", "note": "drop-in price range, per search summary (unverified)" },
+    { "label": "Active Weekender: Pure Barre pricing", "url": "https://www.activeweekender.com/?p=14052", "note": "third-party, about 2024" },
+    { "label": "POPSUGAR: Pure Barre prices", "url": "https://popsugar.com.au/fitness/pure-barre-prices-49301953", "note": "third-party, date unclear" }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "url": "https://www.barrys.com/studios",
+  "title": "Find Barry’s Fitness Gym and HIIT Fitness Classes",
+  "description": "Discover Barry’s fitness gym offering high-energy fitness classes combining cardio and strength training. Find a Barry’s studio near you and book today.",
+  "ogTitle": "Find Barry’s Fitness Gym and HIIT Fitness Classes",
+  "h1": "Find a Barry's Near you",
+  "h1Font": "Antenna, Arial, sans-serif",
+  "bodyFont": "\"Benton Sans Pro\", Arial, sans-serif",
+  "bodyBg": "rgb(247, 247, 247)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(255, 255, 255) (14%)",
+    "rgba(128, 128, 128, 0) (2%)",
+    "rgb(2, 2, 2) (1%)"
+  ],
+  "textByArea": [
+    "rgb(0, 0, 0) (507%)",
+    "rgb(255, 255, 255) (2%)",
+    "rgb(17, 17, 17) (1%)",
+    "rgb(51, 51, 51) (0%)"
+  ],
+  "heroText": [
+    {
+      "t": "LOCATIONS",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "THE WORKOUT",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "BARRY'S X",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "SHOP",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "size": 12,
+      "y": 20
+    },
+    {
+      "t": "MY ACCOUNT",
+      "size": 12,
+      "y": 20
+    }
+  ],
+  "ctas": [
+    {
+      "t": "LOCATIONS",
+      "href": "/studios",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "THE WORKOUT",
+      "href": "/the-workout",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "href": "/the-lifestyle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "BARRY'S X",
+      "href": "https://barrysx.com",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "SHOP",
+      "href": "https://shop.barrys.com",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "/studios",
+      "bg": "rgb(2, 2, 2)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 20
+    },
+    {
+      "t": "MY ACCOUNT",
+      "href": "/my-account",
+      "bg": "rgba(128, 128, 128, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 20
+    }
+  ],
+  "nav": [
+    {
+      "t": "LOCATIONS",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "THE WORKOUT",
+      "href": "https://www.barrys.com/the-workout"
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "href": "https://www.barrys.com/the-lifestyle"
+    },
+    {
+      "t": "BARRY'S X",
+      "href": "https://barrysx.com/"
+    },
+    {
+      "t": "SHOP",
+      "href": "https://shop.barrys.com/"
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "MY ACCOUNT",
+      "href": "https://www.barrys.com/my-account"
+    }
+  ],
+  "links": [
+    {
+      "t": "Consent",
+      "href": "https://www.barrys.com/studios#"
+    },
+    {
+      "t": "Learn more about this provider",
+      "href": "https://www.facebook.com/policy.php/"
+    },
+    {
+      "t": "Book Your First Class",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/BarrysBootcamp/"
+    },
+    {
+      "t": "Spanish",
+      "href": "https://www.barrys.com/es/studios"
+    },
+    {
+      "t": "Italian",
+      "href": "https://www.barrys.com/it/studios"
+    },
+    {
+      "t": "French",
+      "href": "https://www.barrys.com/fr/studios"
+    },
+    {
+      "t": "Swedish",
+      "href": "https://www.barrys.com/sv/studios"
+    },
+    {
+      "t": "Danish",
+      "href": "https://www.barrys.com/da/studios"
+    },
+    {
+      "t": "Arabic",
+      "href": "https://www.barrys.com/ar/studios"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/studios?fa18b976_page=2"
+    },
+    {
+      "t": "Scottsdale, AZ 6107 N. Scottsdale Rd., Suite C09, Scottsdale",
+      "href": "https://www.barrys.com/studio/scottsdale"
+    },
+    {
+      "t": "Burlingame, CA 1333 Howard Avenue (located across from Safew",
+      "href": "https://www.barrys.com/studio/burlingame"
+    },
+    {
+      "t": "Carlsbad, CA 1905 Calle Barcelona Suite 101, Carlsbad, CA 92",
+      "href": "https://www.barrys.com/studio/carlsbad"
+    },
+    {
+      "t": "South Bay, CA 700-B Allied Way Suite B5.02, El Segundo, CA 9",
+      "href": "https://www.barrys.com/studio/south-bay"
+    },
+    {
+      "t": "Long Beach, CA 6480 E. Pacific Coast Highway Unit D-155, Lon",
+      "href": "https://www.barrys.com/studio/long-beach"
+    },
+    {
+      "t": "Brentwood, CA 11677 San Vicente Blvd Suite 105, Los Angeles,",
+      "href": "https://www.barrys.com/studio/brentwood"
+    },
+    {
+      "t": "Venice, CA 1500, Lincoln Boulevard Venice Beach, Los Angeles",
+      "href": "https://www.barrys.com/studio/venice"
+    },
+    {
+      "t": "Marin, CA 800 Redwood Highway, Mill Valley, CA 94941",
+      "href": "https://www.barrys.com/studio/marin"
+    },
+    {
+      "t": "Newport Beach, CA 1177 Newport Center Drive, Newport Beach, ",
+      "href": "https://www.barrys.com/studio/newport-beach"
+    },
+    {
+      "t": "Palo Alto, CA 228 Stanford Shopping Center (located adjacent",
+      "href": "https://www.barrys.com/studio/palo-alto"
+    },
+    {
+      "t": "Pasadena, CA 326 S Lake Ave., Pasadena, CA 91101",
+      "href": "https://www.barrys.com/studio/pasadena"
+    },
+    {
+      "t": "San Diego, CA 1220, Cleveland Ave, San Diego, CA 92103",
+      "href": "https://www.barrys.com/studio/san-diego"
+    },
+    {
+      "t": "San Francisco – Castro, CA 2280 Market Street (Corner of 16t",
+      "href": "https://www.barrys.com/studio/castro"
+    },
+    {
+      "t": "San Francisco – FiDi, CA 333, Bush Street, San Francisco, CA",
+      "href": "https://www.barrys.com/studio/fidi"
+    },
+    {
+      "t": "San Francisco – Marina, CA 2246, Lombard Street, San Francis",
+      "href": "https://www.barrys.com/studio/san-francisco-marina"
+    },
+    {
+      "t": "Santana Row, CA 3060, Olsen Drive Suite 120, San Jose, CA 95",
+      "href": "https://www.barrys.com/studio/santana-row"
+    },
+    {
+      "t": "Santa Monica, CA 500 Broadway, Santa Monica, CA 90401",
+      "href": "https://www.barrys.com/studio/santa-monica"
+    },
+    {
+      "t": "Studio City, CA 12950 Ventura Blvd., Studio City, CA 91604",
+      "href": "https://www.barrys.com/studio/studio-city"
+    },
+    {
+      "t": "Walnut Creek, CA 1380 N. California, Walnut Creek, CA 94596",
+      "href": "https://www.barrys.com/studio/walnut-creek"
+    },
+    {
+      "t": "West Hollywood, CA 8383 Santa Monica Blvd., West Hollywood, ",
+      "href": "https://www.barrys.com/studio/west-hollywood"
+    },
+    {
+      "t": "Denver, CO 260, North Josephine Suite 100, Denver, CO 80206",
+      "href": "https://www.barrys.com/studio/denver"
+    },
+    {
+      "t": "Dupont Circle, DC 1345 19th St NW, Washington, DC 20036",
+      "href": "https://www.barrys.com/studio/dupont-circle"
+    },
+    {
+      "t": "Navy Yard, DC 300 Tingey St SE # 120, Washington, DC 20003",
+      "href": "https://www.barrys.com/studio/navy-yard"
+    },
+    {
+      "t": "Aventura, FL 2920, NE 207th St Suite 105, Aventura, FL 33180",
+      "href": "https://www.barrys.com/studio/aventura"
+    },
+    {
+      "t": "Boca Raton, FL 201 Plaza Real suite 2027, Boca Raton, FL 334",
+      "href": "https://www.barrys.com/studio/boca-raton"
+    },
+    {
+      "t": "Fort Lauderdale, FL 401 E Las Olas, Fort Lauderdale, FL 3330",
+      "href": "https://www.barrys.com/studio/fort-lauderdale"
+    },
+    {
+      "t": "Midtown Miami, FL 3250 NE 1st Ave, Suite 105, Miami, FL 3313",
+      "href": "https://www.barrys.com/studio/midtown-miami"
+    },
+    {
+      "t": "Miami Beach, FL 1835, Purdy Ave, Miami Beach, FL 33139",
+      "href": "https://www.barrys.com/studio/miami-beach"
+    },
+    {
+      "t": "Tampa, FL 1514 W Swann Ave, Tampa, FL 33606",
+      "href": "https://www.barrys.com/studio/tampa"
+    },
+    {
+      "t": "Buckhead, GA 303 East Paces Ferry Rd NE, Atlanta, GA 30305",
+      "href": "https://www.barrys.com/studio/buckhead"
+    },
+    {
+      "t": "Midtown Atlanta, GA 1105 W Peachtree St NW, Atlanta, GA 3030",
+      "href": "https://www.barrys.com/studio/midtown-atlanta"
+    },
+    {
+      "t": "Lincoln Park, IL 1937, N Halsted, Chicago, IL 60614",
+      "href": "https://www.barrys.com/studio/lincoln-park"
+    },
+    {
+      "t": "River North, IL 11, West Erie Street, Chicago, IL 60654",
+      "href": "https://www.barrys.com/studio/chicago-rivernorth"
+    },
+    {
+      "t": "Wicker Park, IL 1457 N Milwaukee Ave, Chicago, IL 60622",
+      "href": "https://www.barrys.com/studio/wickerpark"
+    },
+    {
+      "t": "Bethesda, MD 7272 Wisconsin Ave (The Wilson), Bethesda, MD 2",
+      "href": "https://www.barrys.com/studio/bethesda"
+    },
+    {
+      "t": "Back Bay, MA 455, Stuart Street Boston, MA 02116, Boston, MA",
+      "href": "https://www.barrys.com/studio/back-bay"
+    },
+    {
+      "t": "Chestnut Hill, MA 55 Boylston St., 5568 Chestnut Hill, Bosto",
+      "href": "https://www.barrys.com/studio/chestnut-hill"
+    },
+    {
+      "t": "Boston Downtown, MA 30, Chauncy St, Boston, MA 2110",
+      "href": "https://www.barrys.com/studio/boston-downtown"
+    },
+    {
+      "t": "Minneapolis, MN 701 N Washington Ave., Minneapolis, MN 55401",
+      "href": "https://www.barrys.com/studio/minneapolis"
+    },
+    {
+      "t": "Hoboken, NJ 119 River St, Hoboken, NJ 7030",
+      "href": "https://www.barrys.com/studio/hoboken"
+    },
+    {
+      "t": "Brooklyn Heights, NY 200, Montague, Brooklyn, NY 11201",
+      "href": "https://www.barrys.com/studio/brooklyn-heights"
+    },
+    {
+      "t": "Williamsburg, NY 510 Driggs Ave, Brooklyn, NY 11211",
+      "href": "https://www.barrys.com/studio/williamsburg"
+    },
+    {
+      "t": "East 86th, NY 237, E 86th Street, New York, NY 10028",
+      "href": "https://www.barrys.com/studio/east-86th"
+    },
+    {
+      "t": "Upper West Side, NY 72-74 W., 69th St, New York, NY 10023",
+      "href": "https://www.barrys.com/studio/upper-west-side"
+    },
+    {
+      "t": "Wall Street, NY 45 Wall St., New York, NY 10005",
+      "href": "https://www.barrys.com/studio/wall-street"
+    },
+    {
+      "t": "Chelsea, NY 135 W. 20th St., New York City, NY 10011",
+      "href": "https://www.barrys.com/studio/chelsea"
+    },
+    {
+      "t": "East 64th, NY 1216, 2nd Ave, New York City, NY 10065",
+      "href": "https://www.barrys.com/studio/east-64th"
+    },
+    {
+      "t": "Noho, NY 419, Lafayette St, New York City, NY 10003",
+      "href": "https://www.barrys.com/studio/noho"
+    },
+    {
+      "t": "Park Ave South, NY 107, East 27th St, New York City, NY 1001",
+      "href": "https://www.barrys.com/studio/park-ave-south"
+    }
+  ],
+  "headings": [
+    "ARIZONA",
+    "CALIFORNIA",
+    "COLORADO",
+    "DISTRICT OF COLUMBIA",
+    "FLORIDA",
+    "GEORGIA",
+    "ILLINOIS",
+    "MARYLAND",
+    "MASSACHUSETTS",
+    "MINNESOTA",
+    "NEW JERSEY",
+    "NEW YORK",
+    "NORTH CAROLINA",
+    "NV",
+    "OREGON",
+    "PENNSYLVANIA",
+    "SOUTH CAROLINA",
+    "TENNESSEE",
+    "TEXAS",
+    "UTAH",
+    "VIRGINIA",
+    "WASHINGTON",
+    "NEWSLETTER FORM SIGNUP"
+  ],
+  "bodyText": "LOCATIONS THE WORKOUT THE LIFESTYLE BARRY'S X SHOP BOOK YOUR FIRST CLASS MY ACCOUNT ALL STUDIOS USA Arizona California Colorado District of Columbia Florida Georgia Illinois Maryland Massachusetts Minnesota New Jersey New York North Carolina NV Oregon Pennsylvania South Carolina Tennessee Texas Utah Virginia Washington INTERNATIONAL ARIZONA Scottsdale, AZ 6107 N. Scottsdale Rd., Suite C09, Scottsdale, AZ 85250 CALIFORNIA Burlingame, CA 1333 Howard Avenue (located across from Safeway), Burlingame, CA 94010 Carlsbad, CA 1905 Calle Barcelona Suite 101, Carlsbad, CA 92009 South Bay, CA 700-B Allied Way Suite B5.02, El Segundo, CA 90245 Long Beach, CA 6480 E. Pacific Coast Highway Unit D-155, Long Beach, CA 90803 Brentwood, CA 11677 San Vicente Blvd Suite 105, Los Angeles, CA 90049 Venice, CA 1500, Lincoln Boulevard Venice Beach, Los Angeles, CA 90291 Marin, CA 800 Redwood Highway, Mill Valley, CA 94941 Newport Beach, CA 1177 Newport Center Drive, Newport Beach, CA 92660 Palo Alto, CA 228 Stanford Shopping Center (located adjacent to Pressed Juicery & across from GAP), Palo Alto, CA 94304 Pasadena, CA 326 S Lake Ave., Pasadena, CA 91101 San Diego, CA 1220, Cleveland Ave, San Diego, CA 92103 San Francisco – Castro, CA 2280 Market Street (Corner of 16th & Noe; formerly CVS), San Francisco, CA 94114 San Francisco – FiDi, CA 333, Bush Street, San Francisco, CA 94104 San Francisco – Marina, CA 2246, Lombard Street, San Francisco, CA 94123 Santana Row, CA 3060, Olsen Drive Suite 120, San Jose, CA 95128 Santa Monica, CA 500 Broadway, Santa Monica, CA 90401 Studio City, CA 12950 Ventura Blvd., Studio City, CA 91604 Walnut Creek, CA 1380 N. California, Walnut Creek, CA 94596 West Hollywood, CA 8383 Santa Monica Blvd., West Hollywood, CA 90069 COLORADO Denver, CO 260, North Josephine Suite 100, Denver, CO 80206 DISTRICT OF COLUMBIA Dupont Circle, DC 1345 19th St NW, Washington, DC 20036 Navy Yard, DC 300 Tingey St SE # 120, Washington, DC 20003 FLORIDA Aventura, FL 2920, NE 207th St Suite 105, Aventura, FL 33180 Boca Raton, FL 201 Plaza Real suite 2027, Boca Raton, FL 33432 Fort Lauderdale, FL 401 E Las Olas, Fort Lauderdale, FL 33301 Midtown Miami, FL 3250 NE 1st Ave, Suite 105, Miami, FL 33137 Miami Beach, FL 1835, Purdy Ave, Miami Beach, FL 33139 Tampa, FL 1514 W Swann Ave, Tampa, FL 33606 GEORGIA Buckhead, GA 303 East Paces Ferry Rd NE, Atlanta, GA 30305 Midtown Atlanta, GA 1105 W Peachtree St NW, Atlanta, GA 30309 ILLINOIS Lincoln Park, IL 1937, N Halsted, Chicago, IL 60614 River North, IL 11, West Erie Street, Chicago, IL 60654 Wicker Park, IL 1457 N Milwaukee Ave, Chicago, IL 60622 MARYLAND Bethesda, MD 7272 Wisconsin Ave (The Wilson), Bethesda, MD 20814 MASSACHUSETTS Back Bay, MA 455, Stuart Street Boston, MA 02116, Boston, MA 2116 Chestnut Hill, MA 55 Boylston St., 5568 Chestnut Hill, Boston, MA 2467 Boston Downtown, MA 30, Chauncy St, Boston, MA 2110 MINNESOTA Minneapolis, MN 701 N Washington Ave., Minneapolis, MN 55401 NEW JERSEY Hoboken, NJ 119 River St, Hoboken, NJ 7030 NEW YORK Brooklyn Heights, NY 200, Montague, Brooklyn, NY 11201 Williamsburg, NY 510 Driggs Ave, Brooklyn, NY 11211 East 86th, NY 237, E 86th Street, New York, NY 10028 Upper West Side, NY 72-74 W., 69th St, New York, NY 10023 Wall Street, NY 45 Wall St., New York, NY 10005 Chelsea, NY 135 W. 20th St., New York City, NY 10011 East 64th, NY 1216, 2nd Ave, New York City, NY 10065 Noho, NY 419, Lafayette St, New York City, NY 10003 Park Ave South, NY 107, East 27th St, New York City, NY 10016 Tribeca, NY 1 York St., New York City, NY 10013 Long Island City, NY 28-17 42nd Rd, New York City, NY 11101 Roslyn, NY 385 Willis Avenue, Roslyn Heights, NY 11577 Scarsdale, NY 1142, Wilmot Rd, Scarsdale, NY 10583 Southampton, NY 10, Montauk Highway, Southampton, NY 11968 Wainscott, NY 352, Montauk Highway, Wainscott, NY 11975 NORTH CAROLINA Charlotte, NC 2140 South Boulevard, Charlotte, NC 28203 NV Las Vegas, NV 8533 Rozita Lee Ave Suite 105, Las Vegas, NV 89113 OREGON Portland, OR 1210 NW 10th Ave, Portland, OR 97209 PENNSYLVANIA Ardmore, PA 115 Coulter Avenue, Suite 900, Ardmore, PA 19003 Rittenhouse, PA 1911, Sansom Street, Philadelphia, PA 19103 SOUTH CAROLINA Charleston, SC 838 Morrison Dr., Charleston, SC 29403 TENNESSEE Nashville, TN 308, 11th Ave South, Nashville, TN 37203 TEXAS Austin, TX 408 West 2nd Street, Austin, TX 78701 POPUP EVENTS, TX 200 Academy Dr, Austin, TX 78704 Dallas, TX 3600 McKinney Ave #150, Dallas, TX 75204 Houston, TX 1953, West Gray, Houston, TX 77019 Southlake, TX 1081 E. Southlake Blvd., Suite 170, Southlake, TX 76092 UTAH Salt Lake City, UT 2188 Highland Dr Suite 104, Salt Lake City, UT 84106 VIRGINIA Arlington, VA 2825 Wilson Blvd., Arlington, VA 22201 WASHINGTON Seattle, WA 112, Westlake Ave N, Seattle, WA 98109 NEWSLETTER FORM SIGNUP First Name* Last Name* Email* Select Your Studio* Select an Option Calgary Abu Dhabi Kuwait Athens Scottsdale Vancouver Berlin Brentwood Burlingame Carlsbad Long Beach Marin Newport Beach Palo Alto Pasadena San Diego San Francisco – Castro San Francisco – FiDi San Francisco – Marina Santa Monica Santana Row South Bay Studio City Venice Walnut Creek West Hollywood Copenhagen Barcelona Denver Dupont Circle Navy Yard Doha DIFC Dubai Marina Dublin Aventura Boca Raton Fort Lauderdale Miami Beach Midtown Miami Tampa Buckhead Midtown Atlanta Frankfurt Lincoln Park River North Wicker Park Paris Milan Back Bay Boston Downtown Chestnut Hill Madrid Bethesda Minneapolis Charlotte Hoboken Bahrain King's Cross Martin Place Surry Hills Las Vegas Brooklyn Heights Chelsea East 64th East 86th Long Island City Noho Park Ave South Roslyn Scarsdale Southampton Tribeca Upper West Side Wainscott Wall Street Williamsburg Downtown Toronto - Richmond St. Yorkville Portland Barcode Oslo Ardmore Rittenhouse Charleston Orchard Raffles Place Stockholm Nashville Austin Dallas Houston POPUP EVENTS Southlake Canary Wharf Liverpool London Central London East London Soho London SW1 London West Manchester MC",
+  "status": 200,
+  "pageHeight": 6996,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/barrys-02-studios.png"
+}

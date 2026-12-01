@@ -1,0 +1,379 @@
+{
+  "url": "https://www.corepoweryoga.com/yoga-studio/all-locations/austin",
+  "title": "Yoga Studios in Austin, TX | CorePower Yoga",
+  "description": "Find all CorePower Yoga studios in Austin, TX. See class schedules for our local studios and learn about in-studio and out-of-studio happenings.",
+  "ogTitle": "Yoga Studios in Austin, TX | CorePower Yoga",
+  "h1": "Austin Yoga Studios",
+  "h1Font": "Poppins, sans-serif",
+  "bodyFont": "Poppins, sans-serif",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(27, 27, 27)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(255, 132, 4) (6%)",
+    "rgb(255, 255, 255) (5%)",
+    "rgb(0, 0, 0) (3%)",
+    "rgb(255, 184, 28) (3%)",
+    "rgb(27, 27, 27) (2%)"
+  ],
+  "textByArea": [
+    "rgb(27, 27, 27) (678%)",
+    "rgb(255, 255, 255) (106%)",
+    "rgb(15, 111, 163) (3%)",
+    "rgb(158, 158, 158) (2%)"
+  ],
+  "heroText": [
+    {
+      "t": "Local Events",
+      "size": 40,
+      "y": 235
+    },
+    {
+      "t": "Austin Yoga Studios",
+      "size": 40,
+      "y": 386
+    },
+    {
+      "t": "Local Events",
+      "size": 32,
+      "y": 545
+    },
+    {
+      "t": "Our Studios",
+      "size": 24,
+      "y": 545
+    },
+    {
+      "t": "Tomorrow, Tue, Nov 17",
+      "size": 21,
+      "y": 830
+    },
+    {
+      "t": "In Studio",
+      "size": 18,
+      "y": 607
+    },
+    {
+      "t": "Out Of Studio",
+      "size": 18,
+      "y": 607
+    },
+    {
+      "t": "Connect with us",
+      "size": 18,
+      "y": 762
+    },
+    {
+      "t": "Discover the magic of CorePower Austin!",
+      "size": 16,
+      "y": 450
+    },
+    {
+      "t": "Free Community Flow Classes happen on the first Sunday of the month at CorePower studios nationwide. Join us monthly for a heated flow!",
+      "size": 16,
+      "y": 738
+    },
+    {
+      "t": "Cedar Park",
+      "size": 16,
+      "y": 600
+    },
+    {
+      "t": "Monarch",
+      "size": 16,
+      "y": 642
+    },
+    {
+      "t": "Mueller",
+      "size": 16,
+      "y": 684
+    },
+    {
+      "t": "South Lamar",
+      "size": 16,
+      "y": 600
+    }
+  ],
+  "ctas": [
+    {
+      "t": "Unlock early access",
+      "href": "/content/sweepstakes",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "Learn more",
+      "href": "/content/new-studio-openings",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "CorePower Shop",
+      "href": "https://shop.corepoweryoga.com/",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Gift Cards",
+      "href": "/content/gift-cards",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Start My Free Week",
+      "href": "/yoga-studio/all-locations/austin#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "BOOK",
+      "href": "/yoga-schedules",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BUY",
+      "href": "/content/buy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "STUDIOS",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "LEARN",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "/content/yoga-teacher-training",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BOOK A CLASS",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 87
+    },
+    {
+      "t": "SEE REGION’S CLASS SCHEDULE",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 411
+    },
+    {
+      "t": "Cedar Park",
+      "href": "/yoga-studios/tx/austin/cedar-park",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(15, 111, 163)",
+      "y": 600
+    },
+    {
+      "t": "Monarch",
+      "href": "/yoga-studios/tx/austin/monarch",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(15, 111, 163)",
+      "y": 642
+    },
+    {
+      "t": "Mueller",
+      "href": "/yoga-studios/tx/austin/mueller",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(15, 111, 163)",
+      "y": 684
+    },
+    {
+      "t": "South Lamar",
+      "href": "/yoga-studios/tx/austin/south-lamar",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(15, 111, 163)",
+      "y": 600
+    },
+    {
+      "t": "Triangle",
+      "href": "/yoga-studios/tx/austin/triangle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(15, 111, 163)",
+      "y": 642
+    }
+  ],
+  "nav": [
+    {
+      "t": "BOOK",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "BUY",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "STUDIOS",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "LEARN",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "https://www.corepoweryoga.com/content/yoga-teacher-training"
+    }
+  ],
+  "links": [
+    {
+      "t": "New studios opening! Sign up early to lock-in 25% off member",
+      "href": "https://www.corepoweryoga.com/content/new-studio-openings"
+    },
+    {
+      "t": "Start My Free Week",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations/austin#"
+    },
+    {
+      "t": "Book",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "Studio Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio"
+    },
+    {
+      "t": "Live Stream Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/live"
+    },
+    {
+      "t": "View All",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes"
+    },
+    {
+      "t": "CorePower 1",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-1/studio"
+    },
+    {
+      "t": "CorePower 2",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-2/studio"
+    },
+    {
+      "t": "Yoga Sculpt",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/yoga-sculpt/studio"
+    },
+    {
+      "t": "CorePower Strength X",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-strength-x/studio"
+    },
+    {
+      "t": "Hot Power Fusion",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/hot-power-fusion/studio"
+    },
+    {
+      "t": "CoreRestore",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corerestore/studio"
+    },
+    {
+      "t": "Memberships & Class Packs",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "Discounted First Month",
+      "href": "https://www.corepoweryoga.com/content/membership-offers"
+    },
+    {
+      "t": "Verify & Save",
+      "href": "https://www.corepoweryoga.com/content/special-pricing-eligible-groups-overview"
+    },
+    {
+      "t": "Studios",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "In-Studio Experience",
+      "href": "https://www.corepoweryoga.com/content/our-studios"
+    },
+    {
+      "t": "Find a Teacher",
+      "href": "https://www.corepoweryoga.com/content/teachers"
+    },
+    {
+      "t": "Free Week",
+      "href": "https://www.corepoweryoga.com/content/new-student-offers"
+    },
+    {
+      "t": "First-Timers",
+      "href": "https://www.corepoweryoga.com/content/first-timers-studio"
+    },
+    {
+      "t": "Cedar Park",
+      "href": "https://www.corepoweryoga.com/yoga-studios/tx/austin/cedar-park"
+    },
+    {
+      "t": "Monarch",
+      "href": "https://www.corepoweryoga.com/yoga-studios/tx/austin/monarch"
+    },
+    {
+      "t": "Mueller",
+      "href": "https://www.corepoweryoga.com/yoga-studios/tx/austin/mueller"
+    },
+    {
+      "t": "South Lamar",
+      "href": "https://www.corepoweryoga.com/yoga-studios/tx/austin/south-lamar"
+    },
+    {
+      "t": "Triangle",
+      "href": "https://www.corepoweryoga.com/yoga-studios/tx/austin/triangle"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/CorePowerYoga"
+    },
+    {
+      "t": "SEE SCHEDULE",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio?centerId=d810c305-2816-4a92-8c3d-47fe0a69d63a"
+    },
+    {
+      "t": "SEE SCHEDULE",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio?centerId=a9d80dd6-0610-4584-b945-f297122d6268"
+    },
+    {
+      "t": "SEE SCHEDULE",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio?centerId=a70ef30a-8aae-4f39-aed7-d6e406389450"
+    },
+    {
+      "t": "SEE SCHEDULE",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio?centerId=5262c2d4-7f8f-4d15-9adf-5ba107409b30"
+    },
+    {
+      "t": "SEE SCHEDULE",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio?centerId=96efaaaa-b040-4d12-8829-51317dd8c1c2"
+    },
+    {
+      "t": "Android App",
+      "href": "https://play.google.com/store/apps/details?id=com.corepowerschedule"
+    }
+  ],
+  "headings": [
+    "Local Events",
+    "Local Events",
+    "Studios in Austin Region"
+  ],
+  "bodyText": "Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access CorePower Shop Gift Cards Start My Free Week BOOK BUY STUDIOS LEARN TEACHER TRAINING BOOK A CLASS Local Events Austin Yoga Studios Discover the magic of CorePower Austin! SEE REGION’S CLASS SCHEDULE Local Events In Studio Out Of Studio Tomorrow, Tue, Nov 17 Free Community Flow Classes happen on the first Sunday of the month at CorePower studios nationwide. Join us monthly for a heated flow! Tomorrow, Tue, Nov 17 2 classes 7:00 pm CST YS - Yoga Sculpt: Free Community Class - Teachers-In-Training Cedar Park CPY Staff BOOK 8:30 pm CST YS - Yoga Sculpt: Free Community Class - Teachers-In-Training Cedar Park CPY Staff BOOK Sat, Nov 21 9 classes 8:15 am CST C3 - CorePower Yoga 3: 75 min: Opening Day 🎉 Glow With the Flow: 90s Edition ✨ South Lamar Karin C BOOK 9:00 am CST YS - Yoga Sculpt: Opening Day 🎉 Glow Club: Sculpt After Dark 🪩 ✨ South Lamar Ashleigh L JOIN WAITLIST 10:00 am CST HPF - Hot Power Fusion: Opening Day 🎉 South Lamar Karin C BOOK 10:30 am CST YS - Yoga Sculpt: Opening Day 🎉 Fire & Flow 🔥❤️🧘‍♀️ South Lamar Marissa F BOOK 11:30 am CST C2 - CorePower Yoga 2: Opening Day 🎉 Spicy Mandala Flow🌶️ South Lamar Noelle H BOOK 12:00 pm CST YS - Yoga Sculpt: Opening Day 🎉 South Lamar Elena G BOOK 1:00 pm CST CSX - CorePower Strength X (Glutes + Core): Opening Day 🎉 South Lamar Karin C BOOK 1:30 pm CST YS - Yoga Sculpt: Opening Day 🎉 South Lamar Noelle H BOOK 3:30 pm CST C2 - CorePower Yoga 2: Opening Day 🎉 The Weeknd & Friends ❤️🎶 South Lamar Gerri G BOOK Sun, Nov 22 5 classes 8:30 am CST C2 - CorePower Yoga 2: Noah Kahan Flow ✨🧘🏼‍♂️ South Lamar Gerri G BOOK 9:00 am CST YS - Yoga Sculpt: Fire & Flow🔥❤️🧘‍♀️ South Lamar Marissa F BOOK 10:30 am CST YS - Yoga Sculpt: Fire & Flow🔥❤️🧘‍♀️ South Lamar Marissa F BOOK 1:00 pm CST C2 - CorePower Yoga 2: Noah Kahan Flow ✨🧘🏼‍♂️ South Lamar Gerri G BOOK 5:30 pm CST C2 - CorePower Yoga 2: Root to Rise: Grounded in Growth 🧘‍♀️🌱✨ South Lamar Reilly L BOOK Mon, Nov 23 3 classes 7:15 am CST YS - Yoga Sculpt: Fire & Flow🔥❤️🧘‍♀️ South Lamar Marissa F BOOK 5:45 pm CST YS - Yoga Sculpt: Rave, Rinse, Repeat 🪩 ✨🎧 South Lamar Ashleigh L BOOK 7:15 pm CST YS - Yoga Sculpt: 2000s Throwback 💿✨🦋 South Lamar Jade H BOOK LOAD MORE Our Studios Cedar Park Monarch Mueller South Lamar Triangle Connect with us #CorePowerYogaAustin Studios in Austin Region Previous Monarch 801 West 5th Street Austin, TX 78703 SEE SCHEDULE Mueller 1701 Simond Ave #103 Austin, TX 78723 SEE SCHEDULE South Lamar 3001 S Lamar Blvd Building G Suite 300 Austin, TX 78704 SEE SCHEDULE Triangle 4616 Triangle Avenue Austin, TX 78751 SEE SCHEDULE Cedar Park 1335 East Whitestone Boulevard Cedar Park, TX 78613 SEE SCHEDULE Monarch 801 West 5th Street Austin, TX 78703 SEE SCHEDULE Mueller 1701 Simond Ave #103 Austin, TX 78723 SEE SCHEDULE South Lamar 3001 S Lamar Blvd Building G Suite 300 Austin, TX 78704 SEE SCHEDULE Triangle 4616 Triangle Avenue Austin, TX 78751 SEE SCHEDULE Cedar Park 1335 East Whitestone Boulevard Cedar Park, TX 78613 SEE SCHEDULE Monarch 801 West 5th Street Austin, TX 78703 SEE SCHEDULE Mueller 1701 Simond Ave #103 Austin, TX 78723 SEE SCHEDULE South Lamar 3001 S Lamar Blvd Building G Suite 300 Austin, TX 78704 SEE SCHEDULE Triangle 4616 Triangle Avenue Austin, TX 78751 SEE SCHEDULE Next Stay Connected Email Address Zip Phone Number By submitting this form, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from CorePower Yoga, LLC at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Msg frequency varies. Msg & data rates may apply. View Terms & Privacy. SUBSCRIBE FOR STUDENTS Memberships CorePower Shop Gift Cards Verify & Save HELP Help Center Contact Us COREPOWER About Us Careers Our Team Our Teachers #POWERTOGETHER iPhone App Android App ©2026 CorePower Yoga Terms of UsePrivacy PolicyCookie PolicyCalifornia PrivacyAccessibilityGift Card Terms & ConditionsPrivacy Preferences /yoga-studio/all-locations/austin",
+  "status": 200,
+  "pageHeight": 4931,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/corepower-02-austin.png"
+}

@@ -1,0 +1,322 @@
+{
+  "url": "https://www.barrys.com/schedule/austin",
+  "title": "Austin Class Schedule: Reserve Your Spot | Barry’s",
+  "description": "View the class schedule, reserve a class, or join the waitlist at Barry's Austin",
+  "ogTitle": "Austin Class Schedule: Reserve Your Spot | Barry’s",
+  "h1": "AUSTIN",
+  "h1Font": "Antenna, Arial, sans-serif",
+  "bodyFont": "\"Benton Sans Pro\", Arial, sans-serif",
+  "bodyBg": "rgb(247, 247, 247)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(247, 247, 247) (130%)",
+    "rgb(255, 255, 255) (59%)",
+    "rgb(17, 17, 17) (1%)",
+    "rgba(128, 128, 128, 0) (1%)",
+    "rgba(235, 234, 232, 0.1) (1%)"
+  ],
+  "textByArea": [
+    "rgb(0, 0, 0) (550%)",
+    "rgb(17, 17, 17) (11%)",
+    "rgb(255, 255, 255) (5%)",
+    "rgb(51, 51, 51) (0%)",
+    "rgb(85, 86, 89) (0%)",
+    "rgb(148, 148, 148) (0%)"
+  ],
+  "heroText": [
+    {
+      "t": "AUSTIN",
+      "size": 32,
+      "y": 142
+    },
+    {
+      "t": "LET'S SCHEDULE YOUR FIRST CLASS",
+      "size": 32,
+      "y": 588
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "size": 14,
+      "y": 230
+    },
+    {
+      "t": "RETURNING CLIENT",
+      "size": 14,
+      "y": 298
+    },
+    {
+      "t": "Change Location",
+      "size": 14,
+      "y": 357
+    },
+    {
+      "t": "Studio Home",
+      "size": 14,
+      "y": 517
+    },
+    {
+      "t": "Pricing",
+      "size": 14,
+      "y": 517
+    },
+    {
+      "t": "The Workout",
+      "size": 14,
+      "y": 515
+    },
+    {
+      "t": "Lifestyle",
+      "size": 14,
+      "y": 516
+    },
+    {
+      "t": "Schedule",
+      "size": 14,
+      "y": 517
+    },
+    {
+      "t": "LOCATIONS",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "THE WORKOUT",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "BARRY'S X",
+      "size": 12,
+      "y": 34
+    }
+  ],
+  "ctas": [
+    {
+      "t": "LOCATIONS",
+      "href": "/studios",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "THE WORKOUT",
+      "href": "/the-workout",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "href": "/the-lifestyle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "BARRY'S X",
+      "href": "https://barrysx.com",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "SHOP",
+      "href": "https://shop.barrys.com",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "/studios",
+      "bg": "rgba(235, 234, 232, 0.1)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 20
+    },
+    {
+      "t": "MY ACCOUNT",
+      "href": "/my-account",
+      "bg": "rgba(235, 234, 232, 0.1)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 20
+    },
+    {
+      "t": "RETURNING CLIENT",
+      "href": "/booking-returning",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 285
+    },
+    {
+      "t": "Change Location",
+      "href": "/studios",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 357
+    },
+    {
+      "t": "Studio Home",
+      "href": "#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "Pricing",
+      "href": "/pricing/austin",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "The Workout",
+      "href": "#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "Lifestyle",
+      "href": "/studio/austin",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "Schedule",
+      "href": "#",
+      "bg": "rgb(17, 17, 17)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    }
+  ],
+  "nav": [
+    {
+      "t": "LOCATIONS",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "THE WORKOUT",
+      "href": "https://www.barrys.com/the-workout"
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "href": "https://www.barrys.com/the-lifestyle"
+    },
+    {
+      "t": "BARRY'S X",
+      "href": "https://barrysx.com/"
+    },
+    {
+      "t": "SHOP",
+      "href": "https://shop.barrys.com/"
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "MY ACCOUNT",
+      "href": "https://www.barrys.com/my-account"
+    }
+  ],
+  "links": [
+    {
+      "t": "Consent",
+      "href": "https://www.barrys.com/schedule/austin#"
+    },
+    {
+      "t": "Learn more about this provider",
+      "href": "https://www.facebook.com/policy.php/"
+    },
+    {
+      "t": "Book Your First Class",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/BarrysBootcamp/"
+    },
+    {
+      "t": "English",
+      "href": "https://www.barrys.com/schedule/austin"
+    },
+    {
+      "t": "Spanish",
+      "href": "https://www.barrys.com/es/schedule/austin"
+    },
+    {
+      "t": "Italian",
+      "href": "https://www.barrys.com/it/schedule/austin"
+    },
+    {
+      "t": "French",
+      "href": "https://www.barrys.com/fr/schedule/austin"
+    },
+    {
+      "t": "Swedish",
+      "href": "https://www.barrys.com/sv/schedule/austin"
+    },
+    {
+      "t": "Danish",
+      "href": "https://www.barrys.com/da/schedule/austin"
+    },
+    {
+      "t": "Arabic",
+      "href": "https://www.barrys.com/ar/schedule/austin"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/schedule/austin?33a392b0_page=2"
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "https://www.barrys.com/booking"
+    },
+    {
+      "t": "RETURNING CLIENT",
+      "href": "https://www.barrys.com/booking-returning"
+    },
+    {
+      "t": "Change Location",
+      "href": "https://www.barrys.com/booking?_mt=%2Fschedule%2Fdaily%2F9690%3Flocations%3D9733%26login%3Dtrue&flow=returning&location=9733&regionId=9690&sourcePath=%2Fschedule"
+    },
+    {
+      "t": "Pricing",
+      "href": "https://www.barrys.com/pricing/austin"
+    },
+    {
+      "t": "Lifestyle",
+      "href": "https://www.barrys.com/studio/austin"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/schedule/austin?94907957_page=2"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/schedule/austin?839c9d08_page=2"
+    },
+    {
+      "t": "Global Expansion",
+      "href": "https://www.barrys.com/studios-coming-soon"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/BarrysBootcamp"
+    }
+  ],
+  "headings": [
+    "NEWSLETTER FORM SIGNUP"
+  ],
+  "bodyText": "LOCATIONS THE WORKOUT THE LIFESTYLE BARRY'S X SHOP BOOK YOUR FIRST CLASS MY ACCOUNT AUSTIN BOOK YOUR FIRST CLASS RETURNING CLIENT Change Location Studio Home Pricing The Workout Lifestyle Schedule LET'S SCHEDULE YOUR FIRST CLASS NEWSLETTER FORM SIGNUP First Name* Last Name* Email* Select Your Studio* Select an Option Calgary Abu Dhabi Kuwait Athens Scottsdale Vancouver Berlin Brentwood Burlingame Carlsbad Long Beach Marin Newport Beach Palo Alto Pasadena San Diego San Francisco – Castro San Francisco – FiDi San Francisco – Marina Santa Monica Santana Row South Bay Studio City Venice Walnut Creek West Hollywood Copenhagen Barcelona Denver Dupont Circle Navy Yard Doha DIFC Dubai Marina Dublin Aventura Boca Raton Fort Lauderdale Miami Beach Midtown Miami Tampa Buckhead Midtown Atlanta Frankfurt Lincoln Park River North Wicker Park Paris Milan Back Bay Boston Downtown Chestnut Hill Madrid Bethesda Minneapolis Charlotte Hoboken Bahrain King's Cross Martin Place Surry Hills Las Vegas Brooklyn Heights Chelsea East 64th East 86th Long Island City Noho Park Ave South Roslyn Scarsdale Southampton Tribeca Upper West Side Wainscott Wall Street Williamsburg Downtown Toronto - Richmond St. Yorkville Portland Barcode Oslo Ardmore Rittenhouse Charleston Orchard Raffles Place Stockholm Nashville Austin Dallas Houston POPUP EVENTS Southlake Canary Wharf Liverpool London Central London East London Soho London SW1 London West Manchester MCR St Paul's Salt Lake City Helsinki Arlington Gothenburg Bergen Fana South Yarra Seattle Zurich First Time to Barry's?* YES NO I have read and agree to the Privacy Policy MY ACCOUNT BOOK YOUR FIRST CLASS About Us Barrys Ride Barry's X Blogs Careers Community Events Contact Us Corporate Events FAQ Franchise Fuel Bar Gift Cards Global Expansion Instructors Loyalty Accessibility Statement Terms of Service Privacy Policy Cookie Policy | APP The Best (Digital) Workout in the World — Now in Your Pocket. Language English ©Barry's 2026",
+  "status": 200,
+  "pageHeight": 2136,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/barrys-05-austin-schedule.png"
+}
