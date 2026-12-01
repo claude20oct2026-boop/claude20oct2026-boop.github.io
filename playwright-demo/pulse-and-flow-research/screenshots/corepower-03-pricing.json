@@ -1,0 +1,395 @@
+{
+  "url": "https://www.corepoweryoga.com/content/buy",
+  "title": "Yoga Memberships & Class Packs | Flow with CorePower Yoga",
+  "description": "Select from a variety of membership and class pack offerings that meet you needs. New to CorePower? Try a free week of unlimited classes.",
+  "ogTitle": "Yoga Memberships & Class Packs | Flow with CorePower Yoga",
+  "h1": "Memberships& class packs",
+  "h1Font": "Poppins, sans-serif",
+  "bodyFont": "Poppins, sans-serif",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(27, 27, 27)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(255, 255, 255) (25%)",
+    "rgb(242, 242, 242) (15%)",
+    "rgb(231, 223, 207) (8%)",
+    "rgb(255, 132, 4) (7%)",
+    "rgb(0, 0, 0) (6%)",
+    "rgb(27, 27, 27) (1%)"
+  ],
+  "textByArea": [
+    "rgb(27, 27, 27) (945%)",
+    "rgb(255, 255, 255) (117%)",
+    "rgb(15, 111, 163) (2%)",
+    "rgb(255, 130, 0) (0%)",
+    "rgb(35, 185, 123) (0%)"
+  ],
+  "heroText": [
+    {
+      "t": "Memberships & Class Packs",
+      "size": 40,
+      "y": 235
+    },
+    {
+      "t": "For You",
+      "size": 40,
+      "y": 498
+    },
+    {
+      "t": "Free Week",
+      "size": 30,
+      "y": 708
+    },
+    {
+      "t": "Intro Month Membership",
+      "size": 30,
+      "y": 708
+    },
+    {
+      "t": "No Credit Card Required",
+      "size": 18,
+      "y": 828
+    },
+    {
+      "t": "First Month starting at $109",
+      "size": 18,
+      "y": 828
+    },
+    {
+      "t": "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and ta",
+      "size": 16,
+      "y": 813
+    },
+    {
+      "t": "Privacy Policy",
+      "size": 16,
+      "y": 832
+    },
+    {
+      "t": "Accept",
+      "size": 16,
+      "y": 796
+    },
+    {
+      "t": "Deny Non-Essential",
+      "size": 16,
+      "y": 838
+    },
+    {
+      "t": "Pricing for:",
+      "size": 16,
+      "y": 377
+    },
+    {
+      "t": "For You",
+      "size": 16,
+      "y": 666
+    },
+    {
+      "t": "Memberships",
+      "size": 16,
+      "y": 706
+    },
+    {
+      "t": "Studio Class Packs",
+      "size": 16,
+      "y": 746
+    }
+  ],
+  "ctas": [
+    {
+      "t": "Privacy Policy",
+      "href": "https://www.corepoweryoga.com/content/privacy-policy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(35, 185, 123)",
+      "y": 832
+    },
+    {
+      "t": "Accept",
+      "href": "",
+      "bg": "rgb(255, 132, 4)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 796
+    },
+    {
+      "t": "Deny Non-Essential",
+      "href": "",
+      "bg": "rgb(255, 132, 4)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 838
+    },
+    {
+      "t": "Unlock early access",
+      "href": "/content/sweepstakes",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "Learn more",
+      "href": "/content/new-studio-openings",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "CorePower Shop",
+      "href": "https://shop.corepoweryoga.com/",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Gift Cards",
+      "href": "/content/gift-cards",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Start My Free Week",
+      "href": "/content/buy#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "BOOK",
+      "href": "/yoga-schedules",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BUY",
+      "href": "/content/buy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "STUDIOS",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "LEARN",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "/content/yoga-teacher-training",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BOOK A CLASS",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 87
+    },
+    {
+      "t": "For You",
+      "href": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 666
+    },
+    {
+      "t": "Memberships",
+      "href": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 706
+    },
+    {
+      "t": "Studio Class Packs",
+      "href": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 746
+    },
+    {
+      "t": "Online",
+      "href": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 786
+    },
+    {
+      "t": "GET MY FREE WEEK",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 876
+    },
+    {
+      "t": "Learn More",
+      "href": "/content/new-student-offers",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(15, 111, 163)",
+      "y": 886
+    },
+    {
+      "t": "SELECT STUDIO",
+      "href": "",
+      "bg": "rgb(231, 223, 207)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 892
+    }
+  ],
+  "nav": [
+    {
+      "t": "BOOK",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "BUY",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "STUDIOS",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "LEARN",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "https://www.corepoweryoga.com/content/yoga-teacher-training"
+    }
+  ],
+  "links": [
+    {
+      "t": "New studios opening! Sign up early to lock-in 25% off member",
+      "href": "https://www.corepoweryoga.com/content/new-studio-openings"
+    },
+    {
+      "t": "Book",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "Studio Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio"
+    },
+    {
+      "t": "Live Stream Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/live"
+    },
+    {
+      "t": "View All",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes"
+    },
+    {
+      "t": "CorePower 1",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-1/studio"
+    },
+    {
+      "t": "CorePower 2",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-2/studio"
+    },
+    {
+      "t": "Yoga Sculpt",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/yoga-sculpt/studio"
+    },
+    {
+      "t": "CorePower Strength X",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-strength-x/studio"
+    },
+    {
+      "t": "Hot Power Fusion",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/hot-power-fusion/studio"
+    },
+    {
+      "t": "CoreRestore",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corerestore/studio"
+    },
+    {
+      "t": "Memberships & Class Packs",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "Discounted First Month",
+      "href": "https://www.corepoweryoga.com/content/membership-offers"
+    },
+    {
+      "t": "Verify & Save",
+      "href": "https://www.corepoweryoga.com/content/special-pricing-eligible-groups-overview"
+    },
+    {
+      "t": "Studios",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "In-Studio Experience",
+      "href": "https://www.corepoweryoga.com/content/our-studios"
+    },
+    {
+      "t": "Find a Teacher",
+      "href": "https://www.corepoweryoga.com/content/teachers"
+    },
+    {
+      "t": "Free Week",
+      "href": "https://www.corepoweryoga.com/content/new-student-offers"
+    },
+    {
+      "t": "First-Timers",
+      "href": "https://www.corepoweryoga.com/content/first-timers-studio"
+    },
+    {
+      "t": "Learn More",
+      "href": "https://www.corepoweryoga.com/content/all-access-membership"
+    },
+    {
+      "t": "More About Studio Classes",
+      "href": "https://www.corepoweryoga.com/content/studio-class-packs"
+    },
+    {
+      "t": "Learn More",
+      "href": "https://www.corepoweryoga.com/content/at-home-membership"
+    },
+    {
+      "t": "More About Live Classes",
+      "href": "https://www.corepoweryoga.com/content/live-class-packs"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/CorePowerYoga"
+    },
+    {
+      "t": "Android App",
+      "href": "https://play.google.com/store/apps/details?id=com.corepowerschedule"
+    }
+  ],
+  "headings": [
+    "For You",
+    "Free Week",
+    "Intro Month Membership",
+    "Memberships",
+    "All Access Membership",
+    "Intro Month Membership",
+    "Studio Class Packs",
+    "1 Studio Class",
+    "5 Studio Classes",
+    "10 Studio Classes",
+    "20 Studio Classes",
+    "Online",
+    "At Home Membership",
+    "1 Live Class",
+    "5 Live Classes",
+    "Gift Cards",
+    "Compare Benefits"
+  ],
+  "bodyText": "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and targeted advertising. Privacy Policy Accept Deny Non-Essential Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access CorePower Shop Gift Cards Start My Free Week BOOK BUY STUDIOS LEARN TEACHER TRAINING BOOK A CLASS Memberships & Class Packs Pricing for: Select your studio AVAILABLE OPTIONS For You Memberships Studio Class Packs Online Gift Cards eligible Learn more 20% Off for Eligible Groups on All Access Membership and Class Packs VERIFY & SAVE For You RECOMMENDED FOR YOU New Student Offer Free Week New to CorePower Yoga? Explore all we have to offer with a free week of unlimited classes! No Credit Card Required GET MY FREE WEEK Learn More New Member Promo Intro Month Membership With unlimited access to all studio and online classes, an All Access Membership is more cost-effective than you may think! First Month starting at $109 SELECT STUDIO Learn More *The foregoing is a summary only and is subject to the CorePower Yoga Terms of Use which include an Arbitration Agreement and class action waiver. Pricing excludes applicable taxes, assessments, and CorePower surcharges. Membership purchases are nonrefundable except where required by law. Memberships All Access Membership Unlimited Studio • Live • On Demand Prices vary by studio SELECT STUDIO Learn More New Member Promo Intro Month Membership With unlimited access to all studio and online classes, an All Access Membership is more cost-effective than you may think! First Month starting at $109 SELECT STUDIO Learn More *The foregoing is a summary only and is subject to the CorePower Yoga Terms of Use which include an Arbitration Agreement and class action waiver. Pricing excludes applicable taxes, assessments, and CorePower surcharges. Membership purchases are nonrefundable except where required by law. Studio Class Packs 1 Studio Class Expires 30 days Use at any CorePower Yoga Studio* SELECT STUDIO 5 Studio Classes Expires 6 months Use at any CorePower Yoga Studio* SELECT STUDIO 10 Studio Classes Expires 1 year Use at any CorePower Yoga Studio* SELECT STUDIO 20 Studio Classes Expires 1 year Use at any CorePower Yoga Studio* SELECT STUDIO More About Studio Classes *Classes expire on the date shown at checkout and can be used at almost any CorePower Yoga studio. See detail at checkout and our Terms. Not sure what's best for you? COMPARE MEMBERSHIPS Online At Home Membership Get unlimited access to livestream and on-demand classes for just $19.99/mo for the life of your membership. Only $19.99 / mo $49 / mo Use code ATHOME19 BUY MEMBERSHIP Learn More *The foregoing is a summary only and is subject to the CorePower Yoga Terms of Use which include an Arbitration Agreement and class action waiver. Pricing excludes applicable taxes, assessments, and CorePower surcharges. Membership purchases are nonrefundable except where required by law. 1 Live Class Expires 30 days Use for any livestream class $18 / Single Live Class BUY CLASS PACK 5 Live Classes Expires 60 days Use for any livestream class $75 / 5 Live Classes BUY CLASS PACK More About Live Classes *Classes expire on the date shown at checkout and can be used on almost any livestream class. See detail at checkout and our Terms. Gift Cards Give one or use it yourself! Get flowing with Live or Studio Class Packs and gear up with in-studio retail BUY GIFT CARDS *Pricing excludes applicable taxes and assessments. Purchases are nonrefundable and nontransferable. See full terms of use at Gift Cards Terms and Conditions. Compare Benefits Features All Access Learn more Studio Class Packs Learn more At Home Learn more Live Class Packs Learn more Studio Access Unlimited Live Access Unlimited Unlimited On Demand Access Unlimited Unlimited Buddy Pass 2 passes / billing cycle 15% off Retail Freeze or Cancel anytime* Special Studio Events Advanced Booking 14-day booking 7-day booking 7-day booking 7-day booking Access to all Studios** 20% off Teacher Training *Cancellation is subject to 30-days prior notice or $15/month required to freeze account (At Home and Intro Month memberships cannot be frozen). To cancel your Monthly Program membership, go to your dashboard and click “My Membership” then click “Cancel Membership” or call 1-833-448-2561. **Surcharges may apply in New York Membership Benefits FAQ Are you still offering a discounted rate for students and seniors? Why does membership pricing vary by location? I’m not sure I’m ready for membership. What are my other options? Do members have unlimited access to CorePower Live and CorePower Yoga On Demand? SEE MORE Stay Connected Email Address Zip Phone Number By submitting this form, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from CorePower Yoga, LLC at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Msg frequency varies. Msg & data rates may apply. View Terms & Privacy. SUBSCRIBE FOR STUDENTS Memberships CorePower Shop Gift Cards Verify & Save HELP Help Center Contact Us COREPOWER About Us Careers Our Team Our Teachers #POWERTOGETHER iPhone App Android App ©2026 CorePower Yoga Terms of UsePrivacy PolicyCookie PolicyCalifornia PrivacyAccessibilityGift Card Terms & ConditionsPrivacy Preferences",
+  "status": 200,
+  "pageHeight": 7217,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/corepower-03-pricing.png"
+}

@@ -1,0 +1,53 @@
+NUMBERED SLIDE OUTLINE — Hebrew deck, English technical terms
+01 | From chat to a working business agent — lesson goal
+02 | Today's roadmap — theory, live build, automation, optional practice
+03 | Chat vs workflow vs agent — judgment versus fixed steps
+04 | Skills, plugins, connectors, tools — recap and distinctions
+05 | Live demo: Playwright — an existing tool
+06 | Skills are customizable — manual SKILL.md calculator demo
+07 | Our business: online electronics store — the customer service problem
+08 | Inputs and outputs — emails, orders, policies, examples, drafts
+09 | Human approval — never automatically send or approve refunds
+10 | Why not just prompt Claude? — repeated lookup logic, cost, inconsistency
+11 | Reusable custom tools — deterministic logic and independent tests
+12 | Python setup — install, verify, execute a script
+13 | Three lookup tools — order ID, email, phone
+14 | Test before integration — known, missing, ambiguous results
+15 | Without MCP — skill invokes Python scripts through terminal
+16 | With MCP — discovery, schemas, invocation, server diagram
+17 | MCP trade-offs — reuse, persistence, configuration and scopes
+18 | Order Lookup Skill — decision tree and clarification path
+19 | Connect Gmail — permissions, test inbox and draft capability
+20 | Project structure — annotated folder tree
+21 | CLAUDE.md — project handbook and shared safety rules
+22 | Policies and 20 example replies — business rules versus writing style
+23 | Agent definition — role, objective, skill, policies and boundaries
+24 | Architecture together — agent, Gmail, skill, tools, DB, drafts
+25 | Live demo: invoke the agent — explicit prompt and delegation
+26 | Test the agent — unseen cases, identity, prompt injection, duplicates
+27 | Secrets before GitHub — .env, .gitignore, no credentials in code
+28 | GitHub for business owners — repo, commit, push
+29 | Claude-assisted GitHub onboarding — install, authenticate, verify, push
+30 | Invocation ladder — manual to autonomous workflows
+31 | Loop — repeated execution for quick testing
+32 | OS scheduler — non-interactive CLI and Windows Task Scheduler
+33 | Claude Desktop local scheduling — GUI option and machine dependency
+34 | Claude cloud execution — repository and remote environment
+35 | Cloud scheduling — time/event/API options subject to verification
+36 | Cloud readiness checklist — Gmail, dependencies, secrets, state
+37 | Mobile activation — Claude app and HTTP shortcuts where supported
+38 | Why upgrade to GitHub Actions? — orchestration and control
+39 | GitHub Actions anatomy — event, runner, jobs, steps, logs
+40 | API keys and billing — Anthropic Console, limits, separate usage
+41 | GitHub Actions Secrets and Gmail authentication — independent credentials
+42 | Vibe-code a workflow — checkout, install, run, validate
+43 | Live demo: manual workflow run — logs and results
+44 | Time-driven versus event-driven — avoid unnecessary AI calls
+45 | Trigger gallery — cron, push, issues, PR, manual, API
+46 | Live demo: push a file / open an issue — filters and safe handling
+47 | One-tap phone trigger — GitHub workflow_dispatch API
+48 | Compare execution options — dependencies, flexibility, cost, complexity
+49 | Production habits — approval, permissions, state, retries, monitoring
+50 | Optional hands-on — students run the local agent
+51 | Optional quotation agent — same architecture, new tools and skill
+52 | Recap — reusable method for the next business agent

@@ -1,0 +1,344 @@
+{
+  "url": "https://www.barrys.com/studio/austin",
+  "title": "Gym Near Me in Austin, TX: Book a Workout Class | Barry's",
+  "description": "Learn more about Barry's Austin location. Book or buy classes today to get the best workout of your life!",
+  "ogTitle": "Gym Near Me in Austin, TX: Book a Workout Class | Barry's",
+  "h1": "AUSTIN",
+  "h1Font": "Antenna, Arial, sans-serif",
+  "bodyFont": "\"Benton Sans Pro\", Arial, sans-serif",
+  "bodyBg": "rgb(247, 247, 247)",
+  "bodyColor": "rgb(0, 0, 0)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(247, 247, 247) (166%)",
+    "rgb(255, 255, 255) (69%)",
+    "rgba(128, 128, 128, 0) (1%)",
+    "rgba(235, 234, 232, 0.1) (1%)"
+  ],
+  "textByArea": [
+    "rgb(0, 0, 0) (553%)",
+    "rgb(17, 17, 17) (10%)",
+    "rgb(255, 255, 255) (5%)",
+    "rgb(51, 51, 51) (0%)",
+    "rgb(85, 86, 89) (0%)"
+  ],
+  "heroText": [
+    {
+      "t": "AUSTIN",
+      "size": 32,
+      "y": 142
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "size": 14,
+      "y": 230
+    },
+    {
+      "t": "RETURNING CLIENT",
+      "size": 14,
+      "y": 298
+    },
+    {
+      "t": "Change Location",
+      "size": 14,
+      "y": 357
+    },
+    {
+      "t": "Studio Home",
+      "size": 14,
+      "y": 517
+    },
+    {
+      "t": "Pricing",
+      "size": 14,
+      "y": 517
+    },
+    {
+      "t": "The Workout",
+      "size": 14,
+      "y": 515
+    },
+    {
+      "t": "Lifestyle",
+      "size": 14,
+      "y": 516
+    },
+    {
+      "t": "Schedule",
+      "size": 14,
+      "y": 517
+    },
+    {
+      "t": "LOCATIONS",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "THE WORKOUT",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "BARRY'S X",
+      "size": 12,
+      "y": 34
+    },
+    {
+      "t": "SHOP",
+      "size": 12,
+      "y": 34
+    }
+  ],
+  "ctas": [
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "/booking",
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 214
+    },
+    {
+      "t": "RETURNING CLIENT",
+      "href": "/booking-returning",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 285
+    },
+    {
+      "t": "Change Location",
+      "href": "/studios",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 357
+    },
+    {
+      "t": "Studio Home",
+      "href": "#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "Pricing",
+      "href": "/pricing/austin",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "The Workout",
+      "href": "#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "Lifestyle",
+      "href": "#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "Schedule",
+      "href": "/schedule/austin",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(17, 17, 17)",
+      "y": 461
+    },
+    {
+      "t": "LOCATIONS",
+      "href": "/studios",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "THE WORKOUT",
+      "href": "/the-workout",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "href": "/the-lifestyle",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "BARRY'S X",
+      "href": "https://barrysx.com",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "SHOP",
+      "href": "https://shop.barrys.com",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 34
+    },
+    {
+      "t": "MY ACCOUNT",
+      "href": "/my-account",
+      "bg": "rgba(235, 234, 232, 0.1)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 20
+    }
+  ],
+  "nav": [
+    {
+      "t": "LOCATIONS",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "THE WORKOUT",
+      "href": "https://www.barrys.com/the-workout"
+    },
+    {
+      "t": "THE LIFESTYLE",
+      "href": "https://www.barrys.com/the-lifestyle"
+    },
+    {
+      "t": "BARRY'S X",
+      "href": "https://barrysx.com/"
+    },
+    {
+      "t": "SHOP",
+      "href": "https://shop.barrys.com/"
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "MY ACCOUNT",
+      "href": "https://www.barrys.com/my-account"
+    }
+  ],
+  "links": [
+    {
+      "t": "Consent",
+      "href": "https://www.barrys.com/studio/austin#"
+    },
+    {
+      "t": "Learn more about this provider",
+      "href": "https://www.facebook.com/policy.php/"
+    },
+    {
+      "t": "BOOK YOUR FIRST CLASS",
+      "href": "https://www.barrys.com/booking"
+    },
+    {
+      "t": "RETURNING CLIENT",
+      "href": "https://www.barrys.com/booking-returning"
+    },
+    {
+      "t": "Already have an account?",
+      "href": "https://www.barrys.com/studios"
+    },
+    {
+      "t": "Change Location",
+      "href": "https://www.barrys.com/booking?_mt=%2Fschedule%2Fdaily%2F9690%3Flocations%3D9733%26login%3Dtrue&flow=returning&location=9733&regionId=9690&sourcePath=%2Fschedule"
+    },
+    {
+      "t": "Pricing",
+      "href": "https://www.barrys.com/pricing/austin"
+    },
+    {
+      "t": "Schedule",
+      "href": "https://www.barrys.com/schedule/austin"
+    },
+    {
+      "t": "austin@barrys.com",
+      "href": "mailto:austin@barrys.com"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/BarrysBootcamp/"
+    },
+    {
+      "t": "English",
+      "href": "https://www.barrys.com/studio/austin"
+    },
+    {
+      "t": "Spanish",
+      "href": "https://www.barrys.com/es/studio/austin"
+    },
+    {
+      "t": "Italian",
+      "href": "https://www.barrys.com/it/studio/austin"
+    },
+    {
+      "t": "French",
+      "href": "https://www.barrys.com/fr/studio/austin"
+    },
+    {
+      "t": "Swedish",
+      "href": "https://www.barrys.com/sv/studio/austin"
+    },
+    {
+      "t": "Danish",
+      "href": "https://www.barrys.com/da/studio/austin"
+    },
+    {
+      "t": "Arabic",
+      "href": "https://www.barrys.com/ar/studio/austin"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/studio/austin?ddfb7c1f_page=2"
+    },
+    {
+      "t": "EXPLORE ALL AMENITIES",
+      "href": "https://www.barrys.com/studio/austin#map-section"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/studio/austin?55b8cf88_page=2"
+    },
+    {
+      "t": "Global Expansion",
+      "href": "https://www.barrys.com/studios-coming-soon"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/BarrysBootcamp"
+    },
+    {
+      "t": "Next",
+      "href": "https://www.barrys.com/studio/austin?a55be2db_page=2"
+    }
+  ],
+  "headings": [
+    "About",
+    "Parking",
+    "YOUR FIRST CLASS STARTS HERE",
+    "THE BEST WORKOUT IN THE WORLD",
+    "WHAT TO EXPECT IN YOUR FIRST WORKOUT",
+    "JOIN THE HUSTLE",
+    "THE LIFESTYLE",
+    "YOU'RE EXACTLY WHERE YOU NEED TO BE",
+    "FUEL BAR",
+    "LOCKER ROOMS",
+    "THE BARRY'S SHOP",
+    "8+ MILLION STRONG",
+    "JOIN THE WINNING TEAM",
+    "CALL IN",
+    "SORE",
+    "TOMORROW",
+    "NEWSLETTER FORM SIGNUP"
+  ],
+  "bodyText": "AUSTIN BOOK YOUR FIRST CLASS RETURNING CLIENT Change Location Studio Home Pricing The Workout Lifestyle Schedule Austin 408 West 2nd Street, Austin, TX 78701 austin@barrys.com (512) 368-8806 About Barry’s Austin is keeping the Live Music Capital of the World fit! Located in the 2nd Street District at 408 West 2nd St, our studio offers 90-minute validated parking at the Amli on 2nd Street Garage. Our facility features a beautiful lobby, chill patio seating, and a fabulous Fuel Bar. Perfectly positioned for a run around Lady Bird Lake or a stroll through Downtown, Barry’s Austin is the ultimate destination for HIIT and community View More View Studio Hours Austin Amenities Fuel Bar Shop Wifi Restrooms Hair Care Grooming Products Changing Rooms Complimentary Towels Hot Showers Lockers Parking We offer 90 minute validation for the AMLI on 2nd Street Garage, located on San Antonio St between 2nd and 3rd. We also offer 90 minute validation for City Hall Parking lot, located at 301 W 2nd St. You must bring your ticket to the front desk for validation! View More Allow plenty of time for parking if you plan to drive to class! 50-minute classes Monday through Sunday EXPLORE OUR PACKS AND MEMBERSHIPS Multiple ways to get The Best Workout in the World™ YOUR FIRST CLASS STARTS HERE Exclusive first-timer offers— plus options for every fitness level. UNLOCK FIRST-TIMER OFFERS THE WORKOUT THE BEST WORKOUT IN THE WORLD THE RED ROOM WHAT TO EXPECT IN YOUR FIRST WORKOUT The lights, the music, the people—the entire experience is unparalleled. VIEW AUSTIN 'S CLASS SCHEDULE YOUR CLASS, IN TWO PARTS: Instructor led, driven by you. RUN INTERVAL CARDIO Run the Red Room Go at your pace on top-of-the-line Woodway treadmills with instructors leading you at step. Walk, jog, run, or sprint - the class is yours. If running isn’t for you, opt for a double floor spot. You’ll spend the whole class strength training on the floor. LIFT STRENGTH TRAINING Strength Training For Beginners Utilizing dumbbells and resistance bands our coaches help you perfect movements that are designed for hypertrophy. Expect high-rep workouts that challenge specific body parts depending on our daily schedule. Expect movements such as squats, deadlifts, benchpresses and rows all done in a motivating environment designed to challenge you and help you progress. PRO TIP: If you prefer not to run, skip the treadmill and book a double floor spot. AUSTIN -EXCLUSIVE: LIFT STUDIO Exclusive to Austin, check out LIFT only classes. LOCATION EXCLUSIVE LIFT WEIGHT LIFTING LIFT is a strength-based workout designed to increase muscle, visible definition, and strength. Unlike double floor, a LIFT class will guide you through unique time-based sets, reps, and recoveries. You'll achieve new levels of fatigue and feel a burn unlike anything else. STEP INTO THE RED ROOM LOCATIONS THE WORKOUT THE LIFESTYLE BARRY'S X SHOP BOOK YOUR FIRST CLASS MY ACCOUNT HIGH ENERGY, INCLUSIVE COMMUNITY A simple format You’ll rotate between treadmill and floor (or stay on the floor if you chose DF). The instructor guides you through every step. Go at your pace Walk, jog, run, or sprint. Lift lighter or heavier. Modify and make this class your own. High energy, Inclusive community Once you make it to the Red Room, you have the support of an entire community to keep you motivated BOOK YOUR FIRST CLASS Learn more about the workout BEST-IN-CLASS FITNESS INSTRUCTORS JOIN THE HUSTLE New to Barry’s? You’re in good hands. Our instructors cue every interval, offer options for every level, and help you feel confident fast. Let them know before class if you’re brand new, coming back from time off, or working around an injury—they’ll help you choose the right speeds, weights, and modifications. BOOK YOUR FIRST CLASS JOIN THE HUSTLE BOOK YOUR FIRST CLASS THE LIFESTYLE YOU'RE EXACTLY WHERE YOU NEED TO BE FUEL BAR Real nutrition, unreal convenience. The Barry’s Fuel Bar offers high-performance shakes and supplements that power your body without slowing down your life. PRO TIP: Pre-order your shake before class so it's waiting for you once you're done. LOCKER ROOMS Private showers, plush towels, and Dyson dryers — plus OUAI grooming products to keep you feeling fresh. THE BARRY'S SHOP Gear that performs as hard as you do. From iconic Barry’s apparel to elevated training essentials, our shop brings the Red Room spirit into your daily life. Explore The Barry's Shop EXPLORE ALL AMENITIES 8+ MILLION STRONG Join a global community that shows up, works hard, and starts exactly where you are. The best workout around! I love Barry’s. It can be intimidating to go to a new gym, but because Barry’s fosters such a wonderful sense of community I’ve always felt welcomed. Andrew Great clubs, great vibes and community. When you think you can't go to a class or make it through before you know it the music and instructors have you hitting above your best. Highly recommend. James S Barry’s is honestly the perfect place for anyone who wants to train effectively in a short time and really feel the results! The energy, the music, and the professionalism of the coaches make all the difference. Hajar Amazigh JOIN THE WINNING TEAM CALL IN SORE TOMORROW Exclusive first-timer offers— plus options for every fitness level. UNLOCK FIRST-TIMER OFFERS NEWSLETTER FORM SIGNUP First Name* Last Name* Email* Select Your Studio* Select an Option Calgary Abu Dhabi Kuwait Athens Scottsdale Vancouver Berlin Brentwood Burlingame Carlsbad Long Beach Marin Newport Beach Palo Alto Pasadena San Diego San Francisco – Castro San Francisco – FiDi San Francisco – Marina Santa Monica Santana Row South Bay Studio City Venice Walnut Creek West Hollywood Copenhagen Barcelona Denver Dupont Circle Navy Yard Doha DIFC Dubai Marina Dublin Aventura Boca Raton Fort Lauderdale Miami Beach Midtown Miami Tampa Buckhead Midtown Atlanta Frankfurt Lincoln Park River North Wicker Park Paris Milan Back Bay Boston Downtown Chestnut Hill Madrid Bethesda Minneapolis C",
+  "status": 200,
+  "pageHeight": 8653,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/barrys-03-austin.png"
+}

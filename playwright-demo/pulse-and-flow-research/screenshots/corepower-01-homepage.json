@@ -1,0 +1,356 @@
+{
+  "url": "https://www.corepoweryoga.com/",
+  "title": "CorePower Yoga | Yoga Classes, Yoga Sculpt & Hot Yoga Near Me",
+  "description": "Discover the transformative power of yoga—on and off the mat. New to CorePower? Try a free week of unlimited classes.",
+  "ogTitle": "CorePower Yoga | Yoga Classes, Yoga Sculpt & Hot Yoga Near Me",
+  "h1": null,
+  "h1Font": null,
+  "bodyFont": "Poppins, sans-serif",
+  "bodyBg": "rgb(255, 255, 255)",
+  "bodyColor": "rgb(27, 27, 27)",
+  "themeColor": "",
+  "bgByArea": [
+    "rgb(242, 242, 242) (15%)",
+    "rgb(231, 223, 207) (13%)",
+    "rgb(255, 132, 4) (7%)",
+    "rgb(255, 255, 255) (4%)",
+    "rgb(0, 0, 0) (3%)",
+    "rgb(27, 27, 27) (1%)"
+  ],
+  "textByArea": [
+    "rgb(27, 27, 27) (897%)",
+    "rgb(248, 249, 250) (102%)",
+    "rgb(255, 255, 255) (40%)",
+    "rgb(117, 117, 117) (3%)",
+    "rgb(73, 80, 87) (3%)",
+    "rgb(15, 111, 163) (1%)"
+  ],
+  "heroText": [
+    {
+      "t": "Get Early Access to Savings",
+      "size": 56,
+      "y": 346
+    },
+    {
+      "t": "Sign up for text and email alerts by 11/16 and be the first to score our hottest deal of the year.",
+      "size": 20,
+      "y": 430
+    },
+    {
+      "t": "STAY IN THE KNOW & GET 30% OFF ONLINE RETAIL!",
+      "size": 18,
+      "y": 821
+    },
+    {
+      "t": "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and ta",
+      "size": 16,
+      "y": 813
+    },
+    {
+      "t": "Privacy Policy",
+      "size": 16,
+      "y": 832
+    },
+    {
+      "t": "Accept",
+      "size": 16,
+      "y": 796
+    },
+    {
+      "t": "Deny Non-Essential",
+      "size": 16,
+      "y": 838
+    },
+    {
+      "t": "BOOK",
+      "size": 15,
+      "y": 96
+    },
+    {
+      "t": "BUY",
+      "size": 15,
+      "y": 96
+    },
+    {
+      "t": "STUDIOS",
+      "size": 15,
+      "y": 96
+    },
+    {
+      "t": "LEARN",
+      "size": 15,
+      "y": 96
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "size": 15,
+      "y": 96
+    },
+    {
+      "t": "Get early access to Black Friday savings! Sign up for alerts by 11/16!",
+      "size": 14,
+      "y": 15
+    },
+    {
+      "t": "Unlock early access",
+      "size": 14,
+      "y": 15
+    }
+  ],
+  "ctas": [
+    {
+      "t": "Privacy Policy",
+      "href": "https://www.corepoweryoga.com/content/privacy-policy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(35, 185, 123)",
+      "y": 832
+    },
+    {
+      "t": "Accept",
+      "href": "",
+      "bg": "rgb(255, 132, 4)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 796
+    },
+    {
+      "t": "Deny Non-Essential",
+      "href": "",
+      "bg": "rgb(255, 132, 4)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 838
+    },
+    {
+      "t": "Unlock early access",
+      "href": "/content/sweepstakes",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "Learn more",
+      "href": "/content/new-studio-openings",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 15
+    },
+    {
+      "t": "CorePower Shop",
+      "href": "https://shop.corepoweryoga.com/",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Gift Cards",
+      "href": "/content/gift-cards",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "Start My Free Week",
+      "href": "/#",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 0
+    },
+    {
+      "t": "BOOK",
+      "href": "/yoga-schedules",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BUY",
+      "href": "/content/buy",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "STUDIOS",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "LEARN",
+      "href": "/yoga-studio/all-locations",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "/content/yoga-teacher-training",
+      "bg": "rgba(0, 0, 0, 0)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 96
+    },
+    {
+      "t": "BOOK A CLASS",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 87
+    },
+    {
+      "t": "UNLOCK EARLY ACCESS",
+      "href": "/content/sweepstakes",
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(27, 27, 27)",
+      "y": 500
+    },
+    {
+      "t": "CONTINUE",
+      "href": "",
+      "bg": "rgb(27, 27, 27)",
+      "fg": "rgb(255, 255, 255)",
+      "y": 811
+    }
+  ],
+  "nav": [
+    {
+      "t": "BOOK",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "BUY",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "STUDIOS",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "LEARN",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "TEACHER TRAINING",
+      "href": "https://www.corepoweryoga.com/content/yoga-teacher-training"
+    }
+  ],
+  "links": [
+    {
+      "t": "New studios opening! Sign up early to lock-in 25% off member",
+      "href": "https://www.corepoweryoga.com/content/new-studio-openings"
+    },
+    {
+      "t": "Book",
+      "href": "https://www.corepoweryoga.com/yoga-schedules"
+    },
+    {
+      "t": "Studio Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/studio"
+    },
+    {
+      "t": "Live Stream Schedule",
+      "href": "https://www.corepoweryoga.com/yoga-schedules/live"
+    },
+    {
+      "t": "View All",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes"
+    },
+    {
+      "t": "CorePower 1",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-1/studio"
+    },
+    {
+      "t": "CorePower 2",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-2/studio"
+    },
+    {
+      "t": "Yoga Sculpt",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/yoga-sculpt/studio"
+    },
+    {
+      "t": "CorePower Strength X",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corepower-strength-x/studio"
+    },
+    {
+      "t": "Hot Power Fusion",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/hot-power-fusion/studio"
+    },
+    {
+      "t": "CoreRestore",
+      "href": "https://www.corepoweryoga.com/yoga-fitness-classes/corerestore/studio"
+    },
+    {
+      "t": "Memberships & Class Packs",
+      "href": "https://www.corepoweryoga.com/content/buy"
+    },
+    {
+      "t": "Discounted First Month",
+      "href": "https://www.corepoweryoga.com/content/membership-offers"
+    },
+    {
+      "t": "Verify & Save",
+      "href": "https://www.corepoweryoga.com/content/special-pricing-eligible-groups-overview"
+    },
+    {
+      "t": "Studios",
+      "href": "https://www.corepoweryoga.com/yoga-studio/all-locations"
+    },
+    {
+      "t": "In-Studio Experience",
+      "href": "https://www.corepoweryoga.com/content/our-studios"
+    },
+    {
+      "t": "Find a Teacher",
+      "href": "https://www.corepoweryoga.com/content/teachers"
+    },
+    {
+      "t": "Free Week",
+      "href": "https://www.corepoweryoga.com/content/new-student-offers"
+    },
+    {
+      "t": "First-Timers",
+      "href": "https://www.corepoweryoga.com/content/first-timers-studio"
+    },
+    {
+      "t": "",
+      "href": "https://play.google.com/store/apps/details?id=com.corepowerschedule"
+    },
+    {
+      "t": "",
+      "href": "https://www.facebook.com/CorePowerYoga"
+    }
+  ],
+  "headings": [
+    "Core Class Types",
+    "Yoga Sculpt",
+    "CorePower Strength X",
+    "CorePower 1",
+    "CorePower 2",
+    "Hot Power Fusion",
+    "CoreRestore",
+    "Yoga Sculpt",
+    "CorePower Strength X",
+    "CorePower 1",
+    "CorePower 2",
+    "Hot Power Fusion",
+    "CoreRestore",
+    "Yoga Sculpt",
+    "CorePower Strength X",
+    "CorePower 1",
+    "CorePower 2",
+    "Hot Power Fusion",
+    "CoreRestore",
+    "Find the right Membership For You",
+    "All Access Membership",
+    "Studio Class Packs",
+    "First Month Starting at $99",
+    "Glowing Reviews",
+    "View Our Platforms",
+    "Join Us in Studio",
+    "Stream Live on Zoom",
+    "Take Class On Demand"
+  ],
+  "bodyText": "This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics, personalization, and targeted advertising. Privacy Policy Accept Deny Non-Essential Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access New studios opening! Sign up early to lock-in 25% off membership. Learn more Get early access to Black Friday savings! Sign up for alerts by 11/16! Unlock early access CorePower Shop Gift Cards Start My Free Week BOOK BUY STUDIOS LEARN TEACHER TRAINING BOOK A CLASS Get Early Access to Savings Sign up for text and email alerts by 11/16 and be the first to score our hottest deal of the year. UNLOCK EARLY ACCESS STAY IN THE KNOW & GET 30% OFF ONLINE RETAIL! Email Address Zip CONTINUE Phone Number By submitting this form, you agree to receive recurring automated promotional and personalized marketing text messages (e.g. cart reminders) from CorePower Yoga, LLC at the cell number used when signing up. Consent is not a condition of any purchase. Reply HELP for help and STOP to cancel. Msg frequency varies. Msg & data rates may apply. View Terms & Privacy. SUBSCRIBE Core Class Types Previous FUNCTIONAL STRENGTH TRAINING Muscle Growth Increased Strength Enhanced Metabolism Better Bone Health Mental Clarity YS Yoga Sculpt Cardio + Weights Yoga, cardio and strength moves boost metabolism and build lean muscle. Physical Intensity high Heat Intensity med - high BOOK CSX CorePower Strength X Strength Training Power your potential in this heart-pumping, strength training workout with energizing breathwork. Physical Intensity high Heat Intensity low BOOK FLOW & CARDIO CONDITIONING Increased Core Strength Improved Muscle Endurance Elevated Energy Levels Stress Reduction Enhanced Focus C1 CorePower 1 Fundamental Flow Explore the fundamental principles and postures of Vinyasa yoga with no added heat. Physical Intensity low - med Heat Intensity low BOOK C2 CorePower 2 Intense Flow Turn stress into sweat as you move through more challenging postures. Physical Intensity med - high Heat Intensity high BOOK MOBILITY & ACTIVE RECOVERY Improved Posture Enhanced Flexibility Boosted Immunity Better Sleep Quality Reduced Muscle Soreness HPF Hot Power Fusion Power Sequence Where the meditative qualities of hot yoga and the intensity of power yoga meet. Physical Intensity mid Heat Intensity high BOOK CR CoreRestore Restorative Stretching Reboot and rebuild with postures focused on stretching and breathing with no added heat. Physical Intensity low Heat Intensity low BOOK FUNCTIONAL STRENGTH TRAINING Muscle Growth Increased Strength Enhanced Metabolism Better Bone Health Mental Clarity YS Yoga Sculpt Cardio + Weights Yoga, cardio and strength moves boost metabolism and build lean muscle. Physical Intensity high Heat Intensity med - high BOOK CSX CorePower Strength X Strength Training Power your potential in this heart-pumping, strength training workout with energizing breathwork. Physical Intensity high Heat Intensity low BOOK FLOW & CARDIO CONDITIONING Increased Core Strength Improved Muscle Endurance Elevated Energy Levels Stress Reduction Enhanced Focus C1 CorePower 1 Fundamental Flow Explore the fundamental principles and postures of Vinyasa yoga with no added heat. Physical Intensity low - med Heat Intensity low BOOK C2 CorePower 2 Intense Flow Turn stress into sweat as you move through more challenging postures. Physical Intensity med - high Heat Intensity high BOOK MOBILITY & ACTIVE RECOVERY Improved Posture Enhanced Flexibility Boosted Immunity Better Sleep Quality Reduced Muscle Soreness HPF Hot Power Fusion Power Sequence Where the meditative qualities of hot yoga and the intensity of power yoga meet. Physical Intensity mid Heat Intensity high BOOK CR CoreRestore Restorative Stretching Reboot and rebuild with postures focused on stretching and breathing with no added heat. Physical Intensity low Heat Intensity low BOOK FUNCTIONAL STRENGTH TRAINING Muscle Growth Increased Strength Enhanced Metabolism Better Bone Health Mental Clarity YS Yoga Sculpt Cardio + Weights Yoga, cardio and strength moves boost metabolism and build lean muscle. Physical Intensity high Heat Intensity med - high BOOK CSX CorePower Strength X Strength Training Power your potential in this heart-pumping, strength training workout with energizing breathwork. Physical Intensity high Heat Intensity low BOOK FLOW & CARDIO CONDITIONING Increased Core Strength Improved Muscle Endurance Elevated Energy Levels Stress Reduction Enhanced Focus C1 CorePower 1 Fundamental Flow Explore the fundamental principles and postures of Vinyasa yoga with no added heat. Physical Intensity low - med Heat Intensity low BOOK C2 CorePower 2 Intense Flow Turn stress into sweat as you move through more challenging postures. Physical Intensity med - high Heat Intensity high BOOK MOBILITY & ACTIVE RECOVERY Improved Posture Enhanced Flexibility Boosted Immunity Better Sleep Quality Reduced Muscle Soreness HPF Hot Power Fusion Power Sequence Where the meditative qualities of hot yoga and the intensity of power yoga meet. Physical Intensity mid Heat Intensity high BOOK CR CoreRestore Restorative Stretching Reboot and rebuild with postures focused on stretching and breathing with no added heat. Physical Intensity low Heat Intensity low BOOK Next Find the right Membership For You All Access Membership Unroll your mat everywhere with unlimited access to studio, outdoor, livestream and on-demand classes (surcharges may apply in New York). LEARN MORE Studio Class Packs Get access to our studio classes anytime with a variety of flexible class packs available for purchase—no membership required! LEARN MORE First Month Starting at $99 Get started building your practice with a discounted first month of All Access Membership. LEAR",
+  "status": 200,
+  "pageHeight": 5843,
+  "screenshot": "d:/git/vscode1/pulse-and-flow-research/screenshots/corepower-01-homepage.png"
+}

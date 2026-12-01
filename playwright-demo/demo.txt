@@ -1,0 +1,5 @@
+type @browser 
+or /chrome
+you can also open the claude extedntion in biu browser
+  or run it from here
+  
