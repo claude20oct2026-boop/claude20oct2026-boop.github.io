@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ארבעת תהליכי ה-n8n שלנו · Claude for Business</title>
+<meta name="description" content="הסבר ומדריך בנייה מאפס לארבעת תהליכי ה-n8n של שיעור 3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060b;
+  --glass:rgba(17,20,33,.62);
+  --glass-2:rgba(26,30,48,.6);
+  --line:rgba(164,178,255,.12);
+  --line-2:rgba(164,178,255,.22);
+  --text:#eef1fa;
+  --muted:#a2aac3;
+  --dim:#646d89;
+  --accent:#ff7a45;
+  --accent-2:#ffb27a;
+  --accent-rgb:255,122,69;
+  --cyan:#53e2ff;
+  --cyan-rgb:83,226,255;
+  --violet:#a395ff;
+  --green:#4ef0a8;
+  --amber:#ffc65a;
+  --pink:#ff6b8b;
+  --blue:#6aa8ff;
+  --sb:#3ecf8e;
+  --font-he:"Heebo",system-ui,"Segoe UI",Arial,sans-serif;
+  --font-display:"Space Grotesk","Heebo",system-ui,"Segoe UI",Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:var(--font-he);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+code,.mono{font-family:var(--font-mono);direction:ltr;unicode-bidi:isolate}
+:not(pre)>code{background:rgba(164,178,255,.09);border:1px solid var(--line);border-radius:6px;padding:.05em .4em;font-size:.86em;color:var(--accent-2);white-space:nowrap}
+.en{direction:ltr;unicode-bidi:isolate}
+
+/* background */
+.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+.glow.g1{width:620px;height:620px;background:radial-gradient(circle,rgba(var(--accent-rgb),.5),transparent 65%);top:-220px;right:-140px}
+.glow.g2{width:700px;height:700px;background:radial-gradient(circle,rgba(var(--cyan-rgb),.28),transparent 65%);bottom:-300px;left:6%}
+.gridfloor{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(164,178,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(164,178,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(5,6,11,.72);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.topbar nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid transparent;transition:.2s var(--ease)}
+.topbar nav a:hover{color:var(--text);border-color:var(--line-2);background:var(--glass-2)}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px 80px}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.eyebrow{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;direction:ltr;text-align:right}
+h1{font-size:clamp(36px,5.4vw,64px);line-height:1.08;margin:.25em 0 .35em;font-weight:800}
+h1 .hl{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--muted);max-width:760px;margin:0}
+
+/* cards */
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px)}
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.ov{padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;transition:.25s var(--ease);position:relative;overflow:hidden}
+.ov:hover{transform:translateY(-3px);border-color:var(--line-2)}
+.ov::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--accent))}
+.ov .num{font-family:var(--font-display);font-size:13px;color:var(--dim)}
+.ov .name{font-family:var(--font-mono);font-size:14.5px;font-weight:600;color:var(--text);direction:ltr;text-align:right;word-break:break-all}
+.ov p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.ov .lvl{margin-top:auto;font-size:13px;color:var(--c,var(--accent))}
+.order-note{margin-top:14px;color:var(--dim);font-size:14.5px}
+
+/* section */
+section.wf,section.prep,section.cheat{margin-top:84px}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:22px}
+.badge{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:22px;color:#0a0b12;background:var(--c,var(--accent));box-shadow:0 0 28px -6px var(--c,var(--accent))}
+h2{margin:0;font-size:clamp(26px,3.4vw,38px);line-height:1.15}
+h2 .mono{font-size:.8em;font-weight:600}
+.tagline{margin:.3em 0 0;color:var(--muted);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);background:rgba(255,255,255,.02)}
+.chip.ok{color:var(--green);border-color:rgba(78,240,168,.35)}
+.chip.warn{color:var(--amber);border-color:rgba(255,198,90,.4)}
+.chip.bad{color:var(--pink);border-color:rgba(255,107,139,.4)}
+
+/* diagram */
+.diagram{padding:18px 18px 10px;margin-bottom:22px}
+.diagram-title{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);font-size:13px;margin:0 4px 6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;height:0;border-top:2px solid var(--muted)}
+.legend i.ai{border-top:2px dashed var(--violet)}
+.svgwrap{overflow-x:auto;direction:ltr}
+.svgwrap svg{display:block;width:100%;height:auto}
+.svgwrap.min700 svg{min-width:700px}
+.svgwrap.min560 svg{min-width:560px}
+.svgwrap.min900 svg{min-width:980px}
+.node-label{font-family:var(--font-display);font-weight:600;font-size:14px;fill:var(--text)}
+.node-sub{font-family:var(--font-mono);font-size:10.5px;fill:var(--dim)}
+.node-ico{font-family:var(--font-mono);font-weight:700;font-size:11px;fill:#0a0b12}
+.edge-label{font-family:var(--font-mono);font-size:11.5px;font-weight:600}
+
+/* body grid */
+.cols{display:grid;grid-template-columns:1fr 1.35fr;gap:22px;align-items:start}
+.cols>*,.overview>*,.prep-grid>*{min-width:0}
+.panel{padding:24px 26px}
+.panel h3{margin:0 0 12px;font-size:21px;display:flex;align-items:center;gap:10px}
+.panel h3 .k{font-family:var(--font-mono);font-size:12px;color:var(--c,var(--accent));border:1px solid currentColor;border-radius:6px;padding:1px 7px;letter-spacing:.08em}
+.panel p{margin:0 0 12px;color:var(--muted)}
+.panel p strong,.panel li strong{color:var(--text)}
+.dataflow{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:df}
+.dataflow li{counter-increment:df;position:relative;padding:10px 14px 10px 14px;padding-inline-start:44px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);color:var(--muted);font-size:15.5px;line-height:1.55}
+.dataflow li::before{content:counter(df);position:absolute;inset-inline-start:12px;top:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:12px;font-weight:700;color:#0a0b12;background:var(--c,var(--accent))}
+
+.steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:16px}
+.steps>li{counter-increment:st;position:relative;padding-inline-start:46px;color:var(--muted)}
+.steps>li::before{content:counter(st);position:absolute;inset-inline-start:0;top:0;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--c,var(--accent));border:1px solid var(--line-2);background:var(--glass-2)}
+.steps>li>b:first-child{color:var(--text);display:block;font-size:16.5px;margin-bottom:2px}
+.steps b,.prep-card b{color:var(--text);unicode-bidi:isolate;white-space:nowrap}
+.steps>li>b:first-child{white-space:normal}
+.steps ul{margin:6px 0 0;padding-inline-start:20px}
+.steps ul li{margin:3px 0}
+
+pre{position:relative;margin:10px 0 4px;padding:14px 16px;padding-inline-end:16px;background:#0a0c16;border:1px solid var(--line);border-radius:12px;overflow-x:auto;direction:ltr;text-align:left}
+pre code{font-size:13.5px;line-height:1.6;color:#d6dcf5;white-space:pre-wrap;overflow-wrap:anywhere}
+pre .copy{position:absolute;top:8px;right:8px;font-family:var(--font-he);font-size:12px;color:var(--muted);background:var(--glass-2);border:1px solid var(--line-2);border-radius:8px;padding:3px 10px;cursor:pointer;transition:.2s}
+pre .copy:hover{color:var(--text)}
+pre .copy.done{color:var(--green);border-color:rgba(78,240,168,.4)}
+pre.has-copy code{display:block;padding-right:64px}
+.tok-ex{color:var(--amber)}
+
+.callout{margin-top:22px;padding:18px 22px;border-radius:16px;border:1px solid;display:flex;gap:14px;align-items:flex-start}
+.callout .ic{flex:none;font-size:20px;line-height:1.4}
+.callout h4{margin:0 0 6px;font-size:16.5px}
+.callout ul{margin:0;padding-inline-start:20px;color:var(--muted)}
+.callout li{margin:4px 0}
+.callout.warn{border-color:rgba(255,198,90,.35);background:rgba(255,198,90,.06)}
+.callout.warn h4{color:var(--amber)}
+.callout.tip{border-color:rgba(83,226,255,.3);background:rgba(83,226,255,.05)}
+.callout.tip h4{color:var(--cyan)}
+
+/* prep */
+.prep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prep-card{padding:22px}
+.prep-card h3{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}
+.prep-card h3 .sw{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.prep-card ol{margin:0;padding-inline-start:20px;color:var(--muted);font-size:15.5px}
+.prep-card li{margin:5px 0}
+.prep-card .used{margin-top:10px;font-size:13px;color:var(--dim)}
+
+/* cheat sheet */
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:13.5px}
+td{color:var(--muted)}
+td code{white-space:normal!important}
+
+footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:14px;padding:30px 24px 50px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){
+  .overview{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .prep-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .overview{grid-template-columns:1fr}
+  .topbar nav{display:none}
+  .panel{padding:20px}
+  :not(pre)>code{white-space:normal;overflow-wrap:anywhere}
+  .steps b,.prep-card b{white-space:normal}
+}
+.callout>div{min-width:0}
+td code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="gridfloor"></div>
+
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html"><span class="dot"></span><span class="en">Claude for Business</span></a>
+    <nav>
+      <a href="#prep">לפני שמתחילים</a>
+      <a href="#wf1">1 · צ'אט + כלי</a>
+      <a href="#wf2">2 · עם Credential</a>
+      <a href="#wf3">3 · Gmail</a>
+      <a href="#wf4">4 · מסווג פניות</a>
+      <a href="#cheat">שליפת מידע</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">n8n · 4 workflows · build from scratch</div>
+    <h1>ארבעת תהליכי ה-<span class="en">n8n</span> שלנו,<br><span class="hl">מה כל אחד עושה ואיך בונים אותו</span></h1>
+    <p class="lead">בשיעור בנינו ארבעה תהליכים (<span class="en">workflows</span>) ב-<span class="en">n8n</span>. כאן יש תרשים לכל אחד, הסבר של מה שקורה בו מההודעה הראשונה ועד התוצאה, והוראות לבנות אותו מחדש מדף ריק, כולל כל הגדרה וכל ביטוי.</p>
+
+    <div class="overview">
+      <a class="ov glass" href="#wf1" style="--c:var(--violet)">
+        <span class="num">01</span>
+        <span class="name">chat-agent-tool-demo</span>
+        <p>סוכן צ'אט עם <span class="en">Claude</span> וכלי אחד שהוא מחליט לבד מתי להפעיל.</p>
+        <span class="lvl">● מתחילים · 4 צמתים</span>
+      </a>
+      <a class="ov glass" href="#wf2" style="--c:var(--cyan)">
+        <span class="num">02</span>
+        <span class="name">chat-agent-tool-demo-cred-api</span>
+        <p>אותו סוכן, אבל עם מפתח <span class="en">API</span> ששמור כ-<span class="en">Credential</span>.</p>
+        <span class="lvl">● מתחילים · 4 צמתים</span>
+      </a>
+      <a class="ov glass" href="#wf3" style="--c:var(--pink)">
+        <span class="num">03</span>
+        <span class="name">gmail-trigger</span>
+        <p>כל מייל נכנס מקבל טיוטת תשובה מנומסת, שמחכה לך ב-<span class="en">Gmail</span>.</p>
+        <span class="lvl">● בינוני · 4 צמתים</span>
+      </a>
+      <a class="ov glass" href="#wf4" style="--c:var(--accent)">
+        <span class="num">04</span>
+        <span class="name">claude-chat-classifier</span>
+        <p>מסווג פניות: תלונה מקבלת טיוטת מענה, ופנייה כללית נשמרת ב-<span class="en">Supabase</span>.</p>
+        <span class="lvl">● מתקדם · 9 צמתים</span>
+      </a>
+    </div>
+    <p class="order-note">כדאי לבנות לפי הסדר: כל תהליך מוסיף רעיון אחד חדש על מה שכבר בנינו בתהליך הקודם.</p>
+  </section>
+
+  <!-- ===================== PREP ===================== -->
+  <section class="prep" id="prep">
+    <div class="sec-head">
+      <div class="badge" style="--c:var(--green)">0</div>
+      <div>
+        <h2>לפני שמתחילים: חיבורים (<span class="en">Credentials</span>)</h2>
+        <p class="tagline">חיבור הוא מפתח או התחברות שנשמרים פעם אחת ב-<span class="en">n8n</span>. כל צומת שצריך אותם רק בוחר אותם לפי השם, והמפתח עצמו לא נשמר בתוך התהליך.</p>
+      </div>
+    </div>
+    <div class="prep-grid">
+      <div class="prep-card glass" style="--c:var(--accent)">
+        <h3><span class="sw"></span>Anthropic (Claude)</h3>
+        <ol>
+          <li>נכנסים ל-<span class="en">console.anthropic.com</span>, עוברים ל-<b>API Keys</b> ולוחצים <b>Create Key</b>.</li>
+          <li>ב-<span class="en">n8n</span> פותחים את <b>Overview</b>, עוברים ללשונית <b>Credentials</b> ולוחצים <b>Create</b>.</li>
+          <li>מחפשים <b>Anthropic</b>, מדביקים את המפתח בשדה <b>API Key</b> ושומרים.</li>
+          <li>נותנים לחיבור את השם <code>Anthropic account</code>.</li>
+        </ol>
+        <div class="used">משמש בכל ארבעת התהליכים</div>
+      </div>
+      <div class="prep-card glass" style="--c:var(--pink)">
+        <h3><span class="sw"></span>Gmail</h3>
+        <ol>
+          <li>יוצרים חיבור חדש מסוג <b>Gmail OAuth2 API</b>.</li>
+          <li>ב-<span class="en">n8n Cloud</span> לוחצים <b>Sign in with Google</b> ומאשרים את ההרשאות.</li>
+          <li>ב-<span class="en">n8n</span> בהתקנה עצמית צריך קודם ליצור <span class="en">OAuth Client</span> ב-<span class="en">Google Cloud</span>, להפעיל בו את <span class="en">Gmail API</span> ולהדביק את כתובת ה-<span class="en">Redirect</span> ש-<span class="en">n8n</span> מציג.</li>
+          <li>נותנים לחיבור את השם <code>Gmail account</code>.</li>
+        </ol>
+        <div class="used">משמש בתהליכים 3 ו-4</div>
+      </div>
+      <div class="prep-card glass" style="--c:var(--sb)">
+        <h3><span class="sw"></span>Supabase</h3>
+        <ol>
+          <li>בתהליך המקורי החיבור הוא מסוג <b>Supabase OAuth2</b>: לוחצים <b>Connect</b> ומתחברים לחשבון.</li>
+          <li>אפשרות אחרת היא חיבור מסוג <b>Supabase API</b>, עם כתובת הפרויקט (<span class="en">Host</span>) ומפתח <code>service_role</code>.</li>
+          <li>בטבלה מופעל <span class="en">RLS</span>, ולכן חיבור מסוג <span class="en">API</span> צריך דווקא את מפתח <code>service_role</code>. את המפתח הזה לא משתפים עם אף אחד.</li>
+        </ol>
+        <div class="used">משמש בתהליך 4 (ראו שם את יצירת הטבלה)</div>
+      </div>
+    </div>
+    <div class="callout tip">
+      <div class="ic">⚡</div>
+      <div>
+        <h4>קיצור דרך</h4>
+        <ul><li>כש-<span class="en">Claude</span> מחובר ל-<span class="en">n8n</span> שלכם, אפשר פשוט לבקש ממנו לבנות את התהליך. עדיין כדאי לבנות לפחות תהליך אחד בידיים, כדי להבין מה כל צומת עושה.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WF1 ===================== -->
+  <section class="wf" id="wf1" style="--c:var(--violet)">
+    <div class="sec-head">
+      <div class="badge">1</div>
+      <div>
+        <h2><span class="mono">chat-agent-tool-demo</span></h2>
+        <p class="tagline">ההיכרות הראשונה: סוכן AI שמדבר איתכם בצ'אט ויכול להפעיל כלי.</p>
+        <div class="chips">
+          <span class="chip">טריגר: הודעת צ'אט</span>
+          <span class="chip">4 צמתים</span>
+          <span class="chip ok">9 הרצות, כולן הצליחו</span>
+          <span class="chip bad">כרגע לא מחובר מפתח למודל</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram glass">
+      <div class="diagram-title"><span>תרשים התהליך</span>
+        <span class="legend"><span><i></i>זרימת נתונים</span><span><i class="ai"></i>חיבור AI (מודל / כלי)</span></span></div>
+      <div class="svgwrap min560"><svg data-flow="wf1" role="img" aria-label="תרשים: הודעת צ'אט, סוכן AI, ומתחתיו מודל Claude וכלי קוד"></svg></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel glass">
+        <h3><span class="k">WHAT</span>מה הוא עושה</h3>
+        <p>נפתח חלון צ'אט, ו-<strong>AI Agent</strong> עונה על מה שכותבים בו בעזרת <strong>Claude Sonnet 5</strong>.</p>
+        <p>לסוכן מחובר <strong>Code Tool</strong> אחד שהופך טקסט לאותיות גדולות. אף אחד לא אומר לסוכן מתי להשתמש בכלי: הוא קורא את תיאור הכלי ומחליט לבד. זה כל ההבדל בין סוכן לבין צ'אט רגיל.</p>
+        <ol class="dataflow">
+          <li>כותבים הודעה בצ'אט, והיא נכנסת לתהליך בשדה <code>chatInput</code>.</li>
+          <li>הסוכן מעביר את ההודעה ל-<span class="en">Claude</span>, יחד עם רשימת הכלים שלו.</li>
+          <li>אם צריך, <span class="en">Claude</span> מבקש להפעיל את <span class="en">Code Tool</span> ומקבל ממנו את הטקסט באותיות גדולות.</li>
+          <li>התשובה הסופית מוצגת בצ'אט.</li>
+        </ol>
+      </div>
+      <div class="panel glass">
+        <h3><span class="k">BUILD</span>בנייה מאפס</h3>
+        <ol class="steps">
+          <li><b>תהליך חדש</b>לוחצים <b>Create Workflow</b> ומשנים את השם ל-<code>chat-agent-tool-demo</code>.</li>
+          <li><b>טריגר: הודעת צ'אט</b>לוחצים <b>Add first step</b>, מחפשים <b>On chat message</b> ומשאירים את ברירות המחדל.
+            <ul><li>בתהליך המקורי מופעלת גם האפשרות <b>Make Chat Publicly Available</b> (מצב <span class="en">Embedded Chat</span>). לבדיקות היא לא נחוצה.</li></ul></li>
+          <li><b>AI Agent</b>לוחצים <b>+</b> אחרי הטריגר ובוחרים <b>AI Agent</b>. ב-<b>Source for Prompt</b> משאירים <b>Connected Chat Trigger Node</b>: הסוכן ייקח לבד את <code>chatInput</code>.</li>
+          <li><b>המודל</b>מתחת לסוכן לוחצים <b>+</b> ליד <b>Chat Model</b> ובוחרים <b>Anthropic Chat Model</b>:
+            <ul><li><b>Credential:</b> <code>Anthropic account</code></li><li><b>Model:</b> <code>Claude Sonnet 5</code></li></ul></li>
+          <li><b>הכלי</b>לוחצים <b>+</b> ליד <b>Tool</b> ובוחרים <b>Code Tool</b>. בשדה <b>Description</b> כותבים את התיאור. הסוכן קורא אותו כדי להחליט מתי להשתמש בכלי:
+            <pre><code>convert text to upper case</code></pre>
+            שפה: <span class="en">JavaScript</span>. הקוד (זה קוד ברירת המחדל של הצומת):
+            <pre><code>// Example: convert the incoming query to uppercase and return it
+return query.toUpperCase()</code></pre></li>
+          <li><b>שמירה ובדיקה</b>שומרים, לוחצים <b>Open chat</b> בתחתית המסך וכותבים למשל: <code>write "hello world" in capital letters</code>. ביומן ההרצה (<span class="en">Logs</span>) רואים שהסוכן קרא לכלי.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout warn">
+      <div class="ic">⚠</div>
+      <div>
+        <h4>מצב נוכחי</h4>
+        <ul><li>בצומת <span class="en">Anthropic Chat Model</span> של התהליך הזה לא מחובר כרגע <span class="en">Credential</span>, ולכן ההרצה הבאה כנראה תיכשל. כדי לתקן, פותחים את הצומת ובוחרים <code>Anthropic account</code>. זה בדיוק ההבדל מול תהליך 2.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WF2 ===================== -->
+  <section class="wf" id="wf2" style="--c:var(--cyan)">
+    <div class="sec-head">
+      <div class="badge">2</div>
+      <div>
+        <h2><span class="mono">chat-agent-tool-demo-cred-api</span></h2>
+        <p class="tagline">אותו סוכן בדיוק, אבל המפתח מגיע מ-<span class="en">Credential</span> שמור.</p>
+        <div class="chips">
+          <span class="chip">טריגר: הודעת צ'אט</span>
+          <span class="chip">4 צמתים</span>
+          <span class="chip ok">הרצה אחת, הצליחה</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram glass">
+      <div class="diagram-title"><span>תרשים התהליך</span>
+        <span class="legend"><span><i></i>זרימת נתונים</span><span><i class="ai"></i>חיבור AI</span></span></div>
+      <div class="svgwrap min560"><svg data-flow="wf2" role="img" aria-label="תרשים: הודעת צ'אט, סוכן AI, מודל Claude עם Credential וכלי קוד"></svg></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel glass">
+        <h3><span class="k">WHAT</span>מה הוא עושה</h3>
+        <p>מבחינת המשתמש התהליך זהה לתהליך 1: צ'אט, סוכן, <span class="en">Claude Sonnet 5</span> וכלי שהופך טקסט לאותיות גדולות.</p>
+        <p>מה שהתהליך הזה מדגים הוא <strong>איך מחברים מפתח <span class="en">API</span> בצורה נכונה</strong>. המפתח נשמר פעם אחת כ-<span class="en">Credential</span>, והצומת רק מפנה אליו לפי השם, למשל <code>Anthropic account</code>.</p>
+        <ol class="dataflow">
+          <li>המפתח לא נשמר בתוך התהליך, ולכן אפשר לייצא את התהליך כ-<span class="en">JSON</span> ולשתף אותו בלי לחשוף את המפתח.</li>
+          <li>כשמחליפים מפתח, עושים את זה במקום אחד, וכל התהליכים שמשתמשים בו מתעדכנים.</li>
+          <li>אותו חיבור משמש גם את תהליכים 3 ו-4.</li>
+        </ol>
+      </div>
+      <div class="panel glass">
+        <h3><span class="k">BUILD</span>בנייה מאפס</h3>
+        <ol class="steps">
+          <li><b>הדרך המהירה: שכפול</b>ברשימת התהליכים פותחים את התפריט <b>⋯</b> של <code>chat-agent-tool-demo</code>, בוחרים <b>Duplicate</b> ונותנים את השם <code>chat-agent-tool-demo-cred-api</code>.</li>
+          <li><b>או בנייה מאפס</b>חוזרים על צעדים 1–5 של תהליך 1.</li>
+          <li><b>חיבור ה-Credential</b>פותחים את <b>Anthropic Chat Model</b>, ובשדה <b>Credential to connect with</b> בוחרים <code>Anthropic account</code>. אם הוא עוד לא קיים, בוחרים <b>Create new credential</b> ומדביקים את מפתח ה-<span class="en">API</span>.</li>
+          <li><b>בדיקה</b>לוחצים <b>Open chat</b> ושולחים הודעה. אם מתקבלת תשובה, המפתח עובד.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WF3 ===================== -->
+  <section class="wf" id="wf3" style="--c:var(--pink)">
+    <div class="sec-head">
+      <div class="badge">3</div>
+      <div>
+        <h2><span class="mono">gmail-trigger</span></h2>
+        <p class="tagline">כל מייל שנכנס לתיבה מקבל טיוטת תשובה מנומסת שנכתבה על ידי <span class="en">Claude</span>.</p>
+        <div class="chips">
+          <span class="chip">טריגר: <span class="en">Gmail</span>, בדיקה כל דקה</span>
+          <span class="chip">4 צמתים</span>
+          <span class="chip ok">17 הרצות, כולן הצליחו</span>
+          <span class="chip warn">לא פורסם (<span class="en">Publish</span>)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram glass">
+      <div class="diagram-title"><span>תרשים התהליך</span>
+        <span class="legend"><span><i></i>זרימת נתונים</span><span><i class="ai"></i>חיבור AI</span></span></div>
+      <div class="svgwrap min700"><svg data-flow="wf3" role="img" aria-label="תרשים: טריגר Gmail, סוכן AI עם Claude, יצירת טיוטה ב-Gmail"></svg></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel glass">
+        <h3><span class="k">WHAT</span>מה הוא עושה</h3>
+        <p>הפעם הטריגר הוא לא אדם שכותב בצ'אט אלא <strong>אירוע</strong>: מייל חדש. פעם בדקה <span class="en">n8n</span> בודק את התיבה, ולכל מייל חדש הוא מבקש מ-<span class="en">Claude</span> לנסח תשובה.</p>
+        <p>התשובה <strong>לא נשלחת</strong>. היא נשמרת כטיוטה באותה שיחה (<span class="en">thread</span>), ממוענת לשולח, ומחכה שתקראו ותשלחו בעצמכם. כך האדם נשאר בתמונה.</p>
+        <ol class="dataflow">
+          <li><span class="en">Gmail Trigger</span> מוצא מייל חדש ומעביר הלאה את <code>Subject</code>, <code>snippet</code>, <code>From</code> ו-<code>threadId</code>.</li>
+          <li><span class="en">AI Agent</span> מקבל את הנושא ואת תחילת המייל ומנסח תשובה מנומסת.</li>
+          <li><span class="en">Create a draft</span> שומר את התשובה כטיוטה ב-<span class="en">Gmail</span>, באותו <span class="en">thread</span> ואל השולח.</li>
+        </ol>
+      </div>
+      <div class="panel glass">
+        <h3><span class="k">BUILD</span>בנייה מאפס</h3>
+        <ol class="steps">
+          <li><b>תהליך חדש</b>יוצרים תהליך חדש בשם <code>gmail-trigger</code>.</li>
+          <li><b>טריגר Gmail</b>מחפשים <b>Gmail</b> ובוחרים בקטע <b>Triggers</b> את <b>On message received</b>:
+            <ul><li><b>Credential:</b> <code>Gmail account</code></li>
+            <li><b>Poll Times:</b> <code>Every Minute</code></li>
+            <li><b>Simplify:</b> מופעל (ברירת מחדל). זה מה שנותן את השדות <code>Subject</code>, <code>snippet</code> ו-<code>From</code>.</li></ul>
+            לוחצים <b>Fetch Test Event</b> כדי למשוך מייל אחרון לבדיקה.</li>
+          <li><b>AI Agent</b>מוסיפים <b>AI Agent</b>. ב-<b>Source for Prompt</b> בוחרים <b>Define below</b>, ובשדה <b>Prompt</b> (במצב <span class="en">Expression</span>) כותבים:
+            <pre><code>draft a polite reply to this email <span class="tok-ex">{{ $json.Subject }}</span>  <span class="tok-ex">{{ $json.snippet }}</span></code></pre></li>
+          <li><b>המודל</b>תחת <b>Chat Model</b> מוסיפים <b>Anthropic Chat Model</b> עם <code>Claude Sonnet 5</code>.</li>
+          <li><b>יצירת טיוטה</b>מוסיפים אחרי הסוכן <b>Gmail</b> ובוחרים <b>Create a draft</b>:
+            <ul><li><b>Subject:</b></li></ul>
+            <pre><code>{{ $('Gmail Trigger').item.json.Subject }}</code></pre>
+            <ul><li><b>Message:</b> התשובה של הסוכן נמצאת בשדה <code>output</code></li></ul>
+            <pre><code>{{ $json.output }}</code></pre>
+            <ul><li>תחת <b>Options</b>, בוחרים <b>Add option</b> ומוסיפים שתי אפשרויות. <b>Thread ID</b>:</li></ul>
+            <pre><code>{{ $('Gmail Trigger').item.json.threadId }}</code></pre>
+            <ul><li><b>To Email</b>:</li></ul>
+            <pre><code>{{ $('Gmail Trigger').item.json.From }}</code></pre></li>
+          <li><b>בדיקה</b>לוחצים <b>Execute workflow</b> ובודקים שבתיקיית הטיוטות (<span class="en">Drafts</span>) ב-<span class="en">Gmail</span> הופיעה תשובה.</li>
+          <li><b>הפעלה קבועה</b>כדי שהתהליך ירוץ לבד כל דקה, לוחצים <b>Publish</b>.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout warn">
+      <div class="ic">⚠</div>
+      <div>
+        <h4>כדאי לדעת</h4>
+        <ul>
+          <li>בלי סינון, התהליך מנסח תשובה גם לניוזלטרים ולפרסומות, וכל מייל עולה קריאה ל-<span class="en">Claude</span>. כדאי להוסיף סינון בטריגר, תחת <b>Filters</b>, לפי תווית או לפי שולח.</li>
+          <li>הסוכן רואה רק את <code>snippet</code>, כלומר את תחילת המייל. כדי שיענה על כל התוכן, מכבים את <b>Simplify</b> ומעבירים לו את גוף המייל המלא.</li>
+          <li>אי אפשר להריץ טריגר <span class="en">Gmail</span> ישירות מ-<span class="en">Claude</span> דרך <span class="en">MCP</span>. הוא רץ רק כשהתהליך פורסם.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WF4 ===================== -->
+  <section class="wf" id="wf4" style="--c:var(--accent)">
+    <div class="sec-head">
+      <div class="badge">4</div>
+      <div>
+        <h2><span class="mono">claude-chat-classifier</span></h2>
+        <p class="tagline">מיון פניות של שירות לקוחות: <span class="en">Claude</span> מחליט אם זו תלונה, והתהליך מתפצל לפי התשובה.</p>
+        <div class="chips">
+          <span class="chip">טריגר: הודעת צ'אט</span>
+          <span class="chip">9 צמתים</span>
+          <span class="chip warn">10 הרצות, אחת נכשלה</span>
+          <span class="chip">Supabase + Gmail</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagram glass">
+      <div class="diagram-title"><span>תרשים התהליך</span>
+        <span class="legend"><span><i></i>זרימת נתונים</span><span><i class="ai"></i>חיבור AI</span></span></div>
+      <div class="svgwrap min900"><svg data-flow="wf4" role="img" aria-label="תרשים: הודעת צ'אט, סוכן מסווג, צומת If, ענף כללי לשמירה ב-Supabase, ענף תלונה ל-LLM ולטיוטת Gmail"></svg></div>
+    </div>
+
+    <div class="cols">
+      <div class="panel glass">
+        <h3><span class="k">WHAT</span>מה הוא עושה</h3>
+        <p>זה התהליך הראשון שבו ה-AI <strong>מקבל החלטה</strong> שמשנה את המסלול. <span class="en">Claude</span> מסווג כל הודעה במילה אחת, <code>complain</code> או <code>general</code>, וצומת <strong>If</strong> שולח אותה לאחד משני ענפים.</p>
+        <ol class="dataflow">
+          <li>הודעה נכנסת מהצ'אט בשדה <code>chatInput</code>.</li>
+          <li><span class="en">AI Agent</span> מחזיר מילה אחת בשדה <code>output</code>: <code>complain</code> או <code>general</code>.</li>
+          <li><span class="en">If</span> בודק אם <code>output</code> שווה בדיוק ל-<code>general</code>.</li>
+          <li><b style="color:var(--green)">true, פנייה כללית:</b> שורה חדשה נשמרת בטבלה <code>chat_messages</code> ב-<span class="en">Supabase</span>, עם הסיווג, ההודעה והשעה.</li>
+          <li><b style="color:var(--pink)">false, תלונה:</b> <span class="en">Basic LLM Chain</span> כותב מענה קצר ומנומס, בלי להבטיח החזר כספי או לוחות זמנים.</li>
+          <li>המענה נשמר כטיוטה ב-<span class="en">Gmail</span> בנושא <span class="en">"We got your message"</span>, ממוענת לכתובת קבועה של הצוות.</li>
+        </ol>
+      </div>
+      <div class="panel glass">
+        <h3><span class="k">BUILD</span>בנייה מאפס</h3>
+        <ol class="steps">
+          <li><b>טבלה ב-Supabase</b>ב-<b>SQL Editor</b> של הפרויקט מריצים:
+            <pre><code>create table public.chat_messages (
+  id             bigint generated always as identity primary key,
+  message        text,
+  classification text,
+  created_at     timestamptz not null default now()
+);
+alter table public.chat_messages enable row level security;</code></pre></li>
+          <li><b>תהליך חדש וטריגר</b>יוצרים תהליך בשם <code>claude-chat-classifier</code> ומוסיפים טריגר <b>On chat message</b>.</li>
+          <li><b>הסוכן המסווג</b>מוסיפים <b>AI Agent</b> ובוחרים <b>Source for Prompt: Define below</b>. הפרומפט:
+            <pre><code>classify the chat message complain or general and return only that 1 word <span class="tok-ex">{{ $json.chatInput }}</span></code></pre>
+            תחת <b>Chat Model</b> מוסיפים <b>Anthropic Chat Model</b> עם <code>Claude Sonnet 5</code>. בתהליך המקורי מחובר לסוכן גם ה-<span class="en">Code Tool</span> מתהליך 1, אבל אין בו צורך לסיווג.</li>
+          <li><b>צומת If</b>מוסיפים <b>If</b> עם תנאי אחד:
+            <ul><li><b>Value 1:</b> <code>{{ $json.output }}</code></li>
+            <li><b>Operator:</b> <code>String → is equal to</code></li>
+            <li><b>Value 2:</b> <code>general</code></li></ul></li>
+          <li><b>ענף true: שמירה ב-Supabase</b>מהיציאה <b>true</b> מוסיפים <b>Supabase</b> ובוחרים <b>Create a row</b>:
+            <ul><li><b>Table:</b> <code>chat_messages</code></li>
+            <li><b>Data to Send:</b> <code>Define Below for Each Column</code>, ואז שלושה שדות:</li></ul>
+            <pre><code>classification  =  {{ $json.output }}
+message         =  {{ $('When chat message received').item.json.chatInput }}
+created_at      =  {{ $now }}</code></pre></li>
+          <li><b>ענף false: ניסוח מענה</b>מהיציאה <b>false</b> מוסיפים <b>Basic LLM Chain</b> ובוחרים <b>Source for Prompt: Define below</b>:
+            <pre><code>write a brief polite response to this complaint. don't promise refund or timelines.  <span class="tok-ex">{{ $('When chat message received').item.json.chatInput }}</span></code></pre>
+            מחברים לו <b>Anthropic Chat Model</b> נוסף, עם <code>Claude Sonnet 5</code>.</li>
+          <li><b>טיוטה ב-Gmail</b>אחרי ה-<span class="en">LLM Chain</span> מוסיפים <b>Gmail</b> ובוחרים <b>Create a draft</b>:
+            <ul><li><b>Subject:</b> <code>We got your message</code></li>
+            <li><b>Message:</b> <code>{{ $json.text }}</code>. שימו לב: התשובה של <span class="en">LLM Chain</span> נמצאת בשדה <code>text</code>, לא <code>output</code>.</li>
+            <li><b>Options → To Email:</b> כתובת הצוות, למשל <code>team@yourcompany.com</code></li></ul></li>
+          <li><b>בדיקה של שני הענפים</b>לוחצים <b>Open chat</b> ושולחים שתי הודעות:
+            <ul><li><code>the product arrived broken and nobody answers me</code>: אמורה להופיע טיוטה ב-<span class="en">Gmail</span>.</li>
+            <li><code>what are your opening hours?</code>: אמורה להופיע שורה חדשה ב-<span class="en">Supabase</span>.</li></ul></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout warn">
+      <div class="ic">⚠</div>
+      <div>
+        <h4>נקודות לשיפור</h4>
+        <ul>
+          <li><b>הבדיקה ב-If רגישה לאותיות גדולות וקטנות.</b> אם <span class="en">Claude</span> עונה <code>General</code> או <code>general.</code>, ההודעה תלך לענף התלונה. כדי לנקות את התשובה, משנים את <b>Value 1</b> ל-<code>{{ $json.output.trim().toLowerCase() }}</code>, או מכבים את <b>Case Sensitive</b> תחת <span class="en">Options</span>.</li>
+          <li><b>תלונות לא נשמרות.</b> רק פניות כלליות נכנסות לטבלה. כדי לתעד הכול, מחברים גם את ענף ה-<span class="en">false</span> לצומת <span class="en">Supabase</span>.</li>
+          <li><b>הטיוטה נשלחת לכתובת קבועה</b> ולא ללקוח, כי בצ'אט אין לנו את כתובת המייל שלו. כדי לענות ללקוח עצמו, צריך לבקש ממנו את הכתובת או להוסיף טופס.</li>
+          <li>הרצה אחת של התהליך נכשלה (הרצה מספר 32). את פרטי הכשל רואים בלשונית <b>Executions</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHEAT ===================== -->
+  <section class="cheat" id="cheat">
+    <div class="sec-head">
+      <div class="badge" style="--c:var(--amber)">{ }</div>
+      <div>
+        <h2>שליפת מידע מצמתים קודמים</h2>
+        <p class="tagline">אלה הביטויים שחוזרים בכל ארבעת התהליכים. כל מה שכתוב בין <code>{{ }}</code> מחושב בזמן ההרצה.</p>
+      </div>
+    </div>
+    <div class="panel glass">
+      <table>
+        <thead><tr><th>ביטוי</th><th>מה הוא מחזיר</th><th>איפה השתמשנו בו</th></tr></thead>
+        <tbody>
+          <tr><td><code>{{ $json.chatInput }}</code></td><td>ההודעה שהמשתמש כתב בצ'אט</td><td>תהליך 4: הסוכן המסווג</td></tr>
+          <tr><td><code>{{ $json.output }}</code></td><td>התשובה של <span class="en">AI Agent</span></td><td>תהליכים 3 ו-4</td></tr>
+          <tr><td><code>{{ $json.text }}</code></td><td>התשובה של <span class="en">Basic LLM Chain</span></td><td>תהליך 4: הטיוטה ב-<span class="en">Gmail</span></td></tr>
+          <tr><td><code>{{ $('Node name').item.json.field }}</code></td><td>שדה מצומת מוקדם יותר בתהליך, לא רק מהצומת הקודם</td><td>תהליך 3 (<span class="en">Gmail Trigger</span>), תהליך 4 (ההודעה המקורית)</td></tr>
+          <tr><td><code>{{ $now }}</code></td><td>התאריך והשעה עכשיו</td><td>תהליך 4: <code>created_at</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="index.html">→ חזרה לשיעור: מצ'אט לסוכן</a>
+  <div style="margin-top:8px"><span class="en">Claude for Business</span> · שיעור 3 · <span class="en">n8n</span></div>
+</footer>
+
+<script>
+/* ---------- workflow diagrams (n8n-style) ---------- */
+const COLORS = {
+  trigger:'#4ef0a8', agent:'#a395ff', model:'#ff7a45', tool:'#ffc65a',
+  gmail:'#ff6b8b', if:'#6aa8ff', supabase:'#3ecf8e', chain:'#53e2ff'
+};
+const ICON = {trigger:'CHAT', gmailtrig:'MAIL', agent:'AI', model:'A\\', tool:'</>', gmail:'MAIL', if:'IF', supabase:'SB', chain:'LLM'};
+const MW=196, MH=64, SW=168, SH=52;
+
+const chatAgent = (credNote) => ({
+  w:660, h:280,
+  nodes:[
+    {id:'t', x:40,  y:50, kind:'trigger', label:'When chat message', sub:'chat trigger'},
+    {id:'a', x:350, y:50, kind:'agent',   label:'AI Agent', sub:'tools agent'},
+    {id:'m', x:250, y:200, kind:'model',  label:'Anthropic Model', sub:credNote, small:true},
+    {id:'c', x:440, y:200, kind:'tool',   label:'Code Tool', sub:'upper case', small:true},
+  ],
+  edges:[{f:'t',t:'a'},{f:'m',t:'a',ai:1},{f:'c',t:'a',ai:1}]
+});
+
+const FLOWS = {
+  wf1: chatAgent('Sonnet 5 · no cred'),
+  wf2: chatAgent('Sonnet 5 · cred ✓'),
+  wf3: {
+    w:840, h:280,
+    nodes:[
+      {id:'t', x:30,  y:50, kind:'trigger', icon:'gmailtrig', label:'Gmail Trigger', sub:'every minute'},
+      {id:'a', x:320, y:50, kind:'agent',   label:'AI Agent', sub:'draft polite reply'},
+      {id:'g', x:610, y:50, kind:'gmail',   label:'Create a draft', sub:'same thread → sender'},
+      {id:'m', x:334, y:200, kind:'model',  label:'Anthropic Model', sub:'Claude Sonnet 5', small:true},
+    ],
+    edges:[{f:'t',t:'a'},{f:'a',t:'g'},{f:'m',t:'a',ai:1}]
+  },
+  wf4: {
+    w:1290, h:470,
+    nodes:[
+      {id:'t',  x:20,  y:150, kind:'trigger',  label:'When chat message', sub:'chat trigger'},
+      {id:'a',  x:270, y:150, kind:'agent',    label:'AI Agent', sub:'classify → 1 word'},
+      {id:'i',  x:520, y:150, kind:'if',       label:'If', sub:'output == "general"'},
+      {id:'s',  x:830, y:40,  kind:'supabase', label:'Create a row', sub:'chat_messages'},
+      {id:'l',  x:830, y:260, kind:'chain',    label:'Basic LLM Chain', sub:'polite response'},
+      {id:'g',  x:1080, y:260, kind:'gmail',   label:'Create a draft', sub:'"We got your message"'},
+      {id:'m1', x:190, y:310, kind:'model',    label:'Anthropic Model', sub:'Claude Sonnet 5', small:true},
+      {id:'c',  x:375, y:310, kind:'tool',     label:'Code Tool', sub:'not needed', small:true},
+      {id:'m2', x:844, y:400, kind:'model',    label:'Anthropic Model1', sub:'Claude Sonnet 5', small:true},
+    ],
+    edges:[
+      {f:'t',t:'a'},{f:'a',t:'i'},
+      {f:'i',t:'s',label:'true · general',color:'#4ef0a8'},
+      {f:'i',t:'l',label:'false · complain',color:'#ff6b8b'},
+      {f:'l',t:'g'},
+      {f:'m1',t:'a',ai:1},{f:'c',t:'a',ai:1},{f:'m2',t:'l',ai:1}
+    ]
+  }
+};
+
+const NS='http://www.w3.org/2000/svg';
+function el(tag, attrs, parent){
+  const e=document.createElementNS(NS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function draw(svg, spec){
+  svg.setAttribute('viewBox',`0 0 ${spec.w} ${spec.h}`);
+  const defs=el('defs',{},svg);
+  const byId={};
+  spec.nodes.forEach(n=>{ n.W=n.small?SW:MW; n.H=n.small?SH:MH; byId[n.id]=n; });
+
+  const edgeLayer=el('g',{},svg);
+  const nodeLayer=el('g',{},svg);
+
+  spec.edges.forEach((e,idx)=>{
+    const a=byId[e.f], b=byId[e.t];
+    let d, x1,y1,x2,y2,c1x,c1y,c2x,c2y;
+    if(e.ai){
+      x1=a.x+a.W/2; y1=a.y;
+      x2=Math.min(Math.max(x1,b.x+22),b.x+b.W-22); y2=b.y+b.H;
+      c1x=x1; c1y=y1-40; c2x=x2; c2y=y2+40;
+    }else{
+      x1=a.x+a.W; y1=a.y+a.H/2; x2=b.x; y2=b.y+b.H/2;
+      const dx=Math.max(40,(x2-x1)/2);
+      c1x=x1+dx; c1y=y1; c2x=x2-dx; c2y=y2;
+    }
+    d=`M${x1},${y1} C${c1x},${c1y} ${c2x},${c2y} ${x2},${y2}`;
+    const col=e.color||(e.ai?'#a395ff':'#7c86a8');
+    el('path',{d,fill:'none',stroke:col,'stroke-width':e.ai?1.6:2,'stroke-dasharray':e.ai?'5 5':'', opacity:e.ai?.8:.9},edgeLayer);
+    if(!e.ai){
+      // arrow head
+      el('path',{d:`M${x2-8},${y2-5} L${x2},${y2} L${x2-8},${y2+5}`,fill:'none',stroke:col,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'},edgeLayer);
+      // travelling pulse
+      if(!reduceMotion){
+        const dot=el('circle',{r:3.6,fill:col,class:'pulse'},edgeLayer);
+        const am=el('animateMotion',{dur:'2.6s',repeatCount:'indefinite',path:d,begin:`${(idx*0.45)%2.6}s`},dot);
+      }
+    }else{
+      el('circle',{cx:x2,cy:y2,r:3.5,fill:'#a395ff'},edgeLayer);
+    }
+    if(e.label){
+      const t=.5, mt=1-t;
+      const lx=mt*mt*mt*x1+3*mt*mt*t*c1x+3*mt*t*t*c2x+t*t*t*x2;
+      const ly=mt*mt*mt*y1+3*mt*mt*t*c1y+3*mt*t*t*c2y+t*t*t*y2;
+      const w=e.label.length*7.2+18;
+      el('rect',{x:lx-w/2,y:ly-12,width:w,height:22,rx:11,fill:'#0a0c16',stroke:col,'stroke-opacity':.5},edgeLayer);
+      const tx=el('text',{x:lx,y:ly+3.5,'text-anchor':'middle',class:'edge-label',fill:col},edgeLayer);
+      tx.textContent=e.label;
+    }
+  });
+
+  spec.nodes.forEach(n=>{
+    const col=COLORS[n.kind];
+    const g=el('g',{},nodeLayer);
+    const gid='g'+Math.random().toString(36).slice(2,8);
+    const lg=el('linearGradient',{id:gid,x1:0,y1:0,x2:1,y2:1},defs);
+    el('stop',{offset:'0%','stop-color':'#1a1f35'},lg);
+    el('stop',{offset:'100%','stop-color':'#11142a'},lg);
+    el('rect',{x:n.x,y:n.y,width:n.W,height:n.H,rx:n.small?26:14,fill:`url(#${gid})`,stroke:col,'stroke-opacity':.55,'stroke-width':1.4},g);
+    if(n.kind==='trigger'){ // n8n marks triggers with a rounded left edge
+      el('path',{d:`M${n.x+14},${n.y} h-0 a14 14 0 0 0 -14 14 v${n.H-28} a14 14 0 0 0 14 14`,fill:'none',stroke:col,'stroke-width':3},g);
+    }
+    const r=n.small?14:17, cx=n.x+(n.small?24:28), cy=n.y+n.H/2;
+    el('circle',{cx,cy,r,fill:col},g);
+    const ico=el('text',{x:cx,y:cy+4,'text-anchor':'middle',class:'node-ico','font-size':n.small?9.5:10.5},g);
+    ico.textContent=ICON[n.icon||n.kind];
+    const lx=cx+r+10;
+    const t1=el('text',{x:lx,y:cy-3,class:'node-label','font-size':n.small?12.5:14},g); t1.textContent=n.label;
+    const t2=el('text',{x:lx,y:cy+13,class:'node-sub'},g); t2.textContent=n.sub;
+  });
+}
+document.querySelectorAll('svg[data-flow]').forEach(svg=>draw(svg, FLOWS[svg.dataset.flow]));
+
+/* ---------- copy buttons ---------- */
+document.querySelectorAll('pre').forEach(pre=>{
+  pre.classList.add('has-copy');
+  const b=document.createElement('button');
+  b.className='copy'; b.type='button'; b.textContent='העתקה';
+  b.addEventListener('click',()=>{
+    navigator.clipboard.writeText(pre.querySelector('code').innerText).then(()=>{
+      b.textContent='הועתק ✓'; b.classList.add('done');
+      setTimeout(()=>{b.textContent='העתקה'; b.classList.remove('done');},1400);
+    });
+  });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
