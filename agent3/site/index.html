@@ -3736,6 +3736,42 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
 .p2s-bts li{font-size:18.5px}
 .p2s-files em{font-size:16.5px;padding:7px 12px}
 .p2s-q{font-size:19.5px}
+
+/* ===== opening: why the shift to the API (wy-*) ===== */
+.wy{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+.wy-card{padding:24px 28px 22px;display:flex;flex-direction:column;gap:14px;position:relative}
+.wy-card.now{background:linear-gradient(180deg,rgba(var(--cyan-rgb),.12),rgba(17,20,33,.7));border-color:rgba(var(--cyan-rgb),.45);box-shadow:0 0 60px rgba(var(--cyan-rgb),.1)}
+.wy-card.brain{background:linear-gradient(180deg,rgba(var(--accent-rgb),.13),rgba(17,20,33,.7));border-color:rgba(var(--accent-rgb),.5);box-shadow:0 0 60px rgba(var(--accent-rgb),.12)}
+.wy-h{display:flex;align-items:center;gap:16px}
+.wy-h b{display:block;font:800 27px/1.2 var(--font-he);color:var(--text)}
+.wy-h small{display:block;font-size:18px;color:var(--dim);margin-top:3px}
+.wy-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.wy-steps li{display:flex;align-items:center;gap:13px;padding:11px 15px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:20px;line-height:1.35;color:var(--muted)}
+.wy-steps li b{color:var(--text);font-weight:700}
+.wy-steps li svg{width:22px;height:22px;flex:none;color:var(--dim)}
+.wy-card.now .wy-steps li svg{color:var(--cyan)}
+.wy-card.brain .wy-steps li svg{color:var(--accent-2)}
+.wy-t{margin-top:auto;display:flex;align-items:center;gap:11px;padding-top:14px;border-top:1px solid var(--line);font-size:20px;color:var(--muted)}
+.wy-t svg{width:22px;height:22px;flex:none}
+.wy-t b{color:var(--text)}
+.wy-t.slow svg{color:var(--amber)}
+.wy-t.fast svg{color:var(--green)}
+.wy-t.fast b{color:#d6ffe9}
+.wy-sub{font-size:22px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.wy-sub b{color:var(--text)}
+#why .rgq-verdict,#why-brain .rgq-verdict{margin-top:22px}
+#why .wy-q{display:block;margin-top:4px;font-size:23px}
+#why-brain .wy{margin-top:18px}
+#why-brain .wy-card{gap:10px;padding:18px 26px 16px}
+#why-brain .wy-steps{gap:7px}
+#why-brain .wy-steps li{padding:8px 14px}
+#why-brain .analogy{margin-top:14px;padding:12px 22px}
+#why-brain .rgq-verdict{margin-top:14px;padding:16px 24px}
+/* HNSW / IVF full names */
+.rgw-full{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:8px 0 0;font-size:18px;color:var(--muted)}
+.rgw-full .en{font:700 20px var(--font-display);color:#fff;direction:ltr;unicode-bidi:isolate}
+.rgw-full .en u{text-decoration:none;color:var(--accent-2)}
+.rgw-full em{font-style:normal;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -3925,6 +3961,74 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
         </div>
         <div class="rleg rv" style="--i:5"><span><i style="background:var(--cyan)"></i>אבני הבניין</span><span><i style="background:var(--green)"></i>הפרויקטים</span><span><i style="background:var(--accent)"></i><span dir="ltr">n8n</span></span><span><i style="background:#ff3b5c"></i>הדגמה חיה</span></div>
         <div class="notes">תשעה פרקים. חמשת הראשונים הם מושגים שנצטרך בכל פרויקט: סוכן, <span dir="ltr">API</span>, זיכרון, כלים, <span dir="ltr">RAG</span>. ארבעת הבאים הם שלושה פרויקטים אמיתיים, עם פרק על <span dir="ltr">n8n</span> לפני הפרויקט האחרון. כל כרטיס כאן הוא קישור לפרק.</div>
+      </section>
+
+      <!-- ============ 03 WHY THE SHIFT ============ -->
+      <section class="slide" id="why" data-title="למה משנים כיוון?" data-section="פתיחה" data-steps="2">
+        <div class="kicker rv" style="--i:0">לפני שמתחילים · למה בכלל?</div>
+        <h2 class="title rv" style="--i:1">הסוכן עבד <span class="grad">ברקע</span>. היום מישהו <span class="grad-c">מחכה מול המסך</span></h2>
+        <div class="wy">
+          <div class="wy-card glass rv" style="--i:2">
+            <div class="wy-h"><div class="ic a"><svg class="i"><use href="#i-calendar"/></svg></div><div><b>שיעורים 1–2 · סוכן ברקע</b><small>חנות החשמל, הצעות המחיר</small></div></div>
+            <ul class="wy-steps">
+              <li><svg class="i"><use href="#i-mail"/></svg><span>פנייה נכנסת: מייל או טופס</span></li>
+              <li><svg class="i"><use href="#i-db"/></svg><span>היא נשמרת במסד הנתונים <span dir="ltr">(Supabase)</span> ומחכה</span></li>
+              <li><svg class="i"><use href="#i-clock"/></svg><span>הסוכן מתעורר <b>בזמן שקבענו</b>: <span dir="ltr">/loop</span>, מתזמן, ענן, <span dir="ltr">GitHub Actions</span></span></li>
+              <li><svg class="i"><use href="#i-robot"/></svg><span>קורא, עובד, כותב טיוטה. בעל העסק מאשר כשנוח לו</span></li>
+            </ul>
+            <div class="wy-t slow"><svg class="i"><use href="#i-clock"/></svg><span>זמן תגובה: דקות עד שעות, <b>ואף אחד לא מחכה</b></span></div>
+          </div>
+          <div class="wy-card glass now" data-s="1">
+            <div class="wy-h"><div class="ic c"><svg class="i"><use href="#i-chat"/></svg></div><div><b>היום · עוזר צ'אט באתר</b><small>שלושת הפרויקטים של השיעור</small></div></div>
+            <ul class="wy-steps">
+              <li><svg class="i"><use href="#i-chat"/></svg><span>לקוח כותב שאלה באתר</span></li>
+              <li><svg class="i"><use href="#i-user"/></svg><span>ונשאר מול המסך, מחכה</span></li>
+              <li><svg class="i"><use href="#i-bolt"/></svg><span>התשובה צריכה להגיע <b>עכשיו</b>, לא בריצה הבאה</span></li>
+              <li><svg class="i"><use href="#i-repeat"/></svg><span>ועוד שאלה, ועוד אחת: שיחה שלמה</span></li>
+            </ul>
+            <div class="wy-t fast"><svg class="i"><use href="#i-bolt"/></svg><span>זמן תגובה: <b>שניות, בכל הודעה מחדש</b></span></div>
+          </div>
+        </div>
+        <div class="rgq-verdict" data-s="2">
+          <div class="rgq-vk">השאלה</div>
+          <div>כבר הפעלנו את <span dir="ltr">Claude</span> עם מפתח <span dir="ltr">API</span>, בענן וב-<span dir="ltr">GitHub Actions</span>. <b class="wy-q">אז למה לא פשוט להפעיל את אותו סוכן בכל הודעה בצ'אט?</b></div>
+        </div>
+        <div class="notes">בשני השיעורים הקודמים הסוכן עבד ברקע. פנייה נכנסה, נשמרה במסד הנתונים, והסוכן התעורר לפי תזמון: כל חצי שעה, בענן או ב-<span dir="ltr">GitHub Actions</span>. הוא קרא את המסד, עשה את העבודה וכתב טיוטה, ובעל העסק אישר מתי שנוח לו. זה עבד כי אף אחד לא עמד ומחכה. אם התשובה מגיעה אחרי עשרים דקות, זה בסדר גמור. היום המצב הפוך. בונים עוזר צ'אט באתר: לקוח כותב שאלה ונשאר מול המסך. אם התשובה לא מגיעה תוך כמה שניות, הוא סוגר את הדף. ואחרי התשובה יש עוד שאלה, ועוד אחת. בשלב 2 לשאול את הכיתה: הרי כבר הפעלנו את <span dir="ltr">Claude</span> עם מפתח <span dir="ltr">API</span>. למה לא פשוט להפעיל את הסוכן שלנו בכל הודעה? לתת להם דקה לחשוב לפני השקף הבא.</div>
+      </section>
+
+      <!-- ============ 04 AGENT OR BRAIN ============ -->
+      <section class="slide" id="why-brain" data-title="סוכן שלם או רק המוח?" data-section="פתיחה" data-steps="2">
+        <div class="kicker rv" style="--i:0">התשובה</div>
+        <h2 class="title rv" style="--i:1">לא צריך <span class="grad">סוכן שלם</span>. צריך רק <span class="grad-c">את המוח</span></h2>
+        <p class="wy-sub rv" style="--i:2">שתי הדרכים משתמשות באותו מפתח <span dir="ltr">API</span>. ההבדל הוא <b>מה מפעילים</b>: סוכן שלם עם מחשב וכלים, או רק את המודל שחושב.</p>
+        <div class="wy">
+          <div class="wy-card glass rv" style="--i:3">
+            <div class="wy-h"><div class="ic a"><svg class="i"><use href="#i-robot"/></svg></div><div><b>מפעילים סוכן</b><small>כמו לשלוח עובד למשימה, עם המפתחות למשרד</small></div></div>
+            <ul class="wy-steps">
+              <li><svg class="i"><use href="#i-laptop"/></svg><span>עולה מחשב או סשן, ונטענת תיקיית הפרויקט</span></li>
+              <li><svg class="i"><use href="#i-folder"/></svg><span>הוא קורא <span dir="ltr">CLAUDE.md</span>, <span dir="ltr">Skills</span>, כלים ומסד נתונים</span></li>
+              <li><svg class="i"><use href="#i-repeat"/></svg><span>עובד כמה סבבים ומחליט לבד מה לעשות</span></li>
+              <li><svg class="i"><use href="#i-check"/></svg><span>מסיים ומשאיר תוצאה: טיוטה, קובץ, שורה במסד</span></li>
+            </ul>
+            <div class="wy-t slow"><svg class="i"><use href="#i-clock"/></svg><span>דקות · <b>הסוכן עובד בתוך הפרויקט</b></span></div>
+          </div>
+          <div class="wy-card glass brain rv" style="--i:4">
+            <div class="wy-h"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div><b>קוראים למודל</b><small>כמו להתקשר ליועץ: שואלים, מקבלים תשובה, ממשיכים</small></div></div>
+            <ul class="wy-steps">
+              <li><svg class="i"><use href="#i-server"/></svg><span>האתר שלנו כבר רץ בנפרד: מסך, נתונים, לוגיקה</span></li>
+              <li><svg class="i"><use href="#i-send"/></svg><span>הוא שולח ל-<span dir="ltr">Claude</span> <b>רק טקסט</b>: הוראות, השיחה, השאלה</span></li>
+              <li><svg class="i"><use href="#i-spark"/></svg><span><span dir="ltr">Claude</span> חושב. בלי מחשב, בלי תיקייה, בלי טרמינל</span></li>
+              <li><svg class="i"><use href="#i-chat"/></svg><span>התשובה חוזרת, והאתר מציג אותה ללקוח</span></li>
+            </ul>
+            <div class="wy-t fast"><svg class="i"><use href="#i-bolt"/></svg><span>שניות · <b>הפרויקט שלנו, ו-<span dir="ltr">Claude</span> הוא רק המוח</b></span></div>
+          </div>
+        </div>
+        <div class="analogy glass" data-s="1"><span class="lbl">מתי מה?</span><span class="sep">·</span><span>משימה ארוכה ברקע, שאף אחד לא מחכה לה: <b>סוכן</b></span><span class="sep">·</span><span>תשובה מיידית לאדם שמחכה: <b>קריאה ישירה למודל</b></span></div>
+        <div class="rgq-verdict" data-s="2">
+          <div class="rgq-vk">ולכן</div>
+          <div>בעוזר צ'אט <b>הפרויקט כבר רץ בנפרד</b>, ומ-<span dir="ltr">Claude</span> צריך רק לחשוב ולענות, מיד. קוראים ישירות למודל, ו<b>הקוד שלנו מחליט</b> מה הוא רואה, מה הוא זוכר ואילו כלים יש לו. <span class="rgq-hi">זה בדיוק מה שנלמד בפרקים 1–5.</span></div>
+        </div>
+        <div class="notes">התשובה: שתי הדרכים משתמשות באותו מפתח, אבל מפעילות דברים שונים לגמרי. כשמפעילים סוכן, כמו בשיעורים הקודמים, עולה מחשב או סשן, נטענת תיקיית הפרויקט עם <span dir="ltr">CLAUDE.md</span>, ה-<span dir="ltr">Skills</span> והכלים, והסוכן עובד כמה סבבים עד שהוא מסיים. זה מתאים למשימה שלמה ברקע, אבל לוקח דקות. זה כמו לשלוח עובד למשימה עם המפתחות למשרד. בעוזר צ'אט הפרויקט כבר קיים ורץ: אתר <span dir="ltr">Flask</span> עם מסך, נתונים ולוגיקה. הוא לא צריך עובד שייכנס לתוכו. הוא צריך רק את המוח: שולחים טקסט ומקבלים תשובה תוך שניות, כמו להתקשר ליועץ. יש גם יתרון שני: כשקוראים ישירות למודל, אנחנו מחליטים על הכל: ההוראות, ההיסטוריה, הכלים. ובפרויקט 2, גם כשנבנה סוכן, הלולאה תרוץ בקוד שלנו, ו-<span dir="ltr">Claude</span> עדיין יהיה רק המוח. זה החומר של חמשת הפרקים הראשונים.</div>
       </section>
 
       <!-- =====================================================================
@@ -4781,7 +4885,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
         </div>
         <div class="rgi rv" style="--i:3">
           <div class="rgi-side">
-            <div class="rgi-h"><span class="rgi-tag">שיטה 1</span><b>שכונות</b><small dir="ltr">IVF</small></div>
+            <div class="rgi-h"><span class="rgi-tag">שיטה 1</span><b>שכונות</b><small dir="ltr">IVF · Inverted File Index</small></div>
             <p class="rgi-an">כמו בספרייה: הולכים קודם למדף של הנושא — לא עוברים על כל הספרים.</p>
             <div class="rgi-st" data-at="0"><i>1</i><div><b>מראש: מחלקים לשכונות</b><span>המאגר מקבץ את הקטעים לפי נושא. לכל שכונה יש ״מרכז״.</span></div></div>
             <div class="rgi-st" data-at="1"><i>2</i><div><b>מגיעה שאלה: לאיזו שכונה?</b><span>משווים אותה רק ל-4 המרכזים — לא ל-20 הקטעים.</span></div></div>
@@ -4816,6 +4920,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
       <section class="slide" id="rg-hnsw" data-title="מציאה מהירה: כבישים מהירים" data-section="RAG" data-steps="4">
         <div class="kicker rv" style="--i:0">שיטה 2 · <span dir="ltr">HNSW</span> · בזה <span dir="ltr">Chroma</span> משתמש</div>
         <h2 class="title rv" style="--i:1">כבישים <span class="grad">מהירים</span></h2>
+        <p class="rgw-full rv" style="--i:2"><span class="en"><u>H</u>ierarchical <u>N</u>avigable <u>S</u>mall <u>W</u>orld</span><span><b>היררכי</b> = שכבות <em>·</em> <b>ניתן לניווט</b> = קופצים לשכן הקרוב יותר <em>·</em> <b>״עולם קטן״</b> = מכל נקודה מגיעים לכל נקודה בכמה קפיצות</span></p>
         <p class="rgw-an rv" style="--i:2"><svg class="i"><use href="#i-truck"/></svg>כמו לנסוע מאילת לרחוב בחיפה: <b>כביש 6</b> ← <b>כביש ראשי לחיפה</b> ← <b>הרחוב שלך</b>. אף אחד לא עובר בכל רחוב בדרך.</p>
         <div class="rgw rv" style="--i:3">
           <div class="rgw-side">
@@ -4864,7 +4969,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
             </svg>
           </div>
         </div>
-        <div class="notes">השיטה השנייה — והיא זו ש-<span dir="ltr">Chroma</span> משתמש בה — נקראת <span dir="ltr">HNSW</span>, ואפשר לחשוב עליה כמו על מפת כבישים. מסדרים את אותם קטעים בשלוש שכבות. בשכבה התחתונה, ה״רחובות״, יש את כל הקטעים, וכל אחד מחובר לשכנים הכי קרובים אליו. בשכבה האמצעית יש רק חלק מהקטעים, עם קשרים ארוכים יותר — כבישים ראשיים. ובשכבה העליונה יש ממש מעט נקודות, רחוקות זו מזו — הכביש המהיר. כשמגיעה שאלה, נכנסים מלמעלה. בכל נקודה שואלים: מי מהשכנים שלי קרוב יותר לשאלה? קופצים אליו. כשאין אף שכן קרוב יותר — יורדים שכבה וממשיכים, בקפיצות קטנות יותר. בתחתית בודקים רק את השכונה הקטנה סביב, ומחזירים את שלושת הקטעים הכי קרובים. למה זה מהיר? כי בכל שכבה מדלגים על רוב המפה. במיליון קטעים זה כמה מאות בדיקות במקום מיליון. בדיוק כמו בנסיעה מאילת לחיפה: לא עוברים בכל רחוב בדרך.</div>
+        <div class="notes">השיטה השנייה — והיא זו ש-<span dir="ltr">Chroma</span> משתמש בה — נקראת <span dir="ltr">HNSW</span>, ראשי תיבות של <span dir="ltr">Hierarchical Navigable Small World</span>: היררכי, כי יש שכבות; ניתן לניווט, כי קופצים משכן לשכן; ו״עולם קטן״, כמו ״שש דרגות של הפרדה״: מכל נקודה מגיעים לכל נקודה אחרת בכמה קפיצות בלבד. אפשר לחשוב עליה כמו על מפת כבישים. מסדרים את אותם קטעים בשלוש שכבות. בשכבה התחתונה, ה״רחובות״, יש את כל הקטעים, וכל אחד מחובר לשכנים הכי קרובים אליו. בשכבה האמצעית יש רק חלק מהקטעים, עם קשרים ארוכים יותר — כבישים ראשיים. ובשכבה העליונה יש ממש מעט נקודות, רחוקות זו מזו — הכביש המהיר. כשמגיעה שאלה, נכנסים מלמעלה. בכל נקודה שואלים: מי מהשכנים שלי קרוב יותר לשאלה? קופצים אליו. כשאין אף שכן קרוב יותר — יורדים שכבה וממשיכים, בקפיצות קטנות יותר. בתחתית בודקים רק את השכונה הקטנה סביב, ומחזירים את שלושת הקטעים הכי קרובים. למה זה מהיר? כי בכל שכבה מדלגים על רוב המפה. במיליון קטעים זה כמה מאות בדיקות במקום מיליון. בדיוק כמו בנסיעה מאילת לחיפה: לא עוברים בכל רחוב בדרך.</div>
       </section>
 
       <section class="slide" id="rg-chroma" data-title="מה זה Chroma" data-section="RAG">
