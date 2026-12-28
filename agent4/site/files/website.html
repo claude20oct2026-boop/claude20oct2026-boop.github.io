@@ -52,7 +52,7 @@ f.onsubmit=async e=>{
     const t=await r.text();
     if(!r.ok)throw 0;
     say(t.trim()||'תודה, הפרטים נשלחו.','ok');f.reset();
-  }catch(err){say('השליחה נכשלה. ב-n8n לוחצים שוב Listen for test event, ומנסים שוב.','bad')}
+  }catch(err){say(u.includes('/webhook-test/')?'השליחה נכשלה. ב-n8n לוחצים שוב Listen for test event או Execute, ומנסים שוב.':'השליחה נכשלה. ב-n8n פותחים את Executions, ורואים איזה שלב נכשל.','bad')}
   btn.disabled=false;
 };
 </script>
