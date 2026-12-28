@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: the steps</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--card:#12162a;--line:#2f3653;--ink:#eef0fa;--muted:#a9b0c9;--start:#ffc65a;--claude:#ff8a57;--person:#4ef0a8;--prep:#53e2ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,"Segoe UI",sans-serif}
+main{max-width:1100px;min-height:100vh;margin:0 auto;padding:20px;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);font-size:15px}
+nav button[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+h1{margin:16px 0 4px;font-size:clamp(30px,5vw,44px);line-height:1.1}
+#what{margin:0;font-size:21px;color:var(--muted)}
+.dia{margin:20px 0 10px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow-x:auto}
+svg{display:block;width:100%;min-width:680px;height:auto}
+.rules{margin:4px 8px 8px;padding:12px 18px;border:2px solid var(--claude);border-radius:12px}
+.rules>b{color:var(--claude)}
+.rules ol{margin:4px 0 0;padding-left:24px}
+.ideas{display:grid;gap:10px;margin:18px 0}
+.idea{display:grid;grid-template-columns:150px 1fr;gap:4px 16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.idea h2{margin:0;font-size:19px;line-height:1.25}
+.idea h2 span{display:block;font-size:28px}
+.idea p{margin:0}
+.idea p+p{color:var(--muted);font-size:17px}
+.idea p b{color:var(--start)}
+[hidden]{display:none!important}
+@media(max-width:560px){.idea{grid-template-columns:1fr}}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:15px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:7px;border:2px solid var(--c);border-radius:4px}
+.needs{margin:18px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.needs b{margin-right:6px}
+.needs span{padding:5px 13px;border:1px solid var(--muted);border-radius:8px;font-weight:600;font-size:17px}
+.needs span.p{border-color:var(--prep);color:var(--prep)}
+.go{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.go button{padding:11px 24px;border:1px solid var(--line);border-radius:10px;background:none;font-weight:700}
+.go #next{background:var(--claude);border-color:var(--claude);color:#1a0b04}
+.go button:disabled{opacity:.3;cursor:default}
+</style>
+</head>
+<body>
+<main>
+  <nav id="nav" aria-label="Lesson steps"></nav>
+  <h1 id="name"></h1>
+  <p id="what"></p>
+  <div class="ideas" id="ideas"></div>
+  <div class="dia" id="dia"></div>
+  <div class="key" id="key"><span><i style="--c:var(--start)"></i>What starts it</span><span><i style="--c:var(--claude)"></i>Claude</span><span><i style="--c:var(--person)"></i>A person</span></div>
+  <div class="needs" id="needs"></div>
+  <div class="go"><button id="prev" type="button">Back</button><span id="count"></span><button id="next" type="button">Next</button></div>
+</main>
+<script>
+// node: id, x, y, icon, label, kind (s = start, c = Claude, h = person)   link: from, to, label, 1 = helper
+const D=[
+ {t:'n8n basics',s:'Basics',w:'Open a link, fill in the form n8n made, and see the answer saved in Supabase.',
+  n:[['a',160,170,'🌐','Open the form link','h'],['b',500,170,'📝','Submit the form','s'],['c',840,170,'🗄️','Row in Supabase']],l:[['a','b'],['b','c']],r:['Free Supabase account, connected to n8n','+Table for the answers']},
+ {t:'Working with data',s:'Data',w:'The person picks Complaint or Question in the form. n8n saves it in the right table.',
+  n:[['a',160,170,'📝','Form is submitted','s'],['b',480,170,'🔀','Is it a complaint?'],['c',820,85,'🚨','Complaints table'],['d',820,255,'💬','Questions table']],l:[['a','b'],['b','c','Yes'],['b','d','No']],r:['Supabase, connected to n8n','+Two tables']},
+ {t:'AI chat assistant',s:'Chat',w:'Claude always gets the memory. It uses the calculator only when it needs to.',
+  n:[['a',160,90,'💬','Chat message','s'],['b',500,90,'🤖','Claude agent','c'],['c',840,90,'✅','Answer'],['d',380,265,'🧠','Memory'],['e',620,265,'🧮','Calculator']],l:[['a','b'],['b','c'],['b','d','',1],['b','e','',1]],r:['Claude*']},
+ {t:'Gmail',s:'Gmail',w:'Claude drafts a reply, but only to emails with “test” in the subject.',
+  n:[['a',125,170,'📧','New “test” email','s'],['b',375,170,'🤖','Claude writes','c'],['c',625,170,'📄','Draft in Gmail'],['d',875,170,'🙋','You read and send','h']],l:[['a','b'],['b','c'],['c','d']],r:['Gmail, connected to n8n','Claude*']},
+ {t:'RAG: answers from documents',s:'RAG',w:'Claude looks in your document before it answers.',
+  n:[['a',160,90,'💬','Your question','s'],['b',500,90,'🤖','Claude agent','c'],['c',840,90,'✅','Answer'],['d',160,265,'📄','Your document'],['e',500,265,'🔎','Document search']],l:[['a','b'],['b','c'],['d','e'],['b','e','looks it up',1]],r:['Claude*','OpenAI or Gemini*','+Short document']},
+ {t:'Smart agent',s:'Smart agent',w:'One chat, two places to look. Claude picks the right one for each question.',
+  i:[['About the course or the complaints?','Look in the document or in Supabase.'],['Not found there?','Say “I don’t know”.'],['Any other question?','Answer if you know.']],
+  n:[['a',160,90,'💬','Your question','s'],['b',500,90,'🤖','Claude agent','c'],['c',840,90,'✅','Answer'],['d',380,265,'🔎','Document search'],['e',620,265,'🗄️','Supabase table']],l:[['a','b'],['b','c'],['b','d','',1],['b','e','',1]],r:['Supabase, connected to n8n','Claude*','OpenAI or Gemini*','Document from step 5','Complaints table from step 2']},
+ {t:'Get Monday ready',s:'Monday setup',w:'Monday is a website where a team keeps its work on boards. A board is a table: each line is a task or a lead.',
+  n:[['a',125,170,'🙋','Open free account','h'],['b',375,170,'👆','Choose Table view','h'],['c',625,170,'📋','Make a Leads board','h'],['d',875,85,'🔗','Connect to n8n','h'],['e',875,255,'🤖','Connect to Claude','c']],l:[['a','b'],['b','c'],['c','d'],['c','e']],
+  h:'What to do',i:[['Monday asks a few questions first. Table or Kanban?','Choose Table.'],['For step 8: in Monday, copy your API token.','Paste it in n8n.'],['For the last step: in Claude, open Connectors.','Add monday.com and n8n.']],r:['Email address, to open a free Monday account','Claude account']},
+ {t:'Monday: new sales leads',s:'Monday',w:'A lead is a person who may want to buy. Each new lead lands on the board, ready for a call.',
+  n:[['a',180,170,'📝','“Contact me” form','s'],['b',500,170,'➕','n8n creates a lead'],['c',820,170,'📊','Leads board']],l:[['a','b'],['b','c']],
+  h:'One lead on the board',i:[['Name:','Dana'],['Phone:','050-0000000'],['Wants:','A price for 20 office chairs'],['Status:','New (then Called, then Won or Lost)']],r:['Monday, connected to n8n','Leads board from step 7']},
+ {t:'Webhook',s:'Webhook',w:'Someone fills in the form on your website, and your sales team sees a new lead.',
+  n:[['a',125,170,'🌐','Website form','s'],['b',375,170,'🔗','Webhook in n8n'],['c',625,170,'📊','Leads board'],['d',875,170,'👍','Site says thank you']],l:[['a','b'],['b','c'],['c','d']],r:['Monday, connected to n8n','Leads board from step 7','+Simple website with a form']},
+ {t:'No lead is forgotten',s:'Reminder',w:'Every morning n8n checks the Leads board and reminds you who is still waiting.',
+  n:[['a',125,170,'⏰','Every morning','s'],['b',375,170,'📊','Read Leads board'],['c',625,170,'🔀','Over 3 days?'],['d',875,85,'📱','Telegram to you'],['e',875,255,'👌','Do nothing']],l:[['a','b'],['b','c'],['c','d','Yes'],['c','e','No']],
+  h:'What the check looks for',i:[['Status:','still New, so nobody called.'],['Date:','more than 3 days ago.'],['The message:','“Dana has waited 4 days. Wants a price for 20 office chairs.”']],r:['Leads board, with a Date column','Telegram, free']},
+ {t:'Claude builds it',s:'Claude',w:'At the end: ask Claude for a flow, and check what it built.',
+  n:[['a',125,170,'🙋','You ask Claude','h'],['b',375,170,'🤖','Claude builds','c'],['c',625,170,'⚙️','New flow in n8n'],['d',875,170,'🙋','You check it','h']],l:[['a','b'],['b','c'],['c','d']],r:['Claude with the n8n and Monday connectors']}
+];
+// new ideas explained before each step: icon, name, what it is, why use it, how in n8n
+const C=[
+ [['🔄','Workflow','A list of steps that n8n does for you, in order.','The same work gets done every time, without you.','You place the steps on a canvas and connect them with lines.'],
+  ['🟦','Node','One step in the workflow, like “save a row”.','You build big things from small, simple parts.','Click +, choose a node, fill in its settings.'],
+  ['⚡','Trigger','The first node. It decides when the workflow starts.','Work starts by itself, not when someone remembers.','Here the trigger is a form: each answer starts the workflow.'],
+  ['🔑','Credential','A saved login that lets n8n use your account.','n8n can work in your apps for you.','Connect the account once, then choose it in any node.'],
+  ['🗄️','Database','A safe place for information, kept in tables. Ours is Supabase.','Nothing gets lost, and other steps can use it later.','The Supabase node adds a row to a table.']],
+ [['🏷️','Field','One piece of information, like Name or Message.','Each step can use what the earlier steps collected.','Drag a field from the left side into a setting.'],
+  ['🔀','If','A question with two answers: yes or no.','Different cases get different treatment.','The If node has two exits, true and false. Each leads to its own steps.']],
+ [['🤖','AI agent','Claude inside your workflow. It reads, decides and answers.','It handles free text, where fixed rules are not enough.','Add the AI Agent node and choose Claude as its model.'],
+  ['🧠','Memory','The earlier messages of the chat, given to Claude each time.','Without it, Claude forgets what you said a moment ago.','Attach Simple Memory under the agent. It is always on.'],
+  ['🧰','Tool','Something the agent can use when it needs to, like a calculator.','Claude can do things, not only talk.','Attach it under the agent. Claude decides when to use it.']],
+ [['📬','App trigger','A trigger that watches an app, like Gmail.','The workflow starts when something happens there.','The Gmail Trigger checks for new email every minute.'],
+  ['🧹','Filter','A rule for what to let in.','Claude does not answer newsletters or private email.','In the Gmail Trigger, type subject:test in the search box.']],
+ [['📚','RAG','Claude looks in your documents before it answers.','It answers from your facts instead of guessing.','Attach a document search to the agent, as a tool.'],
+  ['🔎','Vector store','The place that keeps your document, searchable by meaning.','“What does it cost?” also finds “Price list”.','n8n cuts the document into parts and saves them there.'],
+  ['🔢','Embeddings','Turning text into numbers that stand for its meaning.','This is what makes search by meaning possible.','Choose an OpenAI or Gemini embeddings model. Claude has none.']],
+ [['📝','Tool description','A sentence that says what a tool is for.','It is how Claude knows which tool to choose.','Write it in the tool: “Use this for questions about complaints”.'],
+  ['📜','Instructions','The rules Claude follows in every answer.','You decide what it may answer, and when to say “I don’t know”.','Write them in the agent, under System Message.']],
+ [['📊','Monday board','A shared table for a team. Each line is an item.','Everyone sees what is new and who handles it.','n8n can add a line to a board and update it.'],
+  ['🎫','API token','A secret key for your account, like a password.','It lets n8n into your Monday.','Paste it in n8n, in a Monday credential. Never share it.'],
+  ['🔌','Connector','A link between Claude and an app.','You ask Claude in plain words, and it works in the app.','You add it in Claude, not in n8n.']],
+ [['🙋','Lead','A person who may want to buy from you.','A fast answer can win the sale.','Each form answer becomes one lead.'],
+  ['↔️','Matching fields','Telling n8n which answer goes in which column.','The phone number lands under Phone, not under Name.','In the Monday node, set a value for each column.']],
+ [['🔔','Webhook','A web address that starts your workflow, like a doorbell.','Your website or another system can start the work.','Add the Webhook node, copy its address, put it in your website.'],
+  ['↩️','Response','What n8n sends back to the website.','The visitor knows the message arrived.','Add the Respond to Webhook node with a short thank you.']],
+ [['⏰','Schedule trigger','A trigger that works like an alarm clock.','The check happens every day, even when you are busy.','Add the Schedule Trigger node and choose every day at 8:00.'],
+  ['📱','Telegram bot','A robot contact in Telegram that n8n writes through.','The reminder reaches your phone.','Create a bot with BotFather in Telegram, paste its token in n8n.'],
+  ['🚀','Publish','Turning the workflow on, so it runs by itself.','Until then, it runs only when you test it.','Click Publish at the top.'],
+  ['📈','Executions','The list of every time the workflow ran.','You can see what worked and what failed.','Open the Executions tab.'],
+  ['🚨','Error workflow','A second workflow that starts when the first one fails.','You hear about a problem before your customer does.','Start it with the Error Trigger node, then email yourself.']],
+ [['💬','Building with Claude','You describe the workflow, and Claude builds it in n8n.','It is faster than placing every step by hand.','Turn on the n8n connector in Claude and ask.'],
+  ['✅','Checking','Reading each step and running a test before you use it.','Claude can make mistakes. You are responsible.','Open the workflow, look at every node, then test it.']]
+];
+const $=i=>document.getElementById(i),W=104,H=50,col={s:'var(--start)',c:'var(--claude)',h:'var(--person)'};
+function draw(d){
+  const at=Object.fromEntries(d.n.map(n=>[n[0],n]));
+  const links=d.l.map(([a,b,label,help])=>{
+    const A=at[a],B=at[b];let p,x,y;
+    if(help){p=`M${A[1]},${A[2]+H} C${A[1]},${A[2]+H+45} ${B[1]},${B[2]-H-45} ${B[1]},${B[2]-H}`;x=(A[1]+B[1])/2+62;y=(A[2]+B[2])/2+6}
+    else{const x1=A[1]+W,x2=B[1]-W-10,m=(x1+x2)/2;p=`M${x1},${A[2]} C${m},${A[2]} ${m},${B[2]} ${x2},${B[2]}`;const t=x2-x1<60;x=m-(t?5:0);y=(A[2]+B[2])/2+(B[2]<A[2]?(t?-34:-20):(t?46:32))}
+    return `<path d="${p}" fill="none" stroke="#8f98ba" stroke-width="3" ${help?'stroke-dasharray="7 7"':'marker-end="url(#ar)"'}/>`+(label?`<text x="${x}" y="${y}" text-anchor="middle" fill="#a9b0c9" font-size="18" font-weight="600">${label}</text>`:'');
+  }).join('');
+  const nodes=d.n.map(([,x,y,ic,label,k])=>`<rect x="${x-W}" y="${y-H}" width="${2*W}" height="${2*H}" rx="16" fill="#1b2140" stroke="${col[k]||'#4a5379'}" stroke-width="3"/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="32">${ic}</text><text x="${x}" y="${y+32}" text-anchor="middle" fill="#eef0fa" font-size="19" font-weight="650">${label}</text>`).join('');
+  return `<svg viewBox="0 0 1000 340" role="img" aria-label="${d.n.map(n=>n[4]).join(', ')}"><defs><marker id="ar" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8f98ba"/></marker></defs>${links}${nodes}</svg>`;
+}
+// each step has two pages: the new ideas, then the workflow
+const P=D.flatMap((d,i)=>[[i,1],[i,0]]);
+let cur=0;
+function show(i){
+  cur=Math.max(0,Math.min(P.length-1,i));const [k,idea]=P[cur],d=D[k];
+  $('name').textContent=(k+1)+'. '+(idea?'New ideas: '+d.t:d.t);$('what').textContent=idea?'What we explain before we build.':d.w;
+  $('ideas').hidden=!idea;$('dia').hidden=$('key').hidden=$('needs').hidden=!!idea;
+  $('ideas').innerHTML=C[k].map(([ic,n,a,b,c])=>`<section class="idea"><h2><span>${ic}</span>${n}</h2><div><p>${a}</p><p><b>Why:</b> ${b}</p><p><b>How:</b> ${c}</p></div></section>`).join('');
+  $('dia').innerHTML=draw(d)+(d.i?'<div class="rules"><b>'+(d.h||'What we tell Claude')+'</b><ol>'+d.i.map(([q,a])=>`<li>${q} <strong>${a}</strong></li>`).join('')+'</ol></div>':'');$('dia').scrollLeft=0;
+  $('needs').innerHTML='<b>What it needs:</b><span>n8n account</span>'+d.r.map(r=>r[0]==='+'?`<span class="p">${r.slice(1)} (we prepare)</span>`:`<span>${r}</span>`).join('')+(d.r.some(r=>r.endsWith('*'))?'<small style="flex-basis:100%;color:var(--muted)">* n8n Cloud\'s free credits, or an API key</small>':'');
+  [...$('nav').children].forEach((b,n)=>n===k?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  $('count').textContent='Step '+(k+1)+' of '+D.length+(idea?': new ideas':': workflow');$('prev').disabled=!cur;$('next').disabled=cur===P.length-1;scrollTo(0,0);
+}
+D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' '+d.s;b.onclick=()=>show(i*2);$('nav').append(b)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(0);
+</script>
+</body>
+</html>

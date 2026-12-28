@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מצ'אט לסוכן · Claude for Business</title>
-<meta name="description" content="Claude for Business — שיעור 3: Claude API, זיכרון, הקשר, כלים ו-n8n">
+<meta name="description" content="Claude for Business — שיעור 3: Claude API, זיכרון, הקשר, כלים ו-RAG">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22%23D97757%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2211%22/%3E%3Cpath%20d%3D%22M56.2%2044.0L53.4%205.0A3.4%203.4%200%200%200%2046.6%205.0L43.8%2044.0ZM58.3%2047.8L71.9%2017.5A3.4%203.4%200%200%200%2065.9%2014.2L47.5%2041.7ZM58.3%2052.5L89.3%2032.1A3.4%203.4%200%200%200%2086.0%2026.2L52.2%2041.7ZM56.0%2056.2L91.0%2053.4A3.4%203.4%200%200%200%2091.0%2046.6L56.0%2043.8ZM52.4%2058.3L89.0%2074.6A3.4%203.4%200%200%200%2092.2%2068.6L58.2%2047.3ZM47.5%2058.3L65.4%2084.9A3.4%203.4%200%200%200%2071.4%2081.6L58.3%2052.2ZM43.8%2056.0L46.6%2094.0A3.4%203.4%200%200%200%2053.4%2094.0L56.2%2056.0ZM41.7%2052.2L27.6%2083.3A3.4%203.4%200%200%200%2033.6%2086.6L52.5%2058.3ZM41.8%2047.3L11.3%2066.7A3.4%203.4%200%200%200%2014.5%2072.7L47.6%2058.3ZM44.0%2043.8L5.0%2046.6A3.4%203.4%200%200%200%205.0%2053.4L44.0%2056.2ZM47.8%2041.7L19.3%2029.1A3.4%203.4%200%200%200%2016.0%2035.0L41.7%2052.5ZM52.5%2041.7L32.1%2010.7A3.4%203.4%200%200%200%2026.2%2014.0L41.7%2047.8Z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2122,10 +2122,6 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
 .tree .k{color:var(--accent-2);font-weight:700}
 .tree .s{color:var(--cyan)}
 .tree .g{color:var(--green)}
-.exc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.exc .codecard .code{font-size:14px;line-height:1.6;padding:12px 18px 14px;white-space:pre-wrap}
-.exc .codecard .code .ln{padding-left:30px}
-.exc .codecard p.why{margin:0;padding:10px 18px 14px;font-size:16px;color:var(--muted);direction:rtl;text-align:right;border-top:1px solid var(--line)}
 .layers{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .lyr{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;padding:12px 20px}
 .lyr b{font:800 20px var(--font-he);display:flex;align-items:center;gap:10px}
@@ -2388,29 +2384,6 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
 .wire [data-only]{opacity:0;visibility:hidden;transform:translateY(8px);transition:all .4s var(--ease)}
 .wire [data-only].shown{opacity:1;visibility:visible;transform:none}
 
-/* n8n canvas */
-.n8{position:relative;margin-top:26px;height:470px;border-radius:22px;border:1px solid var(--line);direction:ltr;overflow:hidden;
-  background-color:rgba(8,10,18,.6);background-image:radial-gradient(rgba(164,178,255,.16) 1px,transparent 1px);background-size:22px 22px}
-.n8 svg.nw{position:absolute;inset:0;width:100%;height:100%}
-.n8 .main{fill:none;stroke:rgba(164,178,255,.45);stroke-width:2.5}
-.n8 .sub{fill:none;stroke:rgba(164,178,255,.35);stroke-width:2;stroke-dasharray:6 6}
-.nn{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translate(-50%,-50%);text-align:center}
-.nn .box{width:96px;height:96px;border-radius:20px;display:grid;place-items:center;background:#161a2a;border:2px solid var(--line-2);box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.nn .box svg{width:42px;height:42px;color:var(--cyan)}
-.nn.trig .box{border-radius:44px 20px 20px 44px;border-color:rgba(255,198,90,.7)}
-.nn.trig .box svg{color:var(--amber)}
-.nn.agent .box{width:220px;border-color:rgba(var(--accent-rgb),.8);background:linear-gradient(135deg,rgba(var(--accent-rgb),.22),#161a2a);box-shadow:0 0 40px rgba(var(--accent-rgb),.22)}
-.nn.agent .box svg{color:var(--accent-2)}
-.nn.subn .box{width:78px;height:78px;border-radius:50%}
-.nn.subn .box svg{width:32px;height:32px}
-.nn.subn.m .box svg{color:var(--violet)}
-.nn.subn.t .box svg{color:var(--green)}
-.nn b{font:700 17px var(--font-display);color:var(--text);white-space:nowrap}
-.nn small{font:500 13.5px var(--font-he);color:var(--muted);white-space:nowrap;direction:rtl}
-.n8 .port{position:absolute;font:600 12.5px var(--font-mono);color:var(--dim);transform:translate(-50%,-50%);white-space:nowrap}
-.n8-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-.n8-cap>div{padding:13px 16px;font-size:17px;line-height:1.45;color:var(--muted)}
-.n8-cap b{display:block;color:var(--text);font-size:18.5px;margin-bottom:2px}
 
 /* 3-column compare */
 .cmp.c3 .cmp-row{grid-template-columns:210px 1fr 1fr 1fr}
@@ -2464,51 +2437,23 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
 .lim small{display:block;font-size:15.5px;color:var(--muted);line-height:1.35}
 
 /* triggers grid */
-.trigs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.trg{padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
-.trg h4{margin:0 0 4px;font:700 22px var(--font-he)}
-.trg .en{font:600 14.5px var(--font-mono);color:var(--amber);direction:ltr;display:block;margin-bottom:6px}
-.trg p{margin:0;font-size:17.5px;color:var(--muted);line-height:1.45}
-.trg.hl{border-color:rgba(255,198,90,.55);background:linear-gradient(160deg,rgba(255,198,90,.1),rgba(17,20,33,.6))}
 
 /* modes diagrams */
 .mode svg.diag text{font:600 12px var(--font-mono);fill:var(--muted)}
 
 /* box centre sits on the given point */
-.nn{transform:translate(-50%,-48px)}
-.nn.subn{transform:translate(-50%,-39px)}
-.slide[data-steps] .nn[data-s]:not(.shown){transform:translate(-50%,-48px) scale(.9)}
-.slide[data-steps] .nn.subn[data-s]:not(.shown){transform:translate(-50%,-39px) scale(.9)}
 .slide[data-steps] .port[data-s]:not(.shown){transform:translate(-50%,-50%)}
-.n8 [data-only]{opacity:0;visibility:hidden;transition:all .4s var(--ease)}
-.n8 [data-only].shown{opacity:1;visibility:visible}
-.n8.sm .nn b{font-size:15.5px}
-.n8-empty{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:16px 26px;border-radius:16px;border:2px dashed var(--line-2);font:600 18px var(--font-display);color:var(--muted)}
-.n8-empty svg{width:18px;height:18px;transform:rotate(180deg)}
-.n8-chat{position:absolute;right:16px;top:16px;width:270px;padding:12px;border-radius:14px;background:rgba(12,14,24,.95);border:1px solid var(--line-2);display:flex;flex-direction:column;gap:8px;font-size:14.5px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.n8-chat .u{align-self:flex-end;background:rgba(var(--accent-rgb),.18);border:1px solid rgba(var(--accent-rgb),.4);padding:6px 10px;border-radius:10px}
-.n8-chat .a{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--line-2);padding:6px 10px;border-radius:10px}
-.n8-ok{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;font:600 14px var(--font-mono);color:var(--green);background:rgba(78,240,168,.08);border:1px solid rgba(78,240,168,.45)}
-.n8-ok svg{width:16px;height:16px}
 
-/* n8n tab bar */
 .tabbar{display:inline-flex;align-self:flex-start;gap:4px;padding:5px;margin-top:26px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);direction:ltr}
 .tabbar span{font:600 17px var(--font-display);color:var(--muted);padding:8px 18px;border-radius:9px}
 .tabbar span.on{background:rgba(var(--accent-rgb),.18);color:var(--accent-2);box-shadow:inset 0 -2px 0 var(--accent)}
 .tabbar.mini{margin:0}
 .tabbar.mini span{font-size:13.5px;padding:5px 12px}
-#n8-tabs .role .file{direction:rtl;font-family:var(--font-he)}
-#n8-tabs .role{padding:26px 26px}
-#n8-tabs .role p{font-size:20px}
 
 /* example workflows */
-.exw{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-.exc{padding:18px 22px;display:flex;flex-direction:column;gap:12px}
-.exc.hl{border-color:rgba(78,240,168,.5);background:linear-gradient(160deg,rgba(78,240,168,.09),rgba(17,20,33,.6))}
 .exc-h{display:flex;align-items:center;gap:12px}
 .exc-h b{font:800 23px var(--font-he)}
 .exc-h .tagc{margin:0;font-size:13.5px;padding:4px 11px}
-.exc p{margin:0;font-size:18px;color:var(--muted);line-height:1.45}
 .mflow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;direction:ltr}
 .mf{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;border:1px solid var(--line-2);background:#161a2a;font:600 14.5px var(--font-display);color:var(--text)}
 .mf svg{width:16px;height:16px;color:var(--cyan)}
@@ -2530,19 +2475,14 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
 .exr.er b{color:var(--pink)}
 .exr small{display:block;font:500 13.5px var(--font-mono);color:var(--dim)}
 .exr .md{font:600 12.5px var(--font-mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
-#ex .exg{grid-template-columns:repeat(3,1fr)}
+#ex .exg{grid-template-columns:repeat(2,1fr)}
 .mreq{min-height:360px}
-#n8-start .istep,#p1-prompt .istep,#p3-setup .istep{padding:14px 20px;margin-bottom:10px}
-#n8-build .tstep{padding:7px 14px}
-#n8-build .tstep .sn{width:34px;height:34px}
+#p1-prompt .istep{padding:14px 20px;margin-bottom:10px}
 .mstack{margin-top:22px}
 .mreq{gap:6px;padding:14px 16px}
 .mc{padding:6px 11px;font-size:16px}
 #c3-state .callout{margin-top:12px!important;padding:12px 20px}
-.exw{gap:22px;margin-top:36px}
-.exc{padding:26px 28px;gap:18px;min-height:236px}
 .exc-h b{font-size:27px}
-.exc p{font-size:21px}
 .mf{font-size:16.5px;padding:9px 14px}
 .mf svg{width:18px;height:18px}
 
@@ -2717,23 +2657,6 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
 .mw-cli.on{border-color:rgba(var(--cyan-rgb),.5)}
 .mw-same{font:600 15px var(--font-he);color:var(--green);text-align:center}
 .mw4 .mw-node.mw-sv{width:390px}
-/* n8n built-in memory */
-.mw5{display:grid;grid-template-columns:480px 1fr;gap:36px;margin-top:24px;align-items:start}
-.mw-todo{padding:20px 22px}
-.mw-todo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.mw-todo li{display:flex;align-items:center;gap:12px;font-size:19px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:color .5s,opacity .5s}
-.mw-todo li svg{width:20px;height:20px;color:var(--amber);flex:none}
-.mw-todo ul.done li{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(255,107,139,.75)}
-.mw-todo ul.done li svg{color:var(--dim)}
-.mw-stamp{margin-top:14px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(163,149,255,.6);background:rgba(163,149,255,.12);font:700 18px var(--font-he)}
-.mw-stamp svg{width:22px;height:22px;color:var(--violet)}
-.mw5 .n8{margin-top:0;height:440px}
-.nn.hot .box{border-color:var(--violet);box-shadow:0 0 0 6px rgba(163,149,255,.15),0 0 40px rgba(163,149,255,.5)}
-.n8-badge{position:absolute;top:18px;left:20px;font:700 14px var(--font-he);direction:rtl;padding:5px 12px;border-radius:999px;color:#0b0d16;background:var(--violet)}
-.n8-set{font-size:13px;position:absolute;left:570px;top:300px;width:290px;padding:12px 14px;border-radius:14px;background:#11141f;border:1px solid rgba(163,149,255,.55);font:500 13px var(--font-mono);color:var(--muted)}
-.n8-set b{display:block;font:700 15px var(--font-display);color:var(--text);margin-bottom:6px}
-.n8-set div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
-.n8-set span{color:var(--cyan)}
 
 /* agent loop: drawn arrows */
 .lp{--b:calc((100% - 180px) / 4);position:relative;padding:92px 0 122px}
@@ -3890,13 +3813,13 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
         <div class="hero-text">
           <div class="kicker rv" style="--i:0"><span dir="ltr">Claude for Business</span>&nbsp;·&nbsp;שיעור 3</div>
           <h1 class="hero-title rv" style="--i:1">מצ'אט<br><span class="l2">לסוכן</span><br><span class="grad">עם כלים</span></h1>
-          <p class="hero-sub rv" style="--i:2">מדברים עם <span dir="ltr">Claude</span> מהקוד שלנו, דרך ה-<span dir="ltr">API</span>.<br>זיכרון, הקשר וכלים, ואחר כך אותו סוכן ב-<span dir="ltr">n8n</span>.</p>
+          <p class="hero-sub rv" style="--i:2">מדברים עם <span dir="ltr">Claude</span> מהקוד שלנו, דרך ה-<span dir="ltr">API</span>.<br>זיכרון, הקשר, כלים, ותשובות מתוך המסמכים שלכם.</p>
           <div class="goal rv" style="--i:3">
             <div class="ic"><svg class="i"><use href="#i-target"/></svg></div>
-            <div><b>המטרה:</b> להבין מה קורה בכל קריאה ל-<span dir="ltr">Claude</span>, ולבנות שלושה צ'אטים: צ'אט פשוט, סוכן שמבקש כלים חדשים, וצ'אט שמפעיל סוכן ב-<span dir="ltr">n8n</span>.</div>
+            <div><b>המטרה:</b> להבין מה קורה בכל קריאה ל-<span dir="ltr">Claude</span>, ולבנות שני צ'אטים: צ'אט פשוט, וסוכן שמבקש כלים חדשים.</div>
           </div>
           <div class="chips rv" style="--i:4">
-            <span class="chip">Claude API</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Tools</span><span class="chip">n8n</span>
+            <span class="chip">Claude API</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Tools</span><span class="chip">RAG</span>
           </div>
         </div>
         <div class="hero-visual rv" style="--i:2" aria-hidden="true">
@@ -3935,17 +3858,17 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
           <div class="node he" style="left:494.9px;top:187.5px"><svg class="i"><use href="#i-history"/></svg>זיכרון</div>
           <div class="node he" style="left:494.9px;top:412.5px"><svg class="i"><use href="#i-wrench"/></svg>כלים</div>
           <div class="node out he" style="left:300px;top:525px"><svg class="i"><use href="#i-chat"/></svg>תשובה</div>
-          <div class="node" style="left:105.1px;top:412.5px"><svg class="i"><use href="#i-branch"/></svg>n8n</div>
+          <div class="node" style="left:105.1px;top:412.5px"><svg class="i"><use href="#i-db"/></svg>RAG</div>
           <div class="node" style="left:105.1px;top:187.5px"><svg class="i"><use href="#i-server"/></svg>Flask</div>
         </div>
-        <div class="notes">בשיעורים הקודמים עבדנו בתוך <span dir="ltr">Claude Code</span>: הוא היה הסוכן, ואנחנו נתנו לו כלים ו-<span dir="ltr">Skills</span>. היום אנחנו בונים את הסוכן בעצמנו: האפליקציה שלנו מדברת עם <span dir="ltr">Claude</span> דרך ה-<span dir="ltr">API</span>, מחליטה מה לשלוח, מה לזכור ואילו כלים לתת לו. בסוף נראה איך עושים את אותו דבר בכלי ויזואלי, <span dir="ltr">n8n</span>, בלי לכתוב את הלולאה בעצמנו.</div>
+        <div class="notes">בשיעורים הקודמים עבדנו בתוך <span dir="ltr">Claude Code</span>: הוא היה הסוכן, ואנחנו נתנו לו כלים ו-<span dir="ltr">Skills</span>. היום אנחנו בונים את הסוכן בעצמנו: האפליקציה שלנו מדברת עם <span dir="ltr">Claude</span> דרך ה-<span dir="ltr">API</span>, מחליטה מה לשלוח, מה לזכור ואילו כלים לתת לו.</div>
       </section>
 
       <!-- ============ 02 ROADMAP ============ -->
       <section class="slide" data-title="מפת הדרך של היום" data-section="פתיחה">
         <div class="kicker rv" style="--i:0">מפת הדרך</div>
         <h2 class="title rv" style="--i:1">מפת הדרך של היום</h2>
-        <p class="lead2 rv" style="--i:2">קודם חמש אבני בניין: מה זה סוכן, איך קוראים ל-<span dir="ltr">Claude</span>, איך הוא ״זוכר״, איך נותנים לו כלים, ואיך הוא עונה מתוך המסמכים שלכם. אחר כך שלושה פרויקטים, שכל אחד מהם מוסיף שכבה.</p>
+        <p class="lead2 rv" style="--i:2">קודם חמש אבני בניין: מה זה סוכן, איך קוראים ל-<span dir="ltr">Claude</span>, איך הוא ״זוכר״, איך נותנים לו כלים, ואיך הוא עונה מתוך המסמכים שלכם. אחר כך שני פרויקטים, שכל אחד מהם מוסיף שכבה.</p>
         <div class="rmap">
           <button class="rmi p1 rv" style="--i:2" data-to="c1" type="button"><span class="n" dir="ltr">01</span><span class="t">מה זה סוכן</span><small>מודל + לולאה + כלים</small></button>
           <button class="rmi p1 rv" style="--i:2" data-to="c2" type="button"><span class="n" dir="ltr">02</span><span class="t"><span dir="ltr">Claude API</span></span><small>קריאה מרוחקת</small></button>
@@ -3954,13 +3877,11 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
           <button class="rmi p1 rv" style="--i:3" data-to="c45" type="button"><span class="n" dir="ltr">05</span><span class="t"><span dir="ltr">RAG</span>: ידע מהמסמכים</span><small>חיפוש לפי משמעות</small></button>
           <button class="rmi p3 rv" style="--i:3" data-to="c5" type="button"><span class="n" dir="ltr">06</span><span class="t">פרויקט 1 · צ'אט</span><small><span dir="ltr">my-chat-assistant</span></small></button>
           <button class="rmi p3 rv" style="--i:3" data-to="c6" type="button"><span class="n" dir="ltr">07</span><span class="t">פרויקט 2 · סוכן שמבקש כלים</span><small><span dir="ltr">…-starter</span></small></button>
-          <button class="rmi rv" style="--i:4" data-to="c7" type="button"><span class="n" dir="ltr">08</span><span class="t"><span dir="ltr">n8n</span>: <span dir="ltr">workflow</span> מול סוכן</span><small>טריגרים, כלים, החלטות</small></button>
-          <button class="rmi p3 rv" style="--i:4" data-to="c8" type="button"><span class="n" dir="ltr">09</span><span class="t">פרויקט 3 · צ'אט + <span dir="ltr">n8n</span></span><small><span dir="ltr">my-chat-assistant-n8n</span></small></button>
-          <button class="rmi live rv" style="--i:4" data-to="live" type="button"><span class="n" dir="ltr">LIVE</span><span class="t">הדגמה חיה</span><small>שלושה תרחישים</small></button>
-          <button class="rmi p3 rv" style="--i:5" data-to="ex" type="button"><span class="n" dir="ltr">EX</span><span class="t">תרגיל כיתה</span><small>שישה שלבים</small></button>
+          <button class="rmi live rv" style="--i:4" data-to="live" type="button"><span class="n" dir="ltr">LIVE</span><span class="t">הדגמה חיה</span><small>שני תרחישים</small></button>
+          <button class="rmi p3 rv" style="--i:5" data-to="ex" type="button"><span class="n" dir="ltr">EX</span><span class="t">תרגיל כיתה</span><small>ארבעה שלבים</small></button>
         </div>
-        <div class="rleg rv" style="--i:5"><span><i style="background:var(--cyan)"></i>אבני הבניין</span><span><i style="background:var(--green)"></i>הפרויקטים</span><span><i style="background:var(--accent)"></i><span dir="ltr">n8n</span></span><span><i style="background:#ff3b5c"></i>הדגמה חיה</span></div>
-        <div class="notes">תשעה פרקים. חמשת הראשונים הם מושגים שנצטרך בכל פרויקט: סוכן, <span dir="ltr">API</span>, זיכרון, כלים, <span dir="ltr">RAG</span>. ארבעת הבאים הם שלושה פרויקטים אמיתיים, עם פרק על <span dir="ltr">n8n</span> לפני הפרויקט האחרון. כל כרטיס כאן הוא קישור לפרק.</div>
+        <div class="rleg rv" style="--i:5"><span><i style="background:var(--cyan)"></i>אבני הבניין</span><span><i style="background:var(--green)"></i>הפרויקטים</span><span><i style="background:#ff3b5c"></i>הדגמה חיה</span></div>
+        <div class="notes">שבעה פרקים. חמשת הראשונים הם מושגים שנצטרך בכל פרויקט: סוכן, <span dir="ltr">API</span>, זיכרון, כלים, <span dir="ltr">RAG</span>. שני האחרונים הם פרויקטים אמיתיים. כל כרטיס כאן הוא קישור לפרק.</div>
       </section>
 
       <!-- ============ 03 WHY THE SHIFT ============ -->
@@ -3979,7 +3900,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
             <div class="wy-t slow"><svg class="i"><use href="#i-clock"/></svg><span>זמן תגובה: דקות עד שעות, <b>ואף אחד לא מחכה</b></span></div>
           </div>
           <div class="wy-card glass now" data-s="1">
-            <div class="wy-h"><div class="ic c"><svg class="i"><use href="#i-chat"/></svg></div><div><b>היום · עוזר צ'אט באתר</b><small>שלושת הפרויקטים של השיעור</small></div></div>
+            <div class="wy-h"><div class="ic c"><svg class="i"><use href="#i-chat"/></svg></div><div><b>היום · עוזר צ'אט באתר</b><small>שני הפרויקטים של השיעור</small></div></div>
             <ul class="wy-steps">
               <li><svg class="i"><use href="#i-chat"/></svg><span>לקוח כותב שאלה באתר</span></li>
               <li><svg class="i"><use href="#i-user"/></svg><span>ונשאר מול המסך, מחכה</span></li>
@@ -4091,7 +4012,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
           </div>
         </div>
         <div class="eq glass rv" style="--i:5"><span class="t1">סוכן</span><span class="op">=</span><span class="pill ai">מודל</span><span class="op">+</span><span class="pill">לולאה</span><span class="op">+</span><span class="pill logic">כלים</span></div>
-        <div class="notes">השאלה שמבדילה בין השלושה: מי מחליט מה הצעד הבא? בצ'אט זה אתם. ב-<span dir="ltr">workflow</span> מי שבנה את התהליך, ומראש. בסוכן המודל מחליט תוך כדי ריצה, אבל רק מתוך הכלים והגבולות שנתנו לו. בהמשך השיעור נראה את שלושתם: פרויקט 1 הוא צ'אט, פרויקט 2 הוא סוכן, ו-<span dir="ltr">n8n</span> יודע לעשות גם <span dir="ltr">workflow</span> וגם סוכן.</div>
+        <div class="notes">השאלה שמבדילה בין השלושה: מי מחליט מה הצעד הבא? בצ'אט זה אתם. ב-<span dir="ltr">workflow</span> מי שבנה את התהליך, ומראש. בסוכן המודל מחליט תוך כדי ריצה, אבל רק מתוך הכלים והגבולות שנתנו לו. בהמשך השיעור נראה שניים מהם: פרויקט 1 הוא צ'אט, ופרויקט 2 הוא סוכן.</div>
       </section>
 
       <section class="slide" id="c1-loop" data-title="הלולאה של סוכן" data-section="מה זה סוכן">
@@ -4125,7 +4046,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
           <div class="concept glass rv" style="--i:5"><div class="ic g"><svg class="i"><use href="#i-wrench"/></svg></div><div class="body"><div class="c-h"><span class="c-en">Tools</span><span class="c-tag">הציוד</span></div><p>פעולות שהמודל יכול לבקש: לחפש חשבוניות, לשלוח מייל. הקוד שלנו מריץ אותן.</p><span class="ex">"tools": [ { "name": "search_invoices", … } ]</span></div></div>
         </div>
         <div class="analogy glass rv" style="--i:6"><span class="lbl">בכל קריאה ל-API</span><span class="sep">·</span>המודל קבוע בשרת, <b>וכל השאר נשלח מחדש מהאפליקציה שלנו</b>: הוראות, היסטוריה ורשימת כלים.</div>
-        <div class="notes">אותם ארבעה רכיבים יופיעו בכל פרויקט היום, וגם ב-<span dir="ltr">n8n</span>: שם הם ייראו כקופסאות על המסך — <span dir="ltr">Chat Model</span>, הוראות, <span dir="ltr">Memory</span> ו-<span dir="ltr">Tools</span>. כדאי להדגיש את השורה התחתונה: רק המודל נמצא אצל <span dir="ltr">Anthropic</span>. ההוראות, הזיכרון והכלים הם באחריות האפליקציה שלנו.</div>
+        <div class="notes">אותם ארבעה רכיבים יחזרו לאורך כל השיעור. כדאי להדגיש את השורה התחתונה: רק המודל נמצא אצל <span dir="ltr">Anthropic</span>. ההוראות, הזיכרון והכלים הם באחריות האפליקציה שלנו.</div>
       </section>
 
       <!-- =====================================================================
@@ -4386,10 +4307,10 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
           <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-history"/></svg>שולחים הכל</div><div class="nt">כל ההיסטוריה נשלחת בכל הודעה. פשוט ומדויק, ומתייקר ככל שהשיחה מתארכת.</div><div class="nt"><b>פרויקט 1</b> — הדפדפן שומר את השיחה ב-<code>localStorage</code></div></div>
           <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-doc"/></svg>מסכמים</div><div class="nt">מבקשים מהמודל לסכם, ומכאן שולחים את הסיכום במקום ההודעות הישנות.</div><div class="nt"><b>פרויקט 1</b> — כפתור <code>Summarize chat</code></div></div>
           <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-refresh"/></svg>מטמון</div><div class="nt">עדיין שולחים הכל, אבל תחילת בקשה שחוזרת על עצמה עולה פי 20 פחות. הפעם הראשונה עולה 25% יותר, והמטמון נשמר 5 דקות.</div><div class="nt"><b>פרויקטים 1 ו-2</b> — <code>cache_control</code></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-server"/></svg>זיכרון בשרת</div><div class="nt">הלקוח שולח רק את ההודעה החדשה ומזהה שיחה. השרת שומר את ההיסטוריה — וכך ממשיכים מכל ערוץ.</div><div class="nt">שרת שאתם כותבים · ובלי קוד: <code>Simple Memory</code> ב-<code>n8n</code> (<b>פרויקט 3</b>)</div></div>
+          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-server"/></svg>זיכרון בשרת</div><div class="nt">הלקוח שולח רק את ההודעה החדשה ומזהה שיחה. השרת שומר את ההיסטוריה — וכך ממשיכים מכל ערוץ.</div><div class="nt">רעיון בלבד: שרת ומסד נתונים שאתם כותבים</div></div>
         </div>
         <div class="callout glass rv" style="--i:4;margin-top:18px"><div class="ic c"><svg class="i"><use href="#i-spark"/></svg></div><div>בכל הדרכים <b>המודל מקבל בסוף את אותו דבר</b>: רשימת הודעות. ההבדל הוא רק מי שומר אותה, ואיפה.</div></div>
-        <div class="notes">זה שקף הסיכום; בשקפים הבאים יש תרשים לכל דרך, ולדרך הרביעית שני שקפים: הרעיון, ואיך <span dir="ltr">n8n</span> נותן אותו מוכן. שלוש הדרכים הראשונות קיימות בפרויקט 1, והרביעית בפרויקט 3. גם ב-<span dir="ltr">n8n</span> אין קסם: צומת ה-<span dir="ltr">Memory</span> שומר את ההודעות האחרונות, ושולח אותן למודל בכל פעם. ההבדל הוא שהזיכרון נשמר בשרת של <span dir="ltr">n8n</span> ולא בדפדפן. טיפ לפרויקט 2: ההקשר של העמוד (איזו חשבונית פתוחה) נכנס להודעת המשתמש ולא להוראות הקבועות — כך תחילת הבקשה נשארת זהה, והמטמון ממשיך לעבוד.</div>
+        <div class="notes">זה שקף הסיכום; בשקפים הבאים יש תרשים לכל דרך. שלוש הדרכים הראשונות קיימות בפרויקט 1. הרביעית היא רעיון שלא נבנה היום: ההיסטוריה נשמרת בשרת ולא בדפדפן, אבל גם שם המודל מקבל את ההודעות מחדש בכל פעם. טיפ לפרויקט 2: ההקשר של העמוד (איזו חשבונית פתוחה) נכנס להודעת המשתמש ולא להוראות הקבועות — כך תחילת הבקשה נשארת זהה, והמטמון ממשיך לעבוד.</div>
       </section>
 
       <section class="slide" id="c3-w1" data-steps="3" data-title="דרך 1 · שולחים הכל" data-section="זיכרון והקשר">
@@ -4571,49 +4492,10 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
           <div class="pr glass rv" style="--i:4"><svg class="i"><use href="#i-phone"/></svg><div><b>השיחה שייכת לשרת</b><span>אותו מזהה = אותה שיחה, מכל ערוץ.</span></div></div>
           <div class="pr glass rv" style="--i:5"><svg class="i"><use href="#i-coin"/></svg><div><b>המודל עדיין מקבל הכל</b><span>החץ העבה לא נעלם — רק השרת שולח אותו.</span></div></div>
         </div>
-        <div class="callout glass amber" style="margin-top:16px"><div class="ic a"><svg class="i"><use href="#i-wrench"/></svg></div><div>כאן <b>אתם בונים הכל</b>: שרת, מסד נתונים, והקוד שמחבר את ההודעה לשיחה. בשקף הבא — כלי שעושה את זה בשבילכם.</div></div>
+        <div class="callout glass amber" style="margin-top:16px"><div class="ic a"><svg class="i"><use href="#i-wrench"/></svg></div><div>כאן <b>אתם בונים הכל</b>: שרת, מסד נתונים, והקוד שמחבר את ההודעה לשיחה.</div></div>
         <div class="notes">זה רעיון ארכיטקטוני, לא מוצר. הדפדפן — או וואטסאפ, או טלגרם — שולח לשרת שלנו רק את ההודעה החדשה ומזהה שיחה. השרת מוצא את השיחה במסד הנתונים, מוסיף אליה את ההודעה, ושולח את כל הרשימה למודל — המודל עדיין לא זוכר כלום, ועדיין מקבל הכל. כשהתשובה חוזרת, השרת שומר גם אותה. הרווח: השיחה כבר לא שייכת לדפדפן. וואטסאפ או טלגרם ששולחים את אותו מזהה ממשיכים בדיוק מאותה נקודה. המחיר: את השרת, את מסד הנתונים ואת הקוד הזה צריך לכתוב ולתחזק בעצמנו.</div>
       </section>
 
-      <section class="slide" id="c3-w5" data-steps="3" data-title="ב-n8n זה מובנה: Simple Memory" data-section="זיכרון והקשר">
-        <div class="kicker rv" style="--i:0">דרך 4 · בכלי צד שלישי · <span dir="ltr">n8n</span></div>
-        <h2 class="title rv" style="--i:1">ב-<span dir="ltr">n8n</span> זה כבר בנוי: <span class="grad-c">צומת <span dir="ltr">Simple Memory</span></span></h2>
-        <div class="mw5">
-          <div class="mw-todo glass rv" style="--i:2">
-            <div class="mw-h"><b style="font:inherit">בלי <bdi>n8n</bdi> — כותבים בעצמכם</b><span>DIY</span></div>
-            <ul data-c2="done">
-              <li><svg class="i"><use href="#i-server"/></svg>שרת שמקבל הודעה ומזהה</li>
-              <li><svg class="i"><use href="#i-db"/></svg>מסד נתונים לשיחות</li>
-              <li><svg class="i"><use href="#i-search"/></svg>קוד שמוצא שיחה לפי מזהה</li>
-              <li><svg class="i"><use href="#i-dup"/></svg>קוד שמוסיף את ההודעה החדשה</li>
-              <li><svg class="i"><use href="#i-history"/></svg>שומרים גם את התשובה</li>
-              <li><svg class="i"><use href="#i-x"/></svg>מוחקים הודעות ישנות כשהשיחה ארוכה</li>
-            </ul>
-            <div class="mw-stamp" data-s="2"><svg class="i"><use href="#i-check"/></svg><div>ב-<bdi>n8n</bdi>: צומת אחד עושה את כל זה</div></div>
-          </div>
-          <div class="n8 rv" style="--i:3">
-            <svg class="nw" viewBox="0 0 880 440" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
-              <path class="main" d="M158 132 H270"/>
-              <path class="sub" d="M330 180 L300 304"/>
-              <path class="sub" d="M430 180 L470 304"/>
-            </svg>
-            <span class="n8-badge">תכונה מובנית של <span dir="ltr">n8n</span></span>
-            <div class="nn trig" style="left:110px;top:160px"><div class="box"><svg class="i"><use href="#i-chat"/></svg></div><b>Chat Trigger</b><small>מביא הודעה + sessionId</small></div>
-            <div class="nn agent" style="left:380px;top:160px"><div class="box"><svg class="i"><use href="#i-robot"/></svg></div><b>AI Agent</b><small>שולח למודל</small></div>
-            <div class="nn subn" style="left:300px;top:370px"><div class="box"><svg class="i"><use href="#i-spark"/></svg></div><b>Anthropic</b><small>Claude</small></div>
-            <div class="nn subn m" data-c2="hot" style="left:470px;top:370px"><div class="box"><svg class="i"><use href="#i-history"/></svg></div><b>Simple Memory</b><small>הזיכרון</small></div>
-            <span class="port" style="left:262px;top:240px">Chat Model</span>
-            <span class="port" style="left:506px;top:240px">Memory</span>
-            <div class="n8-set" data-s="2">
-              <b>Simple Memory · settings</b>
-              <div>Session Key<span>{{ $json.sessionId }}</span></div>
-              <div>Context Window Length<span>5</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="callout glass" data-s="3" style="margin-top:20px"><div class="ic v"><svg class="i"><use href="#i-spark"/></svg></div><div>זה מה שמרוויחים מ<b>טכנולוגיית צד שלישי</b>: תכונה מוכנה במקום קוד שכותבים ומתחזקים. נראה את זה בפרק <span dir="ltr">n8n</span> ובפרויקט 3.</div></div>
-        <div class="notes">לחצו קדימה שלוש פעמים. בשקף הקודם ראינו את הרעיון: השרת זוכר את השיחה. כאן רואים מה קורה כשעובדים עם פלטפורמה כמו <span dir="ltr">n8n</span>: כל הרשימה מימין — שרת, מסד נתונים, קוד — מוחלפת בצומת אחד. מחברים <span dir="ltr">Simple Memory</span> לשקע ה-<span dir="ltr">Memory</span> של ה-<span dir="ltr">AI Agent</span>, והוא שומר את ההודעות לפי <span dir="ltr">sessionId</span> שמגיע מהטריגר, ומצרף אותן לכל קריאה למודל. לכן בפרויקט 3 הדפדפן לא שולח את כל השיחה. שתי מגבלות שכדאי להכיר: הוא שומר רק את ההודעות האחרונות (<span dir="ltr">Context Window Length</span>), והוא שומר אותן בזיכרון של שרת ה-<span dir="ltr">n8n</span>. לשימוש קבוע יש צמתי זיכרון שנשמרים במסד נתונים, כמו <span dir="ltr">Postgres</span> או <span dir="ltr">Redis</span>.</div>
-      </section>
 
       <!-- =====================================================================
            CHAPTER 04 · TOOLS
@@ -5294,7 +5176,7 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
             <div class="pm-toast"><svg class="i"><use href="#i-check"/></svg>הדף רוענן — השיחה נשארה</div>
           </div>
         </div>
-        <div class="notes">הדגמה בארבעה צעדים (חץ קדימה). 1: שיחה רגילה — כל ההודעות נשמרות בדפדפן ונשלחות שוב בכל שאלה, ולכן <span dir="ltr">Claude</span> יודע שקוראים לה דנה. 2: מרעננים את הדף — השיחה לא נעלמת. 3: <span dir="ltr">Summarize chat</span> — <span dir="ltr">Claude</span> כותב סיכום קצר, ומכאן נשלח הסיכום במקום ההודעות הישנות. ההודעות נשארות על המסך, אבל השיחה הבאה זולה יותר. 4: <span dir="ltr">New chat</span> — מוחק הכל, ו-<span dir="ltr">Claude</span> מתחיל מאפס. החיסרון של השיטה: השיחה קיימת רק בדפדפן הזה. בפרויקט 3 נראה את הגישה ההפוכה — השרת זוכר.</div>
+        <div class="notes">הדגמה בארבעה צעדים (חץ קדימה). 1: שיחה רגילה — כל ההודעות נשמרות בדפדפן ונשלחות שוב בכל שאלה, ולכן <span dir="ltr">Claude</span> יודע שקוראים לה דנה. 2: מרעננים את הדף — השיחה לא נעלמת. 3: <span dir="ltr">Summarize chat</span> — <span dir="ltr">Claude</span> כותב סיכום קצר, ומכאן נשלח הסיכום במקום ההודעות הישנות. ההודעות נשארות על המסך, אבל השיחה הבאה זולה יותר. 4: <span dir="ltr">New chat</span> — מוחק הכל, ו-<span dir="ltr">Claude</span> מתחיל מאפס. החיסרון של השיטה: השיחה קיימת רק בדפדפן הזה. הגישה ההפוכה, שבה השרת זוכר, היא דרך 4 מפרק 3.</div>
       </section>
 
       <section class="slide" id="p1-extra" data-title="מה הופך את זה למוצר" data-section="פרויקט 1 · צ'אט">
@@ -5598,460 +5480,38 @@ svg.arch-wires{position:absolute;left:0;top:0;width:1600px;height:900px;overflow
       </section>
 
       <!-- =====================================================================
-           CHAPTER 08 · n8n — A BEGINNER'S TUTORIAL
-           ===================================================================== -->
-      <section class="slide s-divider ch" id="c7" data-title="פרק 08 · n8n למתחילים" data-section="n8n">
-        <div class="div-scan" aria-hidden="true"></div>
-        <div class="div-num rv" style="--i:0" data-n="08" dir="ltr" aria-hidden="true">08</div>
-        <div class="kicker rv" style="--i:1">פרק 08 · מדריך למתחילים</div>
-        <h2 class="div-title rv" style="--i:2"><span class="grad" dir="ltr">n8n</span><br><span dir="ltr">workflow</span> מול סוכן</h2>
-        <p class="div-sub rv" style="--i:3">כלי ויזואלי לאוטומציות: מחברים קופסאות במקום לכתוב קוד. מתחילים מאפס, ובונים סוכן ראשון עם <span dir="ltr">Claude</span>.</p>
-        <div class="div-links grid">
-          <button class="div-link rv" style="--i:4" data-to="n8-what" type="button"><span class="n" dir="ltr"></span><span class="t">איך <span dir="ltr">n8n</span> עובד</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:4" data-to="n8-tabs" type="button"><span class="n" dir="ltr"></span><span class="t"><span dir="ltr">Editor · Executions · Evaluations</span></span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:5" data-to="n8-start" type="button"><span class="n" dir="ltr"></span><span class="t">מתחילים: חשבון וקרדיט חינם</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:5" data-to="n8-wfa" type="button"><span class="n" dir="ltr"></span><span class="t"><span dir="ltr">workflow</span> מול סוכן</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:6" data-to="n8-trig" type="button"><span class="n" dir="ltr"></span><span class="t">טריגרים ודוגמאות</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:6" data-to="n8-build" type="button"><span class="n" dir="ltr"></span><span class="t">בונים סוכן ראשון, צעד אחר צעד</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-        </div>
-        <div class="amap rv" style="--i:7" data-hl="n8n"></div>
-        <div class="notes">עד עכשיו כתבנו קוד: לולאה, זיכרון, כלים. <span dir="ltr">n8n</span> נותן את אותם רכיבים כקופסאות על מסך. הפרק בנוי כמדריך למתחילים: מה זה, איך נראה המסך, איך פותחים חשבון, מה זה טריגר, דוגמאות, ובסוף בונים סוכן צ'אט עם <span dir="ltr">Claude</span> — שאותו נפעיל בפרויקט 3.</div>
-      </section>
-
-      <section class="slide" id="n8-what" data-title="איך n8n עובד" data-section="n8n">
-        <div class="kicker rv" style="--i:0">המושגים הבסיסיים</div>
-        <h2 class="title rv" style="--i:1">איך <span class="grad" dir="ltr">n8n</span> עובד: <span class="grad-c">קופסאות, חיצים ונתונים</span></h2>
-        <div class="n8 rv" style="--i:2;height:250px">
-          <svg class="nw" viewBox="0 0 1400 250" preserveAspectRatio="none" aria-hidden="true">
-            <path class="main" d="M218 110 H472"/><path class="main" d="M568 110 H822"/><path class="main" d="M918 110 H1172"/>
-            <path class="wire-a" d="M218 110 H472" stroke="#ffc65a"/><path class="wire-a" d="M568 110 H822" stroke="#53e2ff"/><path class="wire-a" d="M918 110 H1172" stroke="#4ef0a8"/>
-          </svg>
-          <div class="nn trig" style="left:170px;top:110px"><div class="box"><svg class="i"><use href="#i-doc"/></svg></div><b>On form submission</b><small>טריגר: מישהו מילא טופס</small></div>
-          <div class="nn" style="left:520px;top:110px"><div class="box"><svg class="i"><use href="#i-table"/></svg></div><b>Google Sheets</b><small>שורה חדשה בגיליון</small></div>
-          <div class="nn" style="left:870px;top:110px"><div class="box"><svg class="i"><use href="#i-spark"/></svg></div><b>Basic LLM Chain</b><small><span dir="ltr">Claude</span> מנסח תודה אישית</small></div>
-          <div class="nn" style="left:1220px;top:110px"><div class="box"><svg class="i"><use href="#i-mail"/></svg></div><b>Gmail</b><small>שולח את המייל</small></div>
-          <span class="port" style="left:345px;top:88px">{ name, email }</span>
-          <span class="port" style="left:695px;top:84px">{ row: 42 }</span>
-          <span class="port" style="left:1045px;top:84px">{ text: "Hi Dana…" }</span>
-        </div>
-        <div class="n8-cap">
-          <div class="glass rv" style="--i:3"><b><span dir="ltr">Workflow</span> · תהליך</b>כל המסך הזה. נשמר, ורץ שוב ושוב.</div>
-          <div class="glass rv" style="--i:4"><b><span dir="ltr">Node</span> · צומת</b>קופסה שעושה פעולה אחת: קוראת, כותבת, מחליטה, שולחת.</div>
-          <div class="glass rv" style="--i:5"><b><span dir="ltr">Connection</span> · חיבור</b>החץ. מה שצומת אחד מוציא — הבא מקבל, כ-<span dir="ltr">JSON</span>.</div>
-          <div class="glass rv" style="--i:6"><b><span dir="ltr">Execution</span> · ריצה</b>הפעלה אחת של כל התהליך, מהטריגר עד הסוף.</div>
-        </div>
-        <div class="callout glass rv" style="--i:7;margin-top:14px"><div class="ic c"><svg class="i"><use href="#i-cloud"/></svg></div><div>שתי דרכים להריץ: <b><span dir="ltr">n8n Cloud</span></b> — חשבון באתר, בלי התקנה (מומלץ להתחלה). או <b>התקנה עצמית</b> — <span class="code-inline">npx n8n</span> או <span dir="ltr">Docker</span>, על המחשב או על שרת.</div></div>
-        <div class="notes">ארבע מילים שצריך להכיר. כל צומת מקבל נתונים מהצומת הקודם, עושה משהו, ומעביר הלאה. הנתונים עוברים כ-<span dir="ltr">JSON</span>, ואפשר להשתמש בהם בצומת הבא, למשל <span dir="ltr">{{ $json.email }}</span>. צומת ראשון הוא תמיד טריגר — מה שמתחיל את הריצה. בדוגמה: מישהו מילא טופס, השורה נשמרה בגיליון, <span dir="ltr">Claude</span> ניסח תודה, והמייל נשלח. זה <span dir="ltr">workflow</span>: אותו מסלול בכל פעם.</div>
-      </section>
-
-      <section class="slide" id="n8-tabs" data-title="Editor, Executions ו-Evaluations" data-section="n8n">
-        <div class="kicker rv" style="--i:0">שלוש לשוניות בכל <span dir="ltr">workflow</span></div>
-        <h2 class="title rv" style="--i:1">בונים, <span class="grad">בודקים מה קרה</span>, <span class="grad-c">ומודדים איכות</span></h2>
-        <div class="tabbar rv" style="--i:2"><span class="on">Editor</span><span>Executions</span><span>Evaluations</span></div>
-        <div class="roles" style="margin-top:22px">
-          <div class="role glass rv" style="--i:3">
-            <div class="role-h"><div class="ic"><svg class="i"><use href="#i-pen"/></svg></div><h3 dir="ltr">Editor</h3></div>
-            <span class="file">איפה בונים</span>
-            <p>הקנבס: מוסיפים צמתים, מחברים, מגדירים. כפתור <b><span dir="ltr">Execute workflow</span></b> מריץ ריצת בדיקה, ורואים את הנתונים שיצאו מכל צומת.</p>
-            <div class="note-line"><svg class="i"><use href="#i-spark"/></svg>כאן גם הצ'אט לבדיקה של סוכן</div>
-          </div>
-          <div class="role glass rv" style="--i:4">
-            <div class="role-h"><div class="ic c"><svg class="i"><use href="#i-history"/></svg></div><h3 dir="ltr">Executions</h3></div>
-            <span class="file">מה קרה בפועל</span>
-            <p>רשימת כל הריצות: מתי, כמה זמן, הצליחה או נכשלה. לוחצים על ריצה ורואים מה כל צומת קיבל והחזיר — גם ריצות שקרו כשלא הסתכלתם.</p>
-            <div class="note-line"><svg class="i"><use href="#i-spark"/></svg>המקום הראשון לחפש בו כשמשהו נשבר</div>
-          </div>
-          <div class="role glass rv" style="--i:5">
-            <div class="role-h"><div class="ic g"><svg class="i"><use href="#i-chart"/></svg></div><h3 dir="ltr">Evaluations</h3></div>
-            <span class="file">כמה טוב זה עובד</span>
-            <p>מריצים את ה-<span dir="ltr">workflow</span> על רשימת דוגמאות קבועה, ומקבלים ציון. משנים פרומפט או מודל — ומשווים.</p>
-            <div class="note-line"><svg class="i"><use href="#i-spark"/></svg>חשוב במיוחד כשיש <span dir="ltr">AI</span> בתהליך</div>
-          </div>
-        </div>
-        <div class="notes">כשפותחים <span dir="ltr">workflow</span>, למעלה יש שלוש לשוניות. <span dir="ltr">Editor</span> הוא המקום שבו בונים ובודקים ידנית. <span dir="ltr">Executions</span> הוא היומן — כל ריצה נשמרת שם, כולל ריצות שהופעלו מטריגר בזמן שלא הייתם מול המסך. <span dir="ltr">Evaluations</span> עונה על שאלה אחרת: לא ״האם זה רץ?״ אלא ״האם התשובות טובות?״. נראה כל אחת בפירוט אחרי שנבנה את הסוכן.</div>
-      </section>
-
-      <section class="slide" id="n8-start" data-title="מתחילים: פותחים חשבון" data-section="n8n">
-        <div class="kicker rv" style="--i:0">צעד ראשון</div>
-        <h2 class="title rv" style="--i:1">מתחילים: <span class="grad">חמש דקות עד ה-<span dir="ltr">workflow</span> הראשון</span></h2>
-        <div class="two" style="grid-template-columns:1fr 560px">
-          <div>
-            <div class="istep glass rv" style="--i:2"><span class="num" dir="ltr">1</span><div><h4>נרשמים ל-<span dir="ltr">n8n Cloud</span></h4><p>ב-<span class="code-inline">n8n.io</span>. תקופת ניסיון חינם עם תכונות <span dir="ltr">Pro</span>, ומגבלה על מספר הריצות.</p></div></div>
-            <div class="istep glass rv" style="--i:3"><span class="num" dir="ltr">2</span><div><h4>יוצרים <span dir="ltr">workflow</span> חדש</h4><p><span dir="ltr">Create workflow</span>. מקבלים קנבס ריק עם כפתור <span dir="ltr">+</span>.</p></div></div>
-            <div class="istep glass rv" style="--i:4"><span class="num" dir="ltr">3</span><div><h4>בוחרים טריגר</h4><p>מה יתחיל את התהליך? ללמידה: <span dir="ltr">Trigger manually</span> או <span dir="ltr">On chat message</span>.</p></div></div>
-            <div class="istep glass rv" style="--i:5"><span class="num" dir="ltr">4</span><div><h4>מוסיפים צמתים ומריצים</h4><p><span dir="ltr">+</span> אחרי כל צומת, ואז <span dir="ltr">Execute workflow</span>. לוחצים על צומת ורואים מה נכנס ומה יצא.</p></div></div>
-            <div class="istep glass rv" style="--i:6"><span class="num" dir="ltr">5</span><div><h4>מפעילים</h4><p>כדי שירוץ לבד (מטריגר אמיתי), מפעילים את ה-<span dir="ltr">workflow</span>: <span dir="ltr">Active</span> או <span dir="ltr">Publish</span>, לפי הגרסה.</p></div></div>
-          </div>
-          <div>
-            <div class="codecard rv" style="--i:3">
-              <div class="code-h"><svg class="i"><use href="#i-term"/></svg><span class="code-path">or run it on your computer</span></div>
-              <pre class="code sm"><span class="ln"><span class="c"># needs Node.js</span></span><span class="ln">npx n8n</span><span class="ln"></span><span class="ln"><span class="c"># then open</span></span><span class="ln">http://localhost:5678</span></pre>
-            </div>
-            <div class="callout glass amber rv" style="--i:5;margin-top:16px"><div class="ic a"><svg class="i"><use href="#i-alert"/></svg></div><div><b>הבדל חשוב:</b> ריצת בדיקה רצה רק בזמן שאתם ב-<span dir="ltr">Editor</span>. טריגר אמיתי — טופס, מייל, צ'אט ציבורי — עובד <b>רק אחרי הפעלה</b>.</div></div>
-            <div class="callout glass rv" style="--i:6;margin-top:12px"><div class="ic c"><svg class="i"><use href="#i-spark"/></svg></div><div>שמות הכפתורים משתנים מעט בין גרסאות. הרעיון נשאר: <b>טריגר ← צמתים ← בדיקה ← הפעלה</b>.</div></div>
-          </div>
-        </div>
-        <div class="notes">להתחלה עדיף <span dir="ltr">n8n Cloud</span>: אין מה להתקין, ויש כתובת ציבורית שטריגרים כמו צ'אט וטופס יכולים לקבל אליה בקשות. התקנה עצמית עם <span dir="ltr">npx n8n</span> טובה למי שרוצה לנסות על המחשב, אבל אז הכתובת היא <span dir="ltr">localhost</span>, ושירותים מבחוץ לא יגיעו אליה. לפני השיעור כדאי לבדוק בעמוד המחירים את תנאי תקופת הניסיון העדכניים.</div>
-      </section>
-
-      <section class="slide" id="n8-credits" data-title="הקרדיט החינמי: Gateway credits" data-section="n8n">
-        <div class="kicker rv" style="--i:0"><span dir="ltr">Gateway credits</span></div>
-        <h2 class="title rv" style="--i:1">כ-<span class="grad" dir="ltr">$2</span> במתנה: <span class="grad-c">מודלים בלי מפתח <span dir="ltr">API</span></span></h2>
-        <div class="two" style="grid-template-columns:1fr 1fr">
-          <div class="xrows">
-            <div class="xrow glass rv" style="--i:2"><div class="ic g"><svg class="i"><use href="#i-coin"/></svg></div><div><h4>מה זה</h4><p>חשבון <span dir="ltr">n8n Cloud</span> חדש מקבל קרדיט קטן בחינם (בחשבונות שראינו: כ-<span dir="ltr">$2</span>). איתו אפשר להשתמש במודלים כמו <span dir="ltr">Anthropic</span>, <span dir="ltr">OpenAI</span> ו-<span dir="ltr">Gemini</span> — <b>בלי לפתוח חשבון אצלם ובלי מפתח</b>.</p></div></div>
-            <div class="xrow glass rv" style="--i:3"><div class="ic"><svg class="i"><use href="#i-plug"/></svg></div><div><h4>איך משתמשים</h4><p>בצומת נתמך בוחרים <span class="code-inline">Use Gateway credits</span> במקום <span dir="ltr">credential</span>. הצמתים האלה מופיעים בחלק <span dir="ltr">Included in n8n</span>.</p></div></div>
-            <div class="xrow glass rv" style="--i:4"><div class="ic c"><svg class="i"><use href="#i-target"/></svg></div><div><h4>למה זה מצוין למתחילים</h4><p>בונים סוכן עם <span dir="ltr">Claude</span> כבר ב-<span dir="ltr">workflow</span> הראשון, לפני שמתעסקים במפתחות ובחיוב.</p></div></div>
-          </div>
-          <div>
-            <div class="list glass never rv" style="--i:3;border-color:rgba(255,198,90,.4)"><h3 style="color:var(--amber)"><svg class="i" style="color:var(--amber)"><use href="#i-alert"/></svg>כדאי לדעת</h3>
-              <div class="li" style="font-size:20px"><svg class="i" style="color:var(--amber)"><use href="#i-coin"/></svg><span><span dir="ltr">$2</span> נגמרים מהר עם מודל גדול. מתאים לניסויים, לא לשימוש קבוע.</span></div>
-              <div class="li" style="font-size:20px"><svg class="i" style="color:var(--amber)"><use href="#i-lock"/></svg><span>בתקופת הניסיון אי אפשר להוסיף קרדיט. רק אחרי מעבר לתוכנית בתשלום.</span></div>
-              <div class="li" style="font-size:20px"><svg class="i" style="color:var(--amber)"><use href="#i-power"/></svg><span>כשהקרדיט נגמר, צמתים שמשתמשים בו נעצרים. צמתים עם מפתח שלכם ממשיכים.</span></div>
-              <div class="li" style="font-size:20px"><svg class="i" style="color:var(--amber)"><use href="#i-cloud"/></svg><span>רק ב-<span dir="ltr">n8n Cloud</span>, לא בהתקנה עצמית.</span></div>
-            </div>
-            <div class="callout glass rv" style="--i:5;margin-top:14px"><div class="ic v"><svg class="i"><use href="#i-key"/></svg></div><div><b>להמשך:</b> מוסיפים <span dir="ltr">credential</span> של <span dir="ltr">Anthropic</span> עם מפתח מ-<span dir="ltr">platform.claude.com</span> — אותו מפתח מפרק 2.</div></div>
-          </div>
-        </div>
-        <div class="notes">הקרדיט החינמי הוא הדרך המהירה לנסות סוכן בלי חשבון <span dir="ltr">API</span>. בתיעוד של <span dir="ltr">n8n</span> כתוב רק ״כמות קטנה של קרדיט חינם בהרשמה״ — הסכום עשוי להשתנות, אז כדאי להראות לכיתה את היתרה בחשבון. היתרה משותפת לכל המשתמשים באותו חשבון <span dir="ltr">Cloud</span>. הקרדיט מכסה מודלים ושירותים בתוך <span dir="ltr">workflows</span>; הוא לא מכסה את העוזר המובנה של <span dir="ltr">n8n</span>, שיש לו קרדיט נפרד. כשהקרדיט נגמר, מוסיפים מפתח <span dir="ltr">Anthropic</span> משלכם.</div>
-      </section>
-
-      <section class="slide" id="n8-wfa" data-title="workflow מול סוכן" data-section="n8n">
-        <div class="kicker rv" style="--i:0">ההבדל המרכזי</div>
-        <h2 class="title rv" style="--i:1"><span dir="ltr">Workflow</span> מול <span class="grad">סוכן</span></h2>
-        <div class="split">
-          <div class="side glass det rv" style="--i:2">
-            <div class="side-h"><div class="ic c"><svg class="i"><use href="#i-branch"/></svg></div><h3>תהליך קבוע</h3><span class="to" dir="ltr">Workflow</span></div>
-            <div class="si"><svg class="i"><use href="#i-pen"/></svg>אתם מציירים את המסלול מראש</div>
-            <div class="si"><svg class="i"><use href="#i-hash"/></svg>החלטות לפי כללים: צמתי <span class="code-inline">IF</span> ו-<span class="code-inline">Switch</span></div>
-            <div class="si"><svg class="i"><use href="#i-repeat"/></svg>אותו קלט ← אותו מסלול, בכל פעם</div>
-            <div class="si"><svg class="i"><use href="#i-coin"/></svg>זול, צפוי, קל לבדוק</div>
-          </div>
-          <div class="side glass judg rv" style="--i:3">
-            <div class="side-h"><div class="ic v"><svg class="i"><use href="#i-robot"/></svg></div><h3>סוכן</h3><span class="to" dir="ltr">AI Agent</span></div>
-            <div class="si"><svg class="i"><use href="#i-spark"/></svg>נותנים מטרה, מודל וכלים</div>
-            <div class="si"><svg class="i"><use href="#i-wrench"/></svg>המודל בוחר איזה כלי להפעיל, ומתי</div>
-            <div class="si"><svg class="i"><use href="#i-question"/></svg>מסלול שונה לכל שאלה</div>
-            <div class="si"><svg class="i"><use href="#i-chat"/></svg>גמיש — מתאים לשפה חופשית ולבקשות לא צפויות</div>
-          </div>
-        </div>
-        <div class="callout glass amber rv" style="--i:4;margin-top:22px"><div class="ic a"><svg class="i"><use href="#i-spark"/></svg></div><div><b>הכי נפוץ: שילוב.</b> <span dir="ltr">Workflow</span> קבוע, שבתוכו צומת סוכן אחד לחלק שדורש שיקול דעת. ״לא כל פעולה צריכה <span dir="ltr">AI</span>״ — כמו בשיעור 2.</div></div>
-        <div class="notes">אותה שאלה מפרק 1: מי מחליט מה הצעד הבא? ב-<span dir="ltr">workflow</span> — אתם, כשציירתם את החצים. בסוכן — המודל, בזמן הריצה. ב-<span dir="ltr">n8n</span> שניהם על אותו קנבס: אפשר <span dir="ltr">workflow</span> שלם בלי <span dir="ltr">AI</span>, ואפשר צומת <span dir="ltr">AI Agent</span> אחד באמצע תהליך קבוע. אם אפשר לכתוב את ההחלטה ככלל — עדיף <span dir="ltr">IF</span>. סוכן כשההחלטה דורשת הבנה של טקסט חופשי.</div>
-      </section>
-
-      <section class="slide" id="n8-blocks" data-title="טריגר, כלים והחלטה" data-section="n8n">
-        <div class="kicker rv" style="--i:0">שלוש אבני בניין</div>
-        <h2 class="title rv" style="--i:1">כל אוטומציה: <span class="grad">טריגר, כלים, החלטה</span></h2>
-        <div class="terms">
-          <div class="term-c glass rv" style="--i:2"><span class="en">TRIGGER</span><h3>מתי?</h3><p>האירוע שמתחיל ריצה: הודעה בצ'אט, מייל חדש, טופס, שעה קבועה, קריאה מאפליקציה אחרת.</p><div class="flowchips"><span>Chat</span><span>Gmail</span><span>Schedule</span><span>Webhook</span></div></div>
-          <div class="term-c glass rv" style="--i:3"><span class="en">TOOLS · ACTIONS</span><h3>מה?</h3><p>הפעולות: לקרוא ולכתוב באפליקציות, לקרוא ל-<span dir="ltr">API</span>, להריץ קוד. בסוכן — אותם צמתים, כ״כלים״ שהמודל בוחר מהם.</p><div class="flowchips"><span>Gmail</span><span>Sheets</span><span>HTTP Request</span><span>Code</span></div></div>
-          <div class="term-c glass rv" style="--i:4"><span class="en">DECISION</span><h3>לאן?</h3><p>מי בוחר את הצעד הבא: כלל קבוע, או מודל. זה מה שמבדיל <span dir="ltr">workflow</span> מסוכן.</p><div class="flowchips"><span>IF</span><span>Switch</span><span class="okc">AI Agent</span></div></div>
-        </div>
-        <div class="analogy glass rv" style="--i:5"><span class="lbl">בפרויקטים שלנו</span><span class="sep">·</span>טריגר = הודעה בצ'אט <span class="sep">·</span> כלים = <span dir="ltr">search_invoices</span> <span class="sep">·</span> החלטה = <span dir="ltr">Claude</span> בלולאה</div>
-        <div class="notes">שלוש שאלות שכדאי לשאול לפני כל אוטומציה: מתי היא מתחילה, מה היא עושה, ומי מחליט לאן ממשיכים. כל דבר שבנינו בקוד בפרויקט 2 קיים כאן כקופסה: הטריגר הוא ההודעה בצ'אט, הכלים הם צמתים, וההחלטה היא של צומת ה-<span dir="ltr">AI Agent</span>.</div>
-      </section>
-
-      <section class="slide" id="n8-trig" data-title="טריגרים: מה מתחיל ריצה" data-section="n8n">
-        <div class="kicker rv" style="--i:0"><span dir="ltr">Triggers</span></div>
-        <h2 class="title rv" style="--i:1">טריגרים: <span class="grad">מה מתחיל ריצה</span></h2>
-        <div class="trigs">
-          <div class="trg glass rv" style="--i:2"><div class="ic a"><svg class="i"><use href="#i-play"/></svg></div><div><h4>ידני</h4><span class="en">Trigger manually</span><p>לחיצה על כפתור ב-<span dir="ltr">Editor</span>. לבדיקות וללמידה.</p></div></div>
-          <div class="trg glass hl rv" style="--i:2"><div class="ic a"><svg class="i"><use href="#i-chat"/></svg></div><div><h4>הודעת צ'אט</h4><span class="en">When chat message received</span><p>חלון צ'אט מובנה, או כתובת שאפליקציה שולחת אליה. <b>בזה נשתמש בפרויקט 3.</b></p></div></div>
-          <div class="trg glass rv" style="--i:3"><div class="ic a"><svg class="i"><use href="#i-clock"/></svg></div><div><h4>לפי זמן</h4><span class="en">Schedule Trigger</span><p>כל בוקר ב-8, כל שעה, כל יום ראשון. כמו <span dir="ltr">cron</span>.</p></div></div>
-          <div class="trg glass rv" style="--i:3"><div class="ic a"><svg class="i"><use href="#i-link"/></svg></div><div><h4>קריאה מבחוץ</h4><span class="en">Webhook</span><p>כתובת <span dir="ltr">URL</span>. כל מערכת ששולחת אליה בקשה — מפעילה את התהליך.</p></div></div>
-          <div class="trg glass rv" style="--i:4"><div class="ic a"><svg class="i"><use href="#i-mail"/></svg></div><div><h4>אירוע באפליקציה</h4><span class="en">Gmail · Sheets · Telegram…</span><p>מייל חדש, שורה חדשה, הודעה חדשה. חלק בודקים כל כמה דקות.</p></div></div>
-          <div class="trg glass rv" style="--i:4"><div class="ic a"><svg class="i"><use href="#i-doc"/></svg></div><div><h4>טופס</h4><span class="en">On form submission</span><p><span dir="ltr">n8n</span> בונה טופס עם כתובת משלו. כל שליחה = ריצה.</p></div></div>
-        </div>
-        <div class="callout glass rv" style="--i:5;margin-top:18px"><div class="ic c"><svg class="i"><use href="#i-bell"/></svg></div><div><b>שני סוגים:</b> טריגר ש<b>מקבל</b> אירוע מיד (<span dir="ltr">Webhook</span>, צ'אט, טופס), וטריגר ש<b>בודק</b> כל כמה זמן אם יש משהו חדש (<span dir="ltr">Gmail</span>, <span dir="ltr">Schedule</span>).</div></div>
-        <div class="notes">לכל <span dir="ltr">workflow</span> יש טריגר אחד לפחות, והוא תמיד הצומת הראשון. ההבחנה בתחתית חשובה כשבונים: טריגר של <span dir="ltr">Gmail</span> לא ״שומע״ מייל ברגע שהוא מגיע — הוא בודק כל דקה או כל כמה דקות. <span dir="ltr">Webhook</span> וצ'אט מגיבים מיד. יש גם טריגרים מיוחדים: ריצה מתוך <span dir="ltr">workflow</span> אחר, וטריגר שגיאה שמופעל כש-<span dir="ltr">workflow</span> אחר נכשל.</div>
-      </section>
-
-      <section class="slide" id="n8-ex" data-title="ארבע דוגמאות מהחיים" data-section="n8n">
-        <div class="kicker rv" style="--i:0">דוגמאות</div>
-        <h2 class="title rv" style="--i:1">ארבע דוגמאות — <span class="grad">מ-<span dir="ltr">workflow</span> פשוט לסוכן</span></h2>
-        <div class="exw">
-          <div class="exc glass rv" style="--i:2"><div class="exc-h"><span class="tagc d">workflow · בלי AI</span><b>ליד חדש מהאתר</b></div>
-            <div class="mflow"><span class="mf t"><svg class="i"><use href="#i-doc"/></svg>Form</span><i class="mfa">→</i><span class="mf"><svg class="i"><use href="#i-table"/></svg>Sheets</span><i class="mfa">→</i><span class="mf"><svg class="i"><use href="#i-mail"/></svg>Gmail</span></div>
-            <p>שומר את הפרטים בגיליון, ושולח לבעל העסק התראה.</p></div>
-          <div class="exc glass rv" style="--i:3"><div class="exc-h"><span class="tagc v">workflow + שלב AI</span><b>סיכום בוקר</b></div>
-            <div class="mflow"><span class="mf t"><svg class="i"><use href="#i-clock"/></svg>Schedule 08:00</span><i class="mfa">→</i><span class="mf"><svg class="i"><use href="#i-globe"/></svg>HTTP / RSS</span><i class="mfa">→</i><span class="mf ai"><svg class="i"><use href="#i-spark"/></svg>Claude</span><i class="mfa">→</i><span class="mf"><svg class="i"><use href="#i-send"/></svg>Telegram</span></div>
-            <p>אוסף חדשות מהתחום, <span dir="ltr">Claude</span> מסכם בחמש שורות, ונשלח לטלפון.</p></div>
-          <div class="exc glass rv" style="--i:4"><div class="exc-h"><span class="tagc v">workflow + החלטת AI</span><b>מיון מיילים</b></div>
-            <div class="mflow"><span class="mf t"><svg class="i"><use href="#i-mail"/></svg>Gmail Trigger</span><i class="mfa">→</i><span class="mf ai"><svg class="i"><use href="#i-spark"/></svg>Text Classifier</span><i class="mfa">→</i><span class="mf"><svg class="i"><use href="#i-branch"/></svg>3 paths</span></div>
-            <p>הצעת מחיר / תלונה / אחר. כל קטגוריה מקבלת תווית ופעולה משלה.</p></div>
-          <div class="exc glass hl rv" style="--i:5"><div class="exc-h"><span class="tagc g">סוכן</span><b>עוזר אישי בצ'אט</b></div>
-            <div class="mflow"><span class="mf t"><svg class="i"><use href="#i-chat"/></svg>Chat</span><i class="mfa">→</i><span class="mf ai"><svg class="i"><use href="#i-robot"/></svg>AI Agent</span><span class="mf sub"><svg class="i"><use href="#i-calendar"/></svg>Calendar</span><span class="mf sub"><svg class="i"><use href="#i-mail"/></svg>Gmail</span></div>
-            <p>״מה יש לי מחר, ותשלח לדנה שאני מאחר״. הסוכן בוחר כלים בעצמו.</p></div>
-        </div>
-        <div class="notes">ארבע דרגות. הראשונה — אוטומציה רגילה, בלי מודל בכלל. השנייה — מודל עושה משימה אחת בתוך מסלול קבוע. השלישית — המודל מחליט, אבל רק בין שלושה מסלולים שציירנו מראש. הרביעית — סוכן: המודל בוחר בעצמו אילו כלים להפעיל ובאיזה סדר. כדאי לשאול את הכיתה: איזו מהדוגמאות הייתם בונים לעסק שלכם, ובאיזו דרגה?</div>
-      </section>
-
-      <section class="slide" id="n8-build" data-steps="8" data-title="בונים סוכן ראשון, צעד אחר צעד" data-section="n8n">
-        <div class="kicker rv" style="--i:0">מדריך · סוכן צ'אט עם <span dir="ltr">Claude</span></div>
-        <h2 class="title rv" style="--i:1">בונים סוכן ראשון, <span class="grad">צעד אחר צעד</span></h2>
-        <div class="two" style="grid-template-columns:600px 1fr;margin-top:22px">
-          <div class="tl">
-            <div class="tstep" data-at="1"><span class="sn">1</span><div><b><span dir="ltr">Create workflow</span></b><small>קנבס ריק</small></div></div>
-            <div class="tstep" data-at="2"><span class="sn">2</span><div><b>טריגר: <span dir="ltr">On chat message</span></b><small>מוסיף חלון צ'אט לבדיקה</small></div></div>
-            <div class="tstep" data-at="3"><span class="sn">3</span><div><b>צומת <span dir="ltr">AI Agent</span></b><small><span dir="ltr">+</span> אחרי הטריגר ← <span dir="ltr">AI</span> ← <span dir="ltr">AI Agent</span></small></div></div>
-            <div class="tstep" data-at="4"><span class="sn">4</span><div><b><span dir="ltr">Chat Model: Anthropic</span></b><small><span dir="ltr">Gateway credits</span> או מפתח · בוחרים מודל <span dir="ltr">Claude</span></small></div></div>
-            <div class="tstep" data-at="5"><span class="sn">5</span><div><b><span dir="ltr">Memory: Simple Memory</span></b><small>זוכר את ההודעות האחרונות בשיחה</small></div></div>
-            <div class="tstep" data-at="6"><span class="sn">6</span><div><b><span dir="ltr">Tool</span>: כלי ראשון</b><small>למשל <span dir="ltr">Calculator</span> או <span dir="ltr">Date &amp; Time</span></small></div></div>
-            <div class="tstep" data-at="7"><span class="sn">7</span><div><b><span dir="ltr">Open chat</span> ובודקים</b><small>״איזה יום יהיה בעוד 45 יום?״</small></div></div>
-            <div class="tstep" data-at="8"><span class="sn">8</span><div><b>בודקים ב-<span dir="ltr">Executions</span>, ומפעילים</b><small>רואים איזה כלי נבחר · <span dir="ltr">Active / Publish</span></small></div></div>
-          </div>
-          <div class="n8 sm" style="margin-top:0;height:560px">
-            <svg class="nw" viewBox="0 0 700 560" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
-              <path class="main" data-s="3" d="M148 170 H260"/>
-              <path class="sub" data-s="4" d="M330 268 L230 361"/>
-              <path class="sub" data-s="5" d="M370 268 L370 361"/>
-              <path class="sub" data-s="6" d="M410 268 L510 361"/>
-            </svg>
-            <div class="n8-empty" data-only="0 1"><svg class="i"><use href="#i-arrow-l"/></svg>+ Add first step</div>
-            <div class="nn trig" data-s="2" style="left:100px;top:170px"><div class="box"><svg class="i"><use href="#i-chat"/></svg></div><b>Chat Trigger</b><small>הודעה בצ'אט</small></div>
-            <div class="nn agent" data-s="3" style="left:370px;top:170px"><div class="box"><svg class="i"><use href="#i-robot"/></svg></div><b>AI Agent</b><small>מחליט מה לעשות</small></div>
-            <div class="nn subn" data-s="4" style="left:230px;top:400px"><div class="box"><svg class="i"><use href="#i-spark"/></svg></div><b>Anthropic</b><small>מודל</small></div>
-            <div class="nn subn m" data-s="5" style="left:370px;top:400px"><div class="box"><svg class="i"><use href="#i-history"/></svg></div><b>Simple Memory</b><small>זיכרון</small></div>
-            <div class="nn subn t" data-s="6" style="left:510px;top:400px"><div class="box"><svg class="i"><use href="#i-wrench"/></svg></div><b>Date &amp; Time</b><small>כלי</small></div>
-            <span class="port" data-s="4" style="left:240px;top:318px">Chat Model</span>
-            <span class="port" data-s="5" style="left:405px;top:318px">Memory</span>
-            <span class="port" data-s="6" style="left:500px;top:318px">Tool</span>
-            <div class="n8-chat" data-s="7"><div class="u">What day is it in 45 days?</div><div class="a">It will be Thursday, February 4.</div></div>
-            <div class="n8-ok" data-s="8"><svg class="i"><use href="#i-check"/></svg>Succeeded · AI Agent → Date &amp; Time → Anthropic</div>
-          </div>
-        </div>
-        <div class="notes">לחצו קדימה שמונה פעמים, ובנו במקביל ב-<span dir="ltr">n8n</span> אמיתי. צומת ה-<span dir="ltr">AI Agent</span> הוא מיוחד: יש לו ״שקעים״ מלמטה, שאליהם מחברים מודל, זיכרון וכלים. בשלב 4, אם עדיין אין מפתח, בוחרים <span dir="ltr">Use Gateway credits</span>. בשלב 6 כדאי לבחור כלי שהמודל באמת צריך — מודל לא יודע מה התאריך היום, ולכן שאלה על תאריכים מכריחה אותו להשתמש בכלי. בשלב 8 רואים ב-<span dir="ltr">Executions</span> שהסוכן באמת קרא לכלי. התשובה בצ'אט היא להמחשה.</div>
-      </section>
-
-      <section class="slide" id="n8-exec" data-title="לשונית Executions" data-section="n8n">
-        <div class="kicker rv" style="--i:0"><span dir="ltr">Executions</span></div>
-        <h2 class="title rv" style="--i:1">מה קרה בפועל: <span class="grad">היומן של כל ריצה</span></h2>
-        <div class="two" style="grid-template-columns:640px 1fr">
-          <div class="exlist glass rv" style="--i:2">
-            <div class="exlist-h"><span class="tabbar mini"><span>Editor</span><span class="on">Executions</span><span>Evaluations</span></span></div>
-            <div class="exr ok"><i></i><div><b>Succeeded</b><small>Dec 21, 10:42:13 · 3.8s</small></div><span class="md">production</span></div>
-            <div class="exr er"><i></i><div><b>Error</b><small>Dec 21, 10:31:02 · 0.4s · Anthropic: credit</small></div><span class="md">production</span></div>
-            <div class="exr ok"><i></i><div><b>Succeeded</b><small>Dec 21, 10:20:55 · 5.1s</small></div><span class="md">manual</span></div>
-            <div class="exr ok"><i></i><div><b>Succeeded</b><small>Dec 21, 10:18:40 · 2.2s</small></div><span class="md">manual</span></div>
-            <div class="exr run"><i></i><div><b>Running</b><small>Dec 21, 10:43:01</small></div><span class="md">production</span></div>
-          </div>
-          <div class="xrows">
-            <div class="xrow glass rv" style="--i:3"><div class="ic c"><svg class="i"><use href="#i-eye"/></svg></div><div><h4>לוחצים על ריצה — רואים הכל</h4><p>הקנבס של אותה ריצה: מה כל צומת קיבל ומה החזיר. בסוכן: איזה כלי נבחר ועם אילו פרמטרים.</p></div></div>
-            <div class="xrow glass rv" style="--i:4"><div class="ic r"><svg class="i"><use href="#i-alert"/></svg></div><div><h4>שגיאה? הצומת האדום</h4><p>רואים איזה צומת נכשל ולמה: מפתח שגוי, קרדיט שנגמר, שדה חסר.</p></div></div>
-            <div class="xrow glass rv" style="--i:5"><div class="ic"><svg class="i"><use href="#i-dup"/></svg></div><div><h4>מעתיקים לעורך ומריצים שוב</h4><p>טוענים ריצה ישנה ל-<span dir="ltr">Editor</span>, עם אותם נתונים, כדי לתקן ולבדוק.</p></div></div>
-            <div class="xrow glass rv" style="--i:6"><div class="ic v"><svg class="i"><use href="#i-hash"/></svg></div><div><h4><span dir="ltr">manual</span> מול <span dir="ltr">production</span></h4><p>ריצת בדיקה מה-<span dir="ltr">Editor</span>, או ריצה אמיתית מטריגר של <span dir="ltr">workflow</span> פעיל.</p></div></div>
-          </div>
-        </div>
-        <div class="notes">כש-<span dir="ltr">workflow</span> פעיל, הוא רץ בלי שמישהו מסתכל. <span dir="ltr">Executions</span> הוא איך יודעים מה קרה. כשמשתמש אומר ״הצ'אט לא ענה לי״ — פותחים את הלשונית, מוצאים את הריצה האדומה, ורואים בדיוק איפה זה נשבר. זה המקביל ב-<span dir="ltr">n8n</span> לשלבים שפרויקט 2 מציג בצ'אט: ״שולח בקשה״, ״התבקש כלי״, ״מריץ״. כל השעות והנתונים כאן להמחשה.</div>
-      </section>
-
-      <section class="slide" id="n8-eval" data-title="לשונית Evaluations" data-section="n8n">
-        <div class="kicker rv" style="--i:0"><span dir="ltr">Evaluations</span></div>
-        <h2 class="title rv" style="--i:1">כמה טוב זה עובד? <span class="grad">מודדים על דוגמאות קבועות</span></h2>
-        <div class="flow4">
-          <div class="f4 glass rv" style="--i:2"><div class="ic c"><svg class="i"><use href="#i-table"/></svg></div><h4>1. רשימת דוגמאות</h4><p>טבלה (<span dir="ltr">Data table</span> או <span dir="ltr">Google Sheets</span>): שאלה, ותשובה צפויה.</p></div>
-          <div class="f4-arrow rv" style="--i:2"><svg class="i" style="width:30px;height:30px;color:var(--dim)"><use href="#i-arrow-l"/></svg></div>
-          <div class="f4 glass rv" style="--i:3"><div class="ic a"><svg class="i"><use href="#i-play"/></svg></div><h4>2. טריגר בדיקה</h4><p>צומת <span class="code-inline">Evaluation Trigger</span> מזין את ה-<span dir="ltr">workflow</span> שורה אחרי שורה.</p></div>
-          <div class="f4-arrow rv" style="--i:3"><svg class="i" style="width:30px;height:30px;color:var(--dim)"><use href="#i-arrow-l"/></svg></div>
-          <div class="f4 glass rv" style="--i:4"><div class="ic v"><svg class="i"><use href="#i-check"/></svg></div><h4>3. ציון לכל תשובה</h4><p>צומת <span class="code-inline">Evaluation</span> משווה לתשובה הצפויה: התאמה, דמיון, או מודל שופט.</p></div>
-          <div class="f4-arrow rv" style="--i:4"><svg class="i" style="width:30px;height:30px;color:var(--dim)"><use href="#i-arrow-l"/></svg></div>
-          <div class="f4 glass hl rv" style="--i:5"><div class="ic"><svg class="i"><use href="#i-chart"/></svg></div><h4>4. <span dir="ltr">Run Test</span> ומשווים</h4><p>ציון כולל לכל ריצה. משנים פרומפט או מודל, מריצים שוב, ורואים אם השתפר.</p></div>
-        </div>
-        <div class="two" style="grid-template-columns:1fr 1fr;margin-top:24px">
-          <div class="callout glass rv" style="--i:6;margin-top:0"><div class="ic g"><svg class="i"><use href="#i-target"/></svg></div><div><b>למה זה חשוב:</b> תשובת <span dir="ltr">AI</span> משתנה. ״עבד לי פעם אחת בצ'אט״ זו לא בדיקה. 20 שאלות קבועות — כן.</div></div>
-          <div class="callout glass amber rv" style="--i:7;margin-top:0"><div class="ic a"><svg class="i"><use href="#i-alert"/></svg></div><div>הערכה מלאה עם ציונים מוגבלת בחלק מהתוכניות. וכל הרצה עולה טוקנים — מתחילים מרשימה קצרה.</div></div>
-        </div>
-        <div class="notes">שלוש הלשוניות עונות על שלוש שאלות: <span dir="ltr">Editor</span> — איך זה בנוי. <span dir="ltr">Executions</span> — מה קרה בריצה מסוימת. <span dir="ltr">Evaluations</span> — האם זה טוב, באופן כללי. זה אותו רעיון כמו ה-20 תשובות לדוגמה מהשיעור הראשון, שנשמרו בצד לבדיקה. יש גם הערכה ״קלה״: מריצים את הדוגמאות ב-<span dir="ltr">Editor</span> ומסתכלים על התשובות בעיניים, בלי ציון. הערכה עם מדדים מריצים מהלשונית <span dir="ltr">Evaluations</span>.</div>
-      </section>
-
-      <section class="slide" id="n8-agent" data-title="צומת AI Agent: אותם ארבעה מרכיבים" data-section="n8n">
-        <div class="kicker rv" style="--i:0">אותם מושגים, בלי קוד</div>
-        <h2 class="title rv" style="--i:1">צומת <span dir="ltr">AI Agent</span>: <span class="grad">אותם ארבעה מרכיבים</span></h2>
-        <div class="n8 rv" style="--i:2;height:430px">
-          <svg class="nw" viewBox="0 0 1400 430" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
-            <path class="main" d="M248 110 H590"/><path class="main" d="M810 110 H1152"/>
-            <path class="wire-a" d="M248 110 H590" stroke="#ffc65a"/><path class="wire-a" d="M810 110 H1152" stroke="#4ef0a8"/>
-            <path class="sub" d="M650 215 L460 276"/><path class="sub" d="M700 215 L700 276"/><path class="sub" d="M750 215 L940 276"/><path class="sub" d="M770 215 L1100 276"/>
-          </svg>
-          <div class="nn trig" style="left:200px;top:110px"><div class="box"><svg class="i"><use href="#i-chat"/></svg></div><b>When chat message received</b><small>טריגר · נותן <span dir="ltr">sessionId</span></small></div>
-          <div class="nn agent" style="left:700px;top:110px"><div class="box"><svg class="i"><use href="#i-robot"/></svg></div><b>AI Agent</b><small>הלולאה + ההוראות</small></div>
-          <div class="nn" style="left:1200px;top:110px"><div class="box" style="border-color:rgba(78,240,168,.6)"><svg class="i" style="color:var(--green)"><use href="#i-return"/></svg></div><b>Respond</b><small>התשובה חוזרת לצ'אט</small></div>
-          <div class="nn subn" style="left:460px;top:315px"><div class="box"><svg class="i"><use href="#i-spark"/></svg></div><b>Anthropic Chat Model</b><small>המודל</small></div>
-          <div class="nn subn m" style="left:700px;top:315px"><div class="box"><svg class="i"><use href="#i-history"/></svg></div><b>Simple Memory</b><small>הזיכרון</small></div>
-          <div class="nn subn t" style="left:940px;top:315px"><div class="box"><svg class="i"><use href="#i-mail"/></svg></div><b>Gmail Tool</b><small>כלי</small></div>
-          <div class="nn subn t" style="left:1100px;top:315px"><div class="box"><svg class="i"><use href="#i-table"/></svg></div><b>Sheets Tool</b><small>כלי</small></div>
-        </div>
-        <div class="n8-cap">
-          <div class="glass rv" style="--i:3"><b>מודל ← פרק 2</b>צומת <span dir="ltr">Anthropic Chat Model</span> = הבקשה ל-<span dir="ltr">API</span>. המפתח שמור ב-<span dir="ltr">n8n</span>.</div>
-          <div class="glass rv" style="--i:4"><b>הוראות</b><span dir="ltr">System Message</span> בתוך צומת הסוכן = ה-<span dir="ltr">system</span>.</div>
-          <div class="glass rv" style="--i:5"><b>זיכרון ← פרק 3</b><span dir="ltr">Simple Memory</span> שומר את ההודעות האחרונות לכל <span dir="ltr">sessionId</span>.</div>
-          <div class="glass rv" style="--i:6"><b>כלים ← פרק 4</b>כל צומת כלי = הגדרה + קוד. הסוכן בוחר לפי התיאור.</div>
-        </div>
-        <div class="notes">זה השקף שמחבר את כל השיעור. כל מה שכתבנו בקוד קיים כאן כקופסה: המודל, ההוראות, הזיכרון והכלים — והלולאה עצמה היא צומת ה-<span dir="ltr">AI Agent</span>. גם כאן הסוכן בוחר כלי לפי התיאור שלו, ולכן כדאי לכתוב לכל כלי תיאור ברור. שימו לב: <span dir="ltr">Simple Memory</span> נשמר בזיכרון של שרת ה-<span dir="ltr">n8n</span>. לשימוש קבוע עדיף זיכרון במסד נתונים, כמו <span dir="ltr">Postgres</span> או <span dir="ltr">Redis</span>.</div>
-      </section>
-
-      <section class="slide" id="n8-vs" data-title="אותו סוכן, שתי דרכים" data-section="n8n">
-        <div class="kicker rv" style="--i:0">קוד מול כלי ויזואלי</div>
-        <h2 class="title rv" style="--i:1">אותו סוכן, <span class="grad">שתי דרכים</span></h2>
-        <div class="cmp c2n tight rv" style="--i:2">
-          <div class="cmp-row cmp-head"><div class="nt"><h4></h4></div><div class="nt p2"><h4>בקוד: פרויקט 2</h4><small>Python · Flask · anthropic</small></div><div class="nt p3"><h4>ב-<span dir="ltr">n8n</span></h4><small>AI Agent node</small></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-repeat"/></svg>הלולאה</div><div class="nt"><code>agent_loop.py</code> — כתבנו, עם הגבולות שבחרנו</div><div class="nt">מובנית בצומת. מגדירים מספר סבבים מקסימלי</div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-history"/></svg>זיכרון</div><div class="nt">היסטוריה שהדפדפן שולח</div><div class="nt"><b>Simple Memory</b> לפי <code>sessionId</code></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-wrench"/></svg>כלים</div><div class="nt">קובץ <span dir="ltr">Python</span> לכל כלי, עם בדיקות</div><div class="nt">מאות צמתים מוכנים: <span dir="ltr">Gmail</span>, <span dir="ltr">Sheets</span>, <span dir="ltr">HTTP</span></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-shield"/></svg>שליטה</div><div class="nt">מלאה: כל בדיקה, הרשאה ושגיאה</div><div class="nt">מה שהצמתים מאפשרים</div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-clock"/></svg>זמן עד שעובד</div><div class="nt">שעות, עם <span dir="ltr">Claude Code</span></div><div class="nt">דקות</div></div>
-        </div>
-        <div class="callout glass rv" style="--i:4;margin-top:16px"><div class="ic c"><svg class="i"><use href="#i-spark"/></svg></div><div><b>ואפשר לשלב:</b> האפליקציה שלנו נשארת הממשק, ו-<span dir="ltr">n8n</span> מריץ את הסוכן. זה בדיוק פרויקט 3.</div></div>
-        <div class="notes">אין כאן מנצח. בקוד מקבלים שליטה מלאה: ראינו בפרויקט 2 כמה בדיקות וגבולות יש סביב כל כלי. ב-<span dir="ltr">n8n</span> מקבלים מהירות ומאות חיבורים מוכנים, אבל בגבולות של מה שהצמתים מאפשרים. השילוב נותן את שני הצדדים: ממשק משלנו, וסוכן שקל לשנות בלי לגעת בקוד.</div>
-      </section>
-
-      <!-- =====================================================================
-           CHAPTER 09 · PROJECT 3 · my-chat-assistant-n8n
-           ===================================================================== -->
-      <section class="slide s-divider ch" id="c8" data-title="פרק 09 · פרויקט 3: my-chat-assistant-n8n" data-section="פרויקט 3 · n8n">
-        <div class="div-scan" aria-hidden="true"></div>
-        <div class="div-num rv" style="--i:0" data-n="09" dir="ltr" aria-hidden="true">09</div>
-        <div class="kicker rv" style="--i:1">פרק 09 · פרויקט 3</div>
-        <h2 class="div-title rv" style="--i:2">הצ'אט שלנו,<br><span class="grad">הסוכן ב-<span dir="ltr">n8n</span></span></h2>
-        <p class="div-sub rv" style="--i:3"><span class="code-inline">my-chat-assistant-n8n</span>: אותו דף צ'אט, אבל במקום לקרוא ל-<span dir="ltr">Claude</span> — הוא שולח כל הודעה לסוכן ב-<span dir="ltr">n8n</span>.</p>
-        <div class="div-links grid">
-          <button class="div-link rv" style="--i:4" data-to="p3-arch" type="button"><span class="n" dir="ltr"></span><span class="t">הארכיטקטורה: מה זז לאן</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:4" data-to="p3-req" type="button"><span class="n" dir="ltr"></span><span class="t">הבקשה ל-<span dir="ltr">n8n</span> והתשובה</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:5" data-to="p3-mem" type="button"><span class="n" dir="ltr"></span><span class="t">זיכרון לפי <span dir="ltr">sessionId</span></span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-          <button class="div-link rv" style="--i:5" data-to="p3-setup" type="button"><span class="n" dir="ltr"></span><span class="t">מחברים, שלב אחר שלב</span><svg class="i arr"><use href="#i-arrow-l"/></svg></button>
-        </div>
-        <div class="amap rv" style="--i:7" data-hl="web srv n8n"></div>
-        <div class="notes">הפרויקט האחרון מחבר הכל: הממשק מפרויקט 1, והסוכן שבנינו ב-<span dir="ltr">n8n</span>. השרת שלנו כמעט ריק — הוא רק מעביר הודעות.</div>
-      </section>
-
-      <section class="slide" id="p3-arch" data-title="הארכיטקטורה: מה זז לאן" data-section="פרויקט 3 · n8n">
-        <div class="kicker rv" style="--i:0">איך זה בנוי</div>
-        <h2 class="title rv" style="--i:1">השרת שלנו <span class="grad">רק מעביר</span> — <span class="grad-c">הסוכן ב-<span dir="ltr">n8n</span></span></h2>
-        <div class="pipe rv" style="--i:2">
-          <div class="pnode glass"><div class="ic c"><svg class="i"><use href="#i-globe"/></svg></div><div><b>דפדפן</b><small>הודעה + <span dir="ltr">sessionId</span></small></div></div>
-          <div class="parrow"><svg class="i"><use href="#i-arrow-l"/></svg></div>
-          <div class="pnode glass"><div class="ic v"><svg class="i"><use href="#i-server"/></svg></div><div><b><span dir="ltr">Flask · app.py</span></b><small>קורא <span dir="ltr">n8n_chat_url</span> מ-<span dir="ltr">.env</span></small></div></div>
-          <div class="parrow"><svg class="i"><use href="#i-arrow-l"/></svg></div>
-          <div class="pnode glass gate"><div class="ic g"><svg class="i"><use href="#i-branch"/></svg></div><div><b><span dir="ltr">n8n</span></b><small><span dir="ltr">Chat Trigger → AI Agent</span></small></div></div>
-          <div class="parrow"><svg class="i"><use href="#i-arrow-l"/></svg></div>
-          <div class="pnode glass"><div class="ic"><svg class="i"><use href="#i-cloud"/></svg></div><div><b><span dir="ltr">Claude</span></b><small>דרך <span dir="ltr">Anthropic Chat Model</span></small></div></div>
-        </div>
-        <div class="cmp c2n tight rv" style="--i:3;margin-top:26px">
-          <div class="cmp-row cmp-head"><div class="nt"><h4>מה השתנה</h4></div><div class="nt p1"><h4>פרויקט 1</h4></div><div class="nt p3"><h4>פרויקט 3</h4></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-key"/></svg>מפתח <span dir="ltr">Claude</span></div><div class="nt">ב-<code>.env</code> של האפליקציה</div><div class="nt">ב-<span dir="ltr">n8n</span>. האפליקציה צריכה רק את כתובת הצ'אט</div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-box"/></svg>ספריות</div><div class="nt"><code>anthropic</code>, <code>flask</code>, <code>python-dotenv</code></div><div class="nt"><code>flask</code>, <code>python-dotenv</code> בלבד</div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-pen"/></svg>לשנות התנהגות</div><div class="nt">לשנות קוד ולהפעיל מחדש</div><div class="nt">לשנות ב-<span dir="ltr">n8n</span>. האפליקציה לא משתנה</div></div>
-        </div>
-        <div class="notes">למה עדיין יש שרת באמצע, ולא שולחים מהדפדפן ישר ל-<span dir="ltr">n8n</span>? מאותה סיבה כמו בפרויקט 1: הכתובת של הצ'אט היא סוד קטן — מי שיודע אותה יכול להפעיל את הסוכן ולבזבז את הקרדיט. השרת שומר אותה ב-<span dir="ltr">.env</span>. היתרון הגדול: עכשיו אפשר להוסיף לסוכן כלים ב-<span dir="ltr">n8n</span>, להחליף מודל או לשנות הוראות, בלי לגעת בשורת קוד אחת באפליקציה.</div>
-      </section>
-
-      <section class="slide" id="p3-req" data-title="הבקשה ל-n8n והתשובה" data-section="פרויקט 3 · n8n">
-        <div class="kicker rv" style="--i:0"><span dir="ltr">app.py · /api/chat</span></div>
-        <h2 class="title rv" style="--i:1">הבקשה ל-<span class="grad" dir="ltr">n8n</span> — <span class="grad-c">והתשובה</span></h2>
-        <div class="two" style="grid-template-columns:1fr 1fr">
-          <div class="codecard rv" style="--i:2">
-            <div class="code-h"><svg class="i"><use href="#i-python"/></svg><span class="code-path">app.py · simplified</span></div>
-            <pre class="code xs"><span class="ln">url = os.environ.get(<span class="s">"n8n_chat_url"</span>)</span><span class="ln"></span><span class="ln sA">payload = {</span><span class="ln sA">    <span class="s">"action"</span>: <span class="s">"sendMessage"</span>,</span><span class="ln sA">    <span class="s">"sessionId"</span>: session_id,</span><span class="ln sA">    <span class="s">"chatInput"</span>: message,  <span class="c"># only the new one</span></span><span class="ln sA">}</span><span class="ln">req = urllib.request.Request(url,</span><span class="ln">    data=json.dumps(payload).encode(),</span><span class="ln">    method=<span class="s">"POST"</span>)</span><span class="ln sC"><span class="k">with</span> urlopen(req, timeout=<span class="n">300</span>) <span class="k">as</span> resp:</span><span class="ln sC">    raw = resp.read().decode()</span><span class="ln"></span><span class="ln sB"><span class="k">return</span> {<span class="s">"reply"</span>: reply_text(raw)}</span></pre>
-          </div>
-          <div>
-            <div class="codecard rv" style="--i:3">
-              <div class="code-h"><svg class="i"><use href="#i-return"/></svg><span class="code-path">n8n reply · two shapes</span></div>
-              <pre class="code xs"><span class="ln"><span class="c"># when the last node finishes</span></span><span class="ln">{<span class="jk">"output"</span>: <span class="js">"Hi Dana! How can I help?"</span>}</span><span class="ln"></span><span class="ln"><span class="c"># streaming: one JSON object per line</span></span><span class="ln">{<span class="jk">"type"</span>: <span class="js">"item"</span>, <span class="jk">"content"</span>: <span class="js">"Hi "</span>}</span><span class="ln">{<span class="jk">"type"</span>: <span class="js">"item"</span>, <span class="jk">"content"</span>: <span class="js">"Dana!"</span>}</span></pre>
-            </div>
-            <div class="xrows" style="margin-top:14px">
-              <div class="xrow glass rv" style="--i:4"><div class="ic c"><svg class="i"><use href="#i-check"/></svg></div><div><h4><span class="code-inline">reply_text()</span> מבין את שתיהן</h4><p>מחפש <span dir="ltr">output</span>, <span dir="ltr">text</span> או <span dir="ltr">message</span>, או מחבר את השורות.</p></div></div>
-              <div class="xrow glass rv" style="--i:5"><div class="ic a"><svg class="i"><use href="#i-clock"/></svg></div><div><h4>5 דקות סבלנות</h4><p>סוכן שמפעיל כמה כלים יכול לקחת זמן. שגיאה מ-<span dir="ltr">n8n</span> מוצגת בצ'אט.</p></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="notes">זה הפורמט שהטריגר <span dir="ltr">When chat message received</span> מצפה לו: <span dir="ltr">action</span>, <span dir="ltr">sessionId</span> ו-<span dir="ltr">chatInput</span>. שימו לב שנשלחת רק ההודעה החדשה, לא כל השיחה — בניגוד לפרויקט 1. התשובה יכולה להגיע בשתי צורות, לפי ההגדרה של הטריגר ב-<span dir="ltr">n8n</span>: אובייקט אחד בסוף, או זרם של שורות. השרת יודע לקרוא את שתיהן.</div>
-      </section>
-
-      <section class="slide" id="p3-mem" data-title="זיכרון לפי sessionId" data-section="פרויקט 3 · n8n">
-        <div class="kicker rv" style="--i:0">זיכרון בפרויקט 3</div>
-        <h2 class="title rv" style="--i:1">הדפדפן שולח <span class="grad">מזהה</span> — <span class="grad-c"><span dir="ltr">n8n</span> זוכר</span></h2>
-        <div class="split">
-          <div class="side glass det rv" style="--i:2">
-            <div class="side-h"><div class="ic c"><svg class="i"><use href="#i-globe"/></svg></div><h3>בדפדפן</h3><span class="to" dir="ltr">chat.js</span></div>
-            <div class="si"><svg class="i"><use href="#i-key"/></svg>מזהה אקראי: <span class="code-inline">crypto.randomUUID()</span></div>
-            <div class="si"><svg class="i"><use href="#i-history"/></svg>נשמר ב-<span class="code-inline">localStorage</span> בשם <span class="code-inline">n8n-session</span></div>
-            <div class="si"><svg class="i"><use href="#i-send"/></svg>נשלח עם כל הודעה, יחד עם ההודעה החדשה בלבד</div>
-            <div class="si"><svg class="i"><use href="#i-refresh"/></svg><span dir="ltr">New chat</span> = מזהה חדש = שיחה חדשה</div>
-          </div>
-          <div class="side glass judg rv" style="--i:3">
-            <div class="side-h"><div class="ic v"><svg class="i"><use href="#i-branch"/></svg></div><h3>ב-<span dir="ltr">n8n</span></h3><span class="to" dir="ltr">Simple Memory</span></div>
-            <div class="si"><svg class="i"><use href="#i-table"/></svg>שומר הודעות לפי <span class="code-inline">sessionId</span></div>
-            <div class="si"><svg class="i"><use href="#i-hash"/></svg>רק ההודעות האחרונות — לפי <span dir="ltr">Context Window Length</span></div>
-            <div class="si"><svg class="i"><use href="#i-send"/></svg>מצרף אותן לכל קריאה ל-<span dir="ltr">Claude</span></div>
-            <div class="si"><svg class="i"><use href="#i-alert"/></svg>נשמר בזיכרון של השרת — לא לאחסון קבוע</div>
-          </div>
-        </div>
-        <div class="callout glass rv" style="--i:4;margin-top:22px"><div class="ic g"><svg class="i"><use href="#i-spark"/></svg></div><div>ל-<span dir="ltr">Claude</span> זה לא משנה: <b>הוא עדיין מקבל את כל רשימת ההודעות בכל קריאה</b>. רק השומר התחלף — מהדפדפן לשרת.</div></div>
-        <div class="notes">זו ״הדרך הרביעית״ משקף ניהול הזיכרון. ה-<span dir="ltr">API</span> עדיין לא זוכר כלום. <span dir="ltr">n8n</span> עושה את מה שהדפדפן עשה בפרויקט 1: שומר את השיחה ושולח אותה. ההבדל: השיחה נשמרת בשרת, ולכן גם אפליקציה אחרת — טלגרם, וואטסאפ — יכולה להמשיך אותה עם אותו מזהה. <span dir="ltr">Simple Memory</span> שומר רק את ההודעות האחרונות, ולכן שיחה ארוכה ״שוכחת״ את ההתחלה. זה חוסך עלות, וזו גם מגבלה שכדאי להכיר.</div>
-      </section>
-
-      <section class="slide" id="p3-setup" data-title="מחברים, שלב אחר שלב" data-section="פרויקט 3 · n8n">
-        <div class="kicker rv" style="--i:0">מחברים את הצ'אט לסוכן</div>
-        <h2 class="title rv" style="--i:1">מחברים, <span class="grad">שלב אחר שלב</span></h2>
-        <div class="two" style="grid-template-columns:1fr 620px">
-          <div>
-            <div class="istep glass rv" style="--i:2"><span class="num" dir="ltr">1</span><div><h4>הסוכן מהמדריך עובד</h4><p><span dir="ltr">Chat Trigger → AI Agent</span>, עם מודל, זיכרון וכלי. נבדק ב-<span dir="ltr">Open chat</span>.</p></div></div>
-            <div class="istep glass rv" style="--i:3"><span class="num" dir="ltr">2</span><div><h4>פותחים את הצ'אט לגישה מבחוץ</h4><p>בצומת הטריגר: <span dir="ltr">Make Chat Publicly Available</span>. מעתיקים את ה-<span dir="ltr">Chat URL</span>.</p></div></div>
-            <div class="istep glass rv" style="--i:4"><span class="num" dir="ltr">3</span><div><h4>מפעילים את ה-<span dir="ltr">workflow</span></h4><p><span dir="ltr">Active / Publish</span>. בלי זה הכתובת לא עונה.</p></div></div>
-            <div class="istep glass rv" style="--i:5"><span class="num" dir="ltr">4</span><div><h4>מדביקים ב-<span class="code-inline">.env</span></h4><p>בתיקיית <span dir="ltr">my-chat-assitant-n8n</span>. נקרא מחדש בכל הודעה.</p></div></div>
-            <div class="istep glass rv" style="--i:6"><span class="num" dir="ltr">5</span><div><h4>מפעילים ושואלים</h4><p>ובודקים ב-<span dir="ltr">Executions</span> שהריצה הגיעה.</p></div></div>
-          </div>
-          <div>
-            <div class="codecard rv" style="--i:3">
-              <div class="code-h"><svg class="i"><use href="#i-doc"/></svg><span class="code-path">.env</span></div>
-              <pre class="code sm"><span class="ln">n8n_chat_url=https://your-n8n-host/webhook/&lt;id&gt;/chat</span></pre>
-            </div>
-            <div class="codecard rv" style="--i:4;margin-top:14px">
-              <div class="code-h"><svg class="i"><use href="#i-term"/></svg><span class="code-path">terminal</span></div>
-              <pre class="code sm"><span class="ln">python -m venv .venv</span><span class="ln">.venv\Scripts\pip install -r requirements.txt</span><span class="ln">.venv\Scripts\python app.py</span><span class="ln"><span class="c"># open http://127.0.0.1:5000</span></span></pre>
-            </div>
-            <div class="callout glass amber rv" style="--i:6;margin-top:14px"><div class="ic a"><svg class="i"><use href="#i-alert"/></svg></div><div>שגיאה <span dir="ltr">404</span> מ-<span dir="ltr">n8n</span>? בדרך כלל ה-<span dir="ltr">workflow</span> לא מופעל, או שהועתקה כתובת הבדיקה במקום הכתובת הקבועה.</div></div>
-          </div>
-        </div>
-        <div class="notes">חמישה שלבים, ואת רובם כבר עשינו במדריך. הטעות הנפוצה: להעתיק את כתובת הבדיקה, שעובדת רק כשה-<span dir="ltr">Editor</span> פתוח ומאזין. הכתובת הקבועה עובדת רק אחרי שמפעילים את ה-<span dir="ltr">workflow</span>. מכיוון שהאפליקציה קוראת את <span dir="ltr">.env</span> בכל הודעה, אפשר להחליף כתובת בלי להפעיל מחדש.</div>
-      </section>
-
-      <!-- =====================================================================
            CLOSING
            ===================================================================== -->
-      <section class="slide" id="cmp3" data-title="שלושה פרויקטים, השוואה" data-section="סיכום">
+      <section class="slide" id="cmp3" data-title="שני פרויקטים, השוואה" data-section="סיכום">
         <div class="kicker rv" style="--i:0">התמונה המלאה</div>
-        <h2 class="title rv" style="--i:1">שלושה פרויקטים, <span class="grad">שכבה אחרי שכבה</span></h2>
-        <div class="cmp c3 tight rv" style="--i:2">
-          <div class="cmp-row cmp-head"><div class="nt"><h4></h4></div><div class="nt p1"><h4>1 · צ'אט</h4><small>my-chat-assistant</small></div><div class="nt p2"><h4>2 · סוכן שמבקש כלים</h4><small>…-starter</small></div><div class="nt p3"><h4>3 · צ'אט + <span dir="ltr">n8n</span></h4><small>my-chat-assistant-n8n</small></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-robot"/></svg>סוג</div><div class="nt">צ'אט</div><div class="nt"><b>סוכן</b> עם לולאה</div><div class="nt"><b>סוכן</b>, שרץ ב-<span dir="ltr">n8n</span></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-cloud"/></svg>מי קורא ל-<span dir="ltr">Claude</span></div><div class="nt">השרת שלנו</div><div class="nt">השרת שלנו, בלולאה</div><div class="nt"><span dir="ltr">n8n</span></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-history"/></svg>זיכרון</div><div class="nt">הדפדפן שולח הכל</div><div class="nt">הדפדפן שולח הכל</div><div class="nt"><span dir="ltr">Simple Memory</span> לפי <code>sessionId</code></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-wrench"/></svg>כלים</div><div class="nt">אין</div><div class="nt">מתחיל מאפס, גדל לפי בקשות</div><div class="nt">צמתים מוכנים ב-<span dir="ltr">n8n</span></div></div>
-          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-key"/></svg>מפתח</div><div class="nt"><code>.env</code> של האפליקציה</div><div class="nt"><code>.env</code> של האפליקציה</div><div class="nt">ב-<span dir="ltr">n8n</span> (או <span dir="ltr">Gateway credits</span>)</div></div>
+        <h2 class="title rv" style="--i:1">שני פרויקטים, <span class="grad">שכבה אחרי שכבה</span></h2>
+        <div class="cmp c2n tight rv" style="--i:2">
+          <div class="cmp-row cmp-head"><div class="nt"><h4></h4></div><div class="nt p1"><h4>1 · צ'אט</h4><small>my-chat-assistant</small></div><div class="nt p2"><h4>2 · סוכן שמבקש כלים</h4><small>…-starter</small></div></div>
+          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-robot"/></svg>סוג</div><div class="nt">צ'אט</div><div class="nt"><b>סוכן</b> עם לולאה</div></div>
+          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-cloud"/></svg>מי קורא ל-<span dir="ltr">Claude</span></div><div class="nt">השרת שלנו</div><div class="nt">השרת שלנו, בלולאה</div></div>
+          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-history"/></svg>זיכרון</div><div class="nt">הדפדפן שולח הכל</div><div class="nt">הדפדפן שולח הכל</div></div>
+          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-wrench"/></svg>כלים</div><div class="nt">אין</div><div class="nt">מתחיל מאפס, גדל לפי בקשות</div></div>
+          <div class="cmp-row"><div class="crit"><svg class="i"><use href="#i-key"/></svg>מפתח</div><div class="nt"><code>.env</code> של האפליקציה</div><div class="nt"><code>.env</code> של האפליקציה</div></div>
         </div>
-        <div class="notes">כדאי לעבור שורה אחרי שורה. כל פרויקט מוסיף שכבה: הראשון לימד <span dir="ltr">API</span> וזיכרון, השני הוסיף כלים ולולאה, והשלישי העביר את הסוכן לכלי ויזואלי. המושגים לא השתנו — רק מי מממש אותם.</div>
+        <div class="notes">כדאי לעבור שורה אחרי שורה. כל פרויקט מוסיף שכבה: הראשון לימד <span dir="ltr">API</span> וזיכרון, והשני הוסיף כלים ולולאה.</div>
       </section>
 
-      <section class="slide" id="live" data-title="הדגמה חיה — שלושה תרחישים" data-section="הדגמה חיה">
+      <section class="slide" id="live" data-title="הדגמה חיה — שני תרחישים" data-section="הדגמה חיה">
         <div class="kicker rv" style="--i:0;color:#ff6b84">הדגמה חיה</div>
-        <h2 class="title rv" style="--i:1">שלושה תרחישים, <span class="grad">שלושה פרויקטים</span></h2>
-        <div class="agtests">
+        <h2 class="title rv" style="--i:1">שני תרחישים, <span class="grad">שני פרויקטים</span></h2>
+        <div class="agtests" style="grid-template-columns:1fr 1fr">
           <div class="agt glass rv" style="--i:2"><div class="agt-h"><div class="ic c"><svg class="i"><use href="#i-chat"/></svg></div><h4>1 · זיכרון</h4></div>
             <div class="in">״קוראים לי דנה ויש לי מאפייה״ ← ״תציע שם לעוגה״ ← ״איך קוראים לי ומה אני מוכרת?״ ← רענון דף ← שוב.</div>
             <div class="exp"><svg class="i"><use href="#i-check"/></svg>זוכר גם אחרי רענון. אחרי <span dir="ltr">New chat</span> — לא.</div></div>
           <div class="agt glass rv" style="--i:3"><div class="agt-h"><div class="ic"><svg class="i"><use href="#i-wrench"/></svg></div><h4>2 · כלי חסר</h4></div>
             <div class="in">באתר הנהלת החשבונות: פותחים חשבונית ושואלים ״כמה הלקוח הזה עוד חייב לי?״</div>
             <div class="exp"><svg class="i"><use href="#i-check"/></svg>כרטיס ״נדרש כלי חדש״ ← <span dir="ltr">Claude Code</span> ← הפעלה מחדש ← <span dir="ltr">Retry</span> ← תשובה מהמסד.</div></div>
-          <div class="agt glass rv" style="--i:4"><div class="agt-h"><div class="ic g"><svg class="i"><use href="#i-branch"/></svg></div><h4>3 · סוכן ב-<span dir="ltr">n8n</span></h4></div>
-            <div class="in">שואלים בצ'אט של פרויקט 3 ״איזה יום יהיה בעוד 45 יום?״, ופותחים את <span dir="ltr">Executions</span>.</div>
-            <div class="exp"><svg class="i"><use href="#i-check"/></svg>תשובה נכונה, ובריצה רואים שהסוכן קרא לכלי.</div></div>
         </div>
-        <div class="callout glass amber rv" style="--i:5;margin-top:22px"><div class="ic a"><svg class="i"><use href="#i-coin"/></svg></div><div>כל הודעה עולה קרדיט — <b>הודעות קצרות</b>. כדאי לפתוח לפני השיעור את עמוד ה-<span dir="ltr">Billing</span> ואת ה-<span dir="ltr">Executions</span>.</div></div>
-        <div class="notes">סדר מומלץ: פרויקט 1, פרויקט 2, פרויקט 3. בפרויקט 2 מכינים מראש עותק שבו הכלי כבר נבנה (<span dir="ltr">my-chat-assitant-accountie</span>), למקרה שבניית הכלי ב-<span dir="ltr">Claude Code</span> לוקחת יותר מדי זמן. בפרויקט 3 מוודאים לפני השיעור שה-<span dir="ltr">workflow</span> מופעל, ושיש קרדיט.</div>
+        <div class="callout glass amber rv" style="--i:5;margin-top:22px"><div class="ic a"><svg class="i"><use href="#i-coin"/></svg></div><div>כל הודעה עולה קרדיט — <b>הודעות קצרות</b>. כדאי לפתוח לפני השיעור את עמוד ה-<span dir="ltr">Billing</span>.</div></div>
+        <div class="notes">סדר מומלץ: פרויקט 1, ואחריו פרויקט 2. בפרויקט 2 מכינים מראש עותק שבו הכלי כבר נבנה (<span dir="ltr">my-chat-assitant-accountie</span>), למקרה שבניית הכלי ב-<span dir="ltr">Claude Code</span> לוקחת יותר מדי זמן. כדאי גם לוודא לפני השיעור שיש קרדיט.</div>
       </section>
 
-      <section class="slide" id="ex" data-title="תרגיל כיתה: שישה שלבים" data-section="תרגיל כיתה">
+      <section class="slide" id="ex" data-title="תרגיל כיתה: ארבעה שלבים" data-section="תרגיל כיתה">
         <div class="kicker rv" style="--i:0">תרגיל כיתה</div>
         <h2 class="title rv" style="--i:1">מצ'אט לסוכן — <span class="grad">בעצמכם</span></h2>
         <div class="exg rv" style="--i:2">
@@ -6063,21 +5523,16 @@ Suggest a name for a new cake.
 What's my name and what do I sell?</pre></div><small><svg class="i"><use href="#i-spark"/></svg><span>שלוש הודעות, אחת אחרי השנייה. אחר כך <span dir="ltr">Summarize chat</span>, ושוב השאלה השלישית.</span></small></div>
           <div class="exi glass"><div class="exh"><span class="n">3</span><b>מבקשים מהעוזר משהו שאין לו כלי.</b></div><div class="prm"><button class="cp" type="button">העתקה</button><pre>How much does this customer still owe me?</pre></div><small><svg class="i"><use href="#i-spark"/></svg><span>בפרויקט ה-<span dir="ltr">starter</span>, כשחשבונית פתוחה. מחכים לכרטיס ״נדרש כלי חדש״.</span></small></div>
           <div class="exi glass"><div class="exh"><span class="n">4</span><b>נותנים ל-<span dir="ltr">Claude Code</span> לבנות.</b></div><div class="prm"><button class="cp" type="button">העתקה</button><pre>(paste the Development Prompt from the card)</pre></div><small><svg class="i"><use href="#i-spark"/></svg><span>בודקים מה נבנה ושהבדיקות עברו, מפעילים מחדש את <span dir="ltr">app.py</span>, ולוחצים <span dir="ltr">Retry Request</span>.</span></small></div>
-          <div class="exi glass"><div class="exh"><span class="n">5</span><b>בונים סוכן ב-<span dir="ltr">n8n</span>.</b></div><div class="prm"><button class="cp" type="button">העתקה</button><pre>Chat Trigger → AI Agent
-  + Anthropic Chat Model (Gateway credits)
-  + Simple Memory
-  + Date &amp; Time tool</pre></div><small><svg class="i"><use href="#i-spark"/></svg><span>לפי השקף ״בונים סוכן ראשון״. בודקים ב-<span dir="ltr">Open chat</span> ובלשונית <span dir="ltr">Executions</span>.</span></small></div>
-          <div class="exi glass"><div class="exh"><span class="n">6</span><b>מחברים את הצ'אט לסוכן.</b></div><div class="prm"><button class="cp" type="button">העתקה</button><pre>n8n_chat_url=https://your-n8n-host/webhook/&lt;id&gt;/chat</pre></div><small><svg class="i"><use href="#i-spark"/></svg><span>מפעילים את ה-<span dir="ltr">workflow</span>, מדביקים ב-<span dir="ltr">.env</span> של <span dir="ltr">my-chat-assitant-n8n</span>, ומריצים <span dir="ltr">app.py</span>.</span></small></div>
         </div>
-        <div class="notes">שישה שלבים, שניים לכל פרויקט. מי שמתקדם מהר: להוסיף לסוכן ב-<span dir="ltr">n8n</span> כלי של <span dir="ltr">Gmail</span> או <span dir="ltr">Google Sheets</span>, ולבנות <span dir="ltr">Evaluation</span> קטן של חמש שאלות. מי שנתקע בשלב 1: לעבור לפרויקט 3, שלא צריך מפתח <span dir="ltr">API</span> אם משתמשים ב-<span dir="ltr">Gateway credits</span>.</div>
+        <div class="notes">ארבעה שלבים, שניים לכל פרויקט. מי שמתקדם מהר: לבקש מהסוכן דבר נוסף שאין לו כלי, ולחזור על שלבים 3 ו-4.</div>
       </section>
 
       <section class="slide s-q" id="end" data-title="מה לקחנו מהשיעור" data-section="סיכום">
         <div class="q-text">
           <div class="kicker rv" style="--i:0">סיכום</div>
           <h2 class="q-title rv" style="--i:1">סוכן = <span class="grad">מודל + לולאה + כלים</span>.<br>כל השאר — זה הקוד שלנו.</h2>
-          <div class="q-sub glass rv" style="--i:2"><div class="ic g"><svg class="i"><use href="#i-check"/></svg></div><div>ה-<span dir="ltr">API</span> לא זוכר, לא מריץ ולא מגביל. <b>האפליקציה זוכרת, מריצה ומגבילה</b> — בקוד או ב-<span dir="ltr">n8n</span>.</div></div>
-          <div class="q-hint rv" style="--i:3"><svg class="i"><use href="#i-spark"/></svg>השיעור הבא: מחברים את הסוכן לערוצים אמיתיים — מייל, טלגרם, וואטסאפ.</div>
+          <div class="q-sub glass rv" style="--i:2"><div class="ic g"><svg class="i"><use href="#i-check"/></svg></div><div>ה-<span dir="ltr">API</span> לא זוכר, לא מריץ ולא מגביל. <b>האפליקציה זוכרת, מריצה ומגבילה</b>.</div></div>
+          <div class="q-hint rv" style="--i:3"><svg class="i"><use href="#i-spark"/></svg>השיעור הבא: בונים סוכן בכלי ויזואלי, בלי לכתוב את הלולאה.</div>
         </div>
         <div class="q-vis rv" style="--i:2" aria-hidden="true">
           <svg class="qn" viewBox="0 0 560 560">
@@ -6099,10 +5554,10 @@ What's my name and what do I sell?</pre></div><small><svg class="i"><use href="#
           <div class="q-core grad" style="font-size:120px">✓</div>
           <div class="q-node" style="left:280px;top:50px"><svg class="i"><use href="#i-cloud"/></svg><div>Claude API<small>קריאה מרוחקת</small></div></div>
           <div class="q-node" style="left:470px;top:280px"><svg class="i"><use href="#i-history"/></svg><div>זיכרון<small>שולחים הכל</small></div></div>
-          <div class="q-node cd" style="left:280px;top:510px"><svg class="i"><use href="#i-branch"/></svg><div>n8n<small>בלי קוד</small></div></div>
+          <div class="q-node cd" style="left:280px;top:510px"><svg class="i"><use href="#i-db"/></svg><div>RAG<small>ידע מהמסמכים</small></div></div>
           <div class="q-node hm" style="left:90px;top:280px"><svg class="i"><use href="#i-wrench"/></svg><div>כלים<small>הקוד מריץ</small></div></div>
         </div>
-        <div class="notes">שלושה משפטים לקחת הביתה. אחד: סוכן הוא מודל שרץ בלולאה עם כלים. שניים: ה-<span dir="ltr">API</span> לא זוכר — האפליקציה שולחת לו את כל ההקשר בכל פעם. שלוש: המודל רק מבקש. הקוד, או <span dir="ltr">n8n</span>, מריץ, בודק ומגביל. השורה על השיעור הבא היא הצעה — כדאי לעדכן לפי התוכנית בפועל.</div>
+        <div class="notes">שלושה משפטים לקחת הביתה. אחד: סוכן הוא מודל שרץ בלולאה עם כלים. שניים: ה-<span dir="ltr">API</span> לא זוכר — האפליקציה שולחת לו את כל ההקשר בכל פעם. שלוש: המודל רק מבקש. הקוד מריץ, בודק ומגביל.</div>
       </section>
     </div>
 
@@ -6303,7 +5758,7 @@ What's my name and what do I sell?</pre></div><small><svg class="i"><use href="#
   });
 
   /* ---- architecture mini-map on chapter dividers ---- */
-  const AMAP = [['web', 'i-globe', 'דפדפן'], ['srv', 'i-server', 'Flask'], ['api', 'i-cloud', 'Claude API'], ['tools', 'i-wrench', 'כלים'], ['rag', 'i-db', 'מסמכים'], ['n8n', 'i-branch', 'n8n']];
+  const AMAP = [['web', 'i-globe', 'דפדפן'], ['srv', 'i-server', 'Flask'], ['api', 'i-cloud', 'Claude API'], ['tools', 'i-wrench', 'כלים'], ['rag', 'i-db', 'מסמכים']];
   $$('.amap').forEach(m => {
     const hl = (m.dataset.hl || '').split(/\s+/);
     m.innerHTML = '<span class="aml">איפה אנחנו במערכת</span>' + AMAP.map((a, k) =>
