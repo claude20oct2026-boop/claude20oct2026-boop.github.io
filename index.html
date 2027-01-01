@@ -1,154 +1,174 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Cockpit</title>
-<meta name="description" content="Claude Code course: slash commands, skills, tools and connectors.">
+<title>Claude for Business: חמישה סוכני AI</title>
+<meta name="description" content="קורס Claude for Business: חמישה פרקים, ובכל אחד בונים סוכן AI שעובד בשביל העסק">
+<meta name="theme-color" content="#bcd4ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    color-scheme:dark;
-    --bg:#161513; --surface:#1f1e1b; --ink:#ece9e1; --muted:#a09c91; --line:#34322d;
-    --accent:#e8845f; --accent-soft:#3a2219; --ok:#6cc18d; --ok-soft:#1c2e23;
-    --blue:#8db4f0; --blue-soft:#1a2639; --code:#2a2824;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 16px 80px}
-  h1,h2,h3,p{margin:0}
+:root{--ink:#17123d;--bg:#bcd4ff;--display:"Karantina","Arial Narrow",Impact,sans-serif;--text:"Assistant","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 20px/1.5 var(--text);overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px;border-radius:12px}
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:none}
+.gl #stage{display:block}
+main{position:relative}
 
-  header{padding:64px 0 36px;border-bottom:1px solid var(--line)}
-  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent)}
-  header h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:10px 0 14px}
-  .lede{font-size:18px;color:var(--muted);max-width:640px}
+.bar{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;gap:16px;padding:22px clamp(20px,4vw,56px);font-weight:700}
+.bar a{text-decoration:none;padding:4px 0}
+.bar a[href^="#"]{border-bottom:3px solid}
 
-  section{padding:40px 0 4px}
-  h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin-bottom:6px}
-  .intro{color:var(--muted);font-size:17px;margin-bottom:18px}
+.hero{position:relative;overflow:clip;min-height:100vh;min-height:100svh;text-align:center;padding:clamp(76px,11vh,120px) 20px 40px}
+h1{font:700 clamp(76px,min(12.3vw,28vh),290px)/.8 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.hero p{font-size:clamp(19px,1.7vw,26px);font-weight:600;margin:clamp(14px,2.4vh,26px) auto 0;max-width:80ch;text-wrap:balance}
+.more{display:none}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.tags a{display:flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:clamp(15px,1.35vw,20px);background:#fff;border-radius:99px;padding:5px 7px 5px 18px}
+.tags b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff}
+.gl .hero{height:100svh}
+.gl .tags{position:absolute;inset:0 auto auto 0;width:0;height:0;margin:0;opacity:0;direction:ltr}
+.gl .tags a{position:absolute;left:0;top:0;direction:rtl}
+.tags a:hover,.tags a.on,.tags a:focus-visible{background:var(--ink);color:#fff}
+.tags a:hover b,.tags a.on b,.tags a:focus-visible b{background:#fff;color:var(--ink)}
 
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  .card{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;
-    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-    transition:border-color .15s,transform .15s}
-  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .num{flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;border-radius:99px;background:var(--accent);color:#1a0f0a;
-    display:grid;place-items:center;font-weight:800;font-size:15px}
-  .num.alt{background:var(--blue-soft);color:var(--blue);border:1px solid var(--line)}
-  .body{min-width:0}
-  .card h3{font-size:19px;line-height:1.3;margin-bottom:4px}
-  .card p{color:var(--muted);font-size:15px}
-  .tag{display:inline-block;margin-bottom:8px;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;
-    letter-spacing:.03em;background:var(--ok-soft);color:var(--ok)}
-  .tag.info{background:var(--blue-soft);color:var(--blue)}
+.agent{position:relative;background:var(--own)}
+.agent.light{color:#fff}
+.agent>div{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px clamp(20px,6vw,100px)}
+.gl .more{display:block;position:absolute;inset:auto 0 16px;margin:auto;width:max-content;font-weight:700;font-size:17px;text-underline-offset:5px;text-decoration-thickness:2px}
+.gl .agent{height:165vh;background:none;pointer-events:none;scroll-snap-align:start}
+html.gl{scroll-snap-type:y proximity}
+.gl .agent>div{position:fixed;top:0;right:0;height:100vh;height:100svh;min-height:0;width:50%;visibility:hidden}
+.gl .agent a{pointer-events:auto}
+.pager{display:none}
+.gl .pager{position:fixed;z-index:1;bottom:24px;left:clamp(20px,6vw,100px);display:flex;gap:8px;opacity:0;visibility:hidden;transition:opacity .2s;color:var(--ink);--on:#fff}
+.gl .pager.on{opacity:1;visibility:visible}
+.pager.light{color:#fff;--on:var(--ink)}
+.pager button{font:700 20px/1 var(--text);width:46px;height:46px;border-radius:50%;border:3px solid currentColor;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button:not(:disabled):hover,.pager [aria-current]{background:currentColor}
+.pager button:not(:disabled):hover>*,.pager [aria-current]>*{color:var(--on);stroke:var(--on)}
+.pager svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+h2{font:700 clamp(70px,min(9.6vw,21vh),186px)/.84 var(--display);text-wrap:balance}
+.agent p{font-size:clamp(20px,1.9vw,29px);line-height:1.4;font-weight:600;max-width:25ch;margin:clamp(14px,2.6vh,28px) 0}
+.with{font-size:18px;margin-top:22px}
+.go{display:inline-block;text-decoration:none;font:700 clamp(36px,3.3vw,54px)/1 var(--display);background:var(--ink);color:#fff;border-radius:20px;padding:15px 30px 18px;box-shadow:0 8px 0 rgba(23,18,61,.28);transition:transform .12s,box-shadow .12s}
+.light .go{background:#fff;color:var(--ink);box-shadow:0 8px 0 rgba(255,255,255,.34)}
+.light .closed{background:#ffd02e;box-shadow:none!important;transform:none!important}
+.tags i{font-style:normal;background:#ffd02e;color:var(--ink);border-radius:99px;padding:1px 10px;margin-inline-start:2px}
+.tags .soon{padding-left:7px}
+.go:hover{transform:translateY(3px);box-shadow:0 5px 0 rgba(23,18,61,.28)}
+.light .go:hover{box-shadow:0 5px 0 rgba(255,255,255,.34)}
+.go:active{transform:translateY(8px);box-shadow:none!important}
 
-  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px;font-size:.9em}
-  @media (max-width:480px){.grid{grid-template-columns:1fr}header{padding-top:44px}}
+.basics{position:relative;z-index:3;background:#fff;padding:clamp(70px,12vh,130px) clamp(20px,6vw,100px) 50px;border-radius:56px 56px 0 0}
+.basics h2{font-size:clamp(60px,7.4vw,130px)}
+.basics>p{font-size:22px;margin:14px 0 40px;max-width:46ch}
+.basics ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:70px}
+.basics li a{display:block;text-decoration:none;padding:18px 0;border-bottom:3px solid var(--ink)}
+.basics li b{display:block;font-size:25px;line-height:1.25}
+.basics li a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+footer{margin-top:56px;font-size:17px}
+
+@media (max-aspect-ratio:85/100){
+  .hero{padding-top:84px}
+  h1{font-size:clamp(70px,min(23vw,13vh),170px);white-space:normal;text-wrap:balance}
+  .gl .pager{left:0;right:0;justify-content:center;bottom:16px;gap:7px}
+  .pager button{width:44px;height:44px}
+  .gl .agent>div{width:100%;justify-content:flex-end;padding-bottom:84px}
+  h2{font-size:clamp(56px,min(16.5vw,10.5vh),130px)}
+  .agent p{margin:12px 0 18px;max-width:32ch}
+  .with{margin-top:20px;font-size:16px}
+  .tags a{font-size:13px;padding:3px 4px 3px 8px;gap:5px}
+  .gl .soon span{display:none}
+  .basics{border-radius:36px 36px 0 0}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="bar"><span dir="ltr">Claude for Business</span><a href="#basics">מדריכי הבסיס</a></header>
+<main>
+  <section class="hero">
+    <h1>תכירו את הצוות החדש שלכם</h1>
+    <p>חמישה פרקים, ובכל אחד בונים סוכן AI אחר. לוחצים על סוכן ונכנסים לפרק שלו</p>
+    <nav class="tags" aria-label="חמשת הפרקים">
+      <a href="agent1/site/index.html"><b>1</b>שירות לקוחות</a>
+      <a href="agent2/site/index.html"><b>2</b>צוות סוכנים</a>
+      <a href="agent3/site/index.html"><b>3</b>סוכן עם כלים</a>
+      <a href="agent4/site/index.html"><b>4</b>אוטומציות</a>
+      <!-- after the lesson: href="agent5/site/index.html", and remove class="soon" and the <i> -->
+      <a class="soon" href="#agent5"><b>5</b><span>עוזר בטלפון</span><i>בבנייה</i></a>
+    </nav>
+    <a class="more" href="#agent1">פוגשים אותם אחד אחד</a>
+  </section>
 
-  <header>
-    <div class="eyebrow">Claude Code course</div>
-    <h1>Claude Cockpit</h1>
-    <p class="lede">Hands-on lessons for using Claude Code: commands, skills, tools and connectors. Pick a topic to start.</p>
-  </header>
+  <section class="agent" id="agent1" data-bg="#ffd02e" style="--own:#ffd02e"><div>
+    <h2>עונה ללקוחות במייל</h2>
+    <p>קורא את הפנייה, בודק את ההזמנה ומכין תשובה. אתם רק מאשרים</p>
+    <a class="go" href="agent1/site/index.html">פותחים את פרק 1</a>
+    <span class="with">בונים עם <bdi>Claude Code</bdi>, <bdi>Gmail</bdi> ו-<bdi>Python</bdi></span>
+  </div></section>
 
-  <main>
-    <section id="lesson-one">
-      <h2>Lesson one</h2>
-      <p class="intro">Work through the topics in order, or jump to the one you need.</p>
-      <div class="grid">
+  <section class="agent light" data-bg="#2448e8" style="--own:#2448e8"><div>
+    <h2>עובד בצוות, לא לבד</h2>
+    <p>סוכן אחד קולט את הלקוח, והשני מכין הצעת מחיר. באמצע, אדם מאשר</p>
+    <a class="go" href="agent2/site/index.html">פותחים את פרק 2</a>
+    <span class="with">בונים עם <bdi>Claude Code</bdi>, <bdi>Supabase</bdi> ו-<bdi>Gmail</bdi></span>
+  </div></section>
 
-        <a class="card" href="calude-cockpit/01-slash-commands.html">
-          <span class="num">1</span>
-          <span class="body">
-            <span class="tag info">Teaching guide</span>
-            <h3>Slash commands</h3>
-            <p>The control panel of Claude Code. What each command does, why it matters and how to demo it.</p>
-          </span>
-        </a>
+  <section class="agent" data-bg="#ff9ccb" style="--own:#ff9ccb"><div>
+    <h2>מבקש את הכלי שחסר לו</h2>
+    <p>זוכר את השיחה, מחפש תשובות במסמכים שלכם, ואומר בדיוק מה עוד הוא צריך</p>
+    <a class="go" href="agent3/site/index.html">פותחים את פרק 3</a>
+    <span class="with">בונים עם <bdi>Claude API</bdi> ו-<bdi>Python</bdi></span>
+  </div></section>
 
-        <a class="card" href="calude-cockpit/01-slash-commands-exercise.html">
-          <span class="num alt">Ex</span>
-          <span class="body">
-            <span class="tag">Exercise</span>
-            <h3>Slash commands in VS Code</h3>
-            <p>Ten short steps, about 30 minutes, on real practice files.</p>
-          </span>
-        </a>
+  <section class="agent" data-bg="#b9f04f" style="--own:#b9f04f"><div>
+    <h2>מריץ את העבודה מעצמו</h2>
+    <p>טפסים, מיילים ולידים זזים לבד ממקום למקום, בלי לכתוב קוד</p>
+    <a class="go" href="agent4/site/index.html">פותחים את פרק 4</a>
+    <span class="with">בונים עם <bdi>n8n</bdi>, <bdi>Claude</bdi> ו-<bdi>monday.com</bdi></span>
+  </div></section>
 
-        <a class="card" href="calude-cockpit/02-skill-discovery.html">
-          <span class="num">2</span>
-          <span class="body">
-            <span class="tag info">Guide</span>
-            <h3>Skill discovery</h3>
-            <p>Give Claude new superpowers. Where to find skills, how to install them and how to stay safe.</p>
-          </span>
-        </a>
+  <section class="agent light" id="agent5" data-bg="#3a1a9c" style="--own:#3a1a9c"><div>
+    <h2>עונה ישר לטלפון</h2>
+    <p>הלקוח כותב ב-<bdi>WhatsApp</bdi>, העוזר עונה, והליד כבר מחכה בלוח המכירות</p>
+    <!-- after the lesson: <a class="go" href="agent5/site/index.html">פותחים את פרק 5</a> -->
+    <span class="go closed">פרק 5 בבנייה</span>
+    <span class="with">בונים עם <bdi>n8n</bdi>, <bdi>Telegram</bdi> ו-<bdi>WhatsApp</bdi></span>
+  </div></section>
 
-        <a class="card" href="calude-cockpit/03-tools.html">
-          <span class="num">3</span>
-          <span class="body">
-            <span class="tag info">Guide</span>
-            <h3>Tools</h3>
-            <p>Skills teach Claude how to do a job. Tools let Claude act: browse, search, publish and build.</p>
-          </span>
-        </a>
-
-        <a class="card" href="calude-cockpit/03-05-tools-custom.html">
-          <span class="num">3.5</span>
-          <span class="body">
-            <span class="tag">Build it</span>
-            <h3>Build your own tool</h3>
-            <p>Turn your own business rules into a tool Claude can use, in Python, in about 30 minutes.</p>
-          </span>
-        </a>
-
-        <a class="card" href="calude-cockpit/04-connectors.html">
-          <span class="num">4</span>
-          <span class="body">
-            <span class="tag info">Guide</span>
-            <h3>Connectors</h3>
-            <p>Plug Claude into Gmail, Drive, Notion, Canva and more. Connect once, use everywhere.</p>
-          </span>
-        </a>
-
-      </div>
-    </section>
-
-    <section id="samples">
-      <h2>Sample files</h2>
-      <p class="intro">Practice material used by the lessons above.</p>
-      <div class="grid">
-
-        <a class="card" href="calude-cockpit/03-tool-files/sales-chart.html">
-          <span class="num alt">A</span>
-          <span class="body">
-            <span class="tag info">Sample</span>
-            <h3>Greenleaf sales chart</h3>
-            <p>An example chart page built from <code>sales.csv</code>.</p>
-          </span>
-        </a>
-
-        <a class="card" href="calude-cockpit/03-tool-files/site/index.html">
-          <span class="num alt">B</span>
-          <span class="body">
-            <span class="tag info">Sample</span>
-            <h3>Greenleaf Office Supplies</h3>
-            <p>The fictional shop website that the publishing exercise puts online.</p>
-          </span>
-        </a>
-
-      </div>
-    </section>
-  </main>
-
-  <footer>Greenleaf is a fictional company, made for the Claude Code course.</footer>
-</div>
+  <section class="basics" id="basics">
+    <h2>מדריכי הבסיס</h2>
+    <p>חדשים ב-<bdi>Claude Code</bdi>? כאן מתחילים, לפי הסדר</p>
+    <ul>
+      <li><a href="calude-cockpit/01-slash-commands.html"><b>פקודות סלאש</b>לוח הבקרה של <bdi>Claude Code</bdi></a></li>
+      <li><a href="calude-cockpit/01-slash-commands-exercise.html"><b>תרגיל: פקודות סלאש ב-<bdi>VS Code</bdi></b>עשרה צעדים קצרים, כחצי שעה</a></li>
+      <li><a href="calude-cockpit/02-skill-discovery.html"><b>מוצאים <bdi>Skills</bdi></b>איפה מחפשים, איך מתקינים ואיך נשארים בטוחים</a></li>
+      <li><a href="calude-cockpit/03-tools.html"><b>כלים</b>נותנים ל-<bdi>Claude</bdi> לגלוש, לחפש, לפרסם ולבנות</a></li>
+      <li><a href="calude-cockpit/03-05-tools-custom.html"><b>בונים כלי משלכם</b>הכללים של העסק הופכים לכלי, בכחצי שעה</a></li>
+      <li><a href="calude-cockpit/04-connectors.html"><b>חיבורים</b>מחברים את <bdi>Gmail</bdi>, <bdi>Drive</bdi>, <bdi>Notion</bdi> ו-<bdi>Canva</bdi></a></li>
+      <li><a href="calude-cockpit/03-tool-files/sales-chart.html"><b>דוגמה: גרף מכירות</b>דף שנבנה מקובץ מכירות אחד</a></li>
+      <li><a href="calude-cockpit/03-tool-files/site/index.html"><b>דוגמה: אתר של חנות</b>האתר שמעלים לאוויר בתרגיל הפרסום</a></li>
+    </ul>
+    <footer>החנות <bdi>Greenleaf</bdi> בדוגמאות היא חברה בדויה, שנוצרה בשביל הקורס</footer>
+  </section>
+</main>
+<nav class="pager" aria-label="מעבר בין הסוכנים">
+  <button aria-label="הסוכן הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-go aria-label="סוכן 1"><span>1</span></button><button data-go aria-label="סוכן 2"><span>2</span></button><button data-go aria-label="סוכן 3"><span>3</span></button><button data-go aria-label="סוכן 4"><span>4</span></button><button data-go aria-label="סוכן 5"><span>5</span></button>
+  <button aria-label="הסוכן הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+</nav>
+<script src="landing/landing.js" defer></script>
 </body>
 </html>

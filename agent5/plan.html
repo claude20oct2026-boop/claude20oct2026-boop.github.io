@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last three lessons</title>
+<style>
+:root{--bg:#0f1326;--card:#1b2140;--line:#343d68;--text:#eef0fa;--muted:#b3bad3;--accent:#e58a68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:36px 24px 60px}
+h1{font-size:36px;line-height:1.2;margin:0 0 20px}
+h2{font-size:28px;line-height:1.25;margin:0 0 16px}
+h3{font-size:21px;line-height:1.3;margin:0 0 6px}
+p{margin:0;color:var(--muted)}
+.lesson{padding:28px 0;border-top:1px solid var(--line)}
+.demos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.lead{margin:-8px 0 16px}
+.fit{font-size:16px;color:var(--accent)}
+.fit select{margin-top:8px}
+.sub{margin:28px 0 6px}
+.star{color:var(--accent)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td:first-child{width:27%;min-width:190px;font-weight:600}
+#lessons td:nth-child(n+3),#lessons th:nth-child(n+3){white-space:nowrap;width:1%}
+li{margin-bottom:8px;max-width:80ch}
+select,button,textarea{font:inherit;color:var(--text);background:#262f56;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+select{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{width:100%;min-height:130px;padding:12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+@media(max-width:1000px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.demos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>The last three lessons</h1>
+<div id="lessons"></div>
+<div class="lesson">
+<h2>To decide</h2>
+<ol>
+<li><b>Can students install Remotion at home before lesson 9?</b> The 90 minutes for the video assume that it is already installed.</li>
+<li><b>Will you pay for a phone number for the AI call?</b> The free Twilio account calls only numbers that you verified first. Two volunteers are enough for a free demo.</li>
+<li><b>What comes out of lesson 8?</b> The cloud part (45 minutes) makes it about 45 minutes too long. Suggestion: join "Hack the assistant" with "Can you fool the assistant?", and drop "Your assistant writes first", because Claude Duet shows the same idea in lesson 10.</li>
+<li><b>What comes out of lesson 10?</b> Claude Duet (30 minutes) and computer use (20 minutes) make it about 50 minutes too long. Suggestion: drop "The class invents an app", because students already see Claude build a site in the cloud chapter of agent5, and shorten "Battle of the ads" to 15 minutes.</li>
+<li><b>Gemini or Seedance?</b> Try Gemini first. It needs a paid Google plan, and only you need it for the demo.</li>
+<li><b>Is the HR part short enough?</b> The released syllabus promises it, so 15 minutes of interview practice stay.</li>
+<li><b>Who does each demo?</b> The plan assumes that you show and the students watch, except for the video.</li>
+</ol>
+</div>
+<div class="lesson">
+<h2>To check before class</h2>
+<ul>
+<li><b>Start now: Facebook and Instagram.</b> Connect a business page and upload one test. Answering comments is not in the plan, because Instagram needs Meta's approval before comments reach n8n. If you get it in time, bring it back.</li>
+<li><b>Start now: TikTok.</b> Without TikTok's approval, videos can go only to your own test account, or as a draft.</li>
+<li><b>YouTube and LinkedIn:</b> connect your own accounts and upload one private test.</li>
+<li><b>WhatsApp:</b> uses the Twilio Sandbox, a test number. Each student joins with a code, and must join again after three days. Check if the free account is enough.</li>
+<li><b>AI phone call:</b> uses ElevenLabs and Twilio. Test a call in Hebrew before you promise it. Call only students who agreed, and say at the start that it is an AI.</li>
+<li><b>Claude Duet:</b> works in Israel with a paid Claude plan, at no extra cost. It runs on iPhone, Android, Mac and at claude.ai/duet. On Windows, use the website. Set it up a few days before class, so it has a real morning summary to show. Check how it writes in Hebrew, and use a test mailbox so no private emails appear on the screen.</li>
+<li><b>Claude uses your computer:</b> works in the Claude desktop app on Windows and Mac, with a Pro, Max or Ultra plan. Turn on Enable computer use in Settings, under Capabilities. Use a normal program such as Excel, because in a browser it can only look, not click. It works on your real computer and takes pictures of the screen, so close email, bank and customer files first. To stop it, press Stop, or Esc.</li>
+<li><b>Video:</b> uses Claude Code and Remotion. Make one short video from start to finish, and time it. Canva can show the pictures first.</li>
+<li><b>Gemini and Seedance:</b> check that both open in Israel, and what they cost. Their clips are short, so they are scenes inside the video and not the whole video.</li>
+<li><b>Drawing on your video:</b> uses the same Claude Code and Remotion. Film 15 seconds, and check that the Hebrew captions are correct and the drawing lands in the right place.</li>
+<li><b>Other languages, if you bring it back:</b> uses ElevenLabs. Hebrew is on its list. Listen to the result before class.</li>
+<li><b>Your assistant writes first:</b> each student must press Start in the bot before it can write to them.</li>
+<li><b>Telegram:</b> change the slides, so the assistant starts from the simple chat and reads the Monday board.</li>
+<li><b>Lead reminders and "Claude builds a workflow":</b> not tried in n8n yet. Test them if you bring them back.</li>
+</ul>
+</div>
+<div class="lesson">
+<h2>What the syllabus still needs</h2>
+<div class="wrap"><table>
+<thead><tr><th>Lesson</th><th>Status</th><th>Still open</th></tr></thead>
+<tbody>
+<tr><td>1 to 6</td><td>Done</td><td>Nothing</td></tr>
+<tr><td>7: API and automation</td><td>Mostly done</td><td>Work with Monday, and a website form that starts a workflow</td></tr>
+<tr><td>8: Live chat assistant</td><td>Partly done</td><td>Telegram, WhatsApp, safety rules and a live test. No project kick-off, as you asked</td></tr>
+<tr><td>9: Management and HR</td><td>Almost all open</td><td>All topics. Security was partly taught in lessons 5 and 6</td></tr>
+<tr><td>10: Marketing</td><td>Partly done</td><td>Social networks, ads and video. Competitor research and a month of posts are done</td></tr>
+<tr><td>11: Presentations</td><td>Last meeting</td><td>6 minutes to pitch, 3 for a live demo, 2 for questions</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">The lessons here are not in the same order as the syllabus. Lesson 9 is video and social networks, and lesson 10 has the ads, the reports and a short HR part.</p>
+</div>
+<div class="lesson">
+<h2>Your notes</h2>
+<textarea id="notes" aria-label="Your notes" placeholder="Write your thoughts here"></textarea>
+<div class="actions"><button id="edit" aria-pressed="false">Move topics</button><button id="copy">Copy my plan</button><button id="reset">Back to the suggested plan</button><span id="msg" role="status"></span></div>
+</div>
+</main>
+<script>
+const L=['Lesson 8: Assistants you can talk to','Lesson 9: Make a video and publish it','Lesson 10: AI runs the company'];
+// id, lesson (0-2, 3 = skipped), minutes title, description
+const T=[
+['monday',0,10,'A quick look at Monday','The board of new customers, ready before class.'],
+['leads',0,10,'Students fill in a form','You send the class a link. Each student who fills it in appears on the Monday board, on the big screen.'],
+['telegram',0,45,'Telegram knows who just signed up','Ask from your phone: "Who is new?" It answers with the students who just filled in the form.'],
+['whatsapp',0,60,'Talk to WhatsApp, and it talks back','Send it a voice message, and it answers with its own voice. It can also look at a photo of a product.'],
+['livetest',0,25,'Can you fool the assistant?','Students try to make it do something wrong, like promise a 90% discount. Then we add rules, and they try again.'],
+['assistant',0,30,'Your assistant writes first','At the minute you choose, every phone in class gets a message: who is new, and what is urgent today.'],
+['cloud',0,45,'Your business in the cloud','Claude builds a website in the cloud, even with the laptop closed. You check it, approve it, and everyone opens it on their phones. With Vercel, then AWS, and DigitalOcean if there is time.'],
+['security',0,20,'Hack the assistant','Hide an instruction in an email and see if the assistant falls for it.'],
+['video',1,90,'Your own promotional video','Claude writes the script, we see it as pictures, and then Claude makes the finished video.'],
+['film',1,35,'Film yourself, and Claude draws on the video','You talk to the camera and point up. Claude adds captions as you speak, and a drawing appears where you pointed.'],
+['clip',1,20,'A scene that was never filmed','Describe a scene in one sentence, and Gemini or Seedance makes it look real. It goes into your video.'],
+['oneclick',1,45,'One click, every network','The finished video goes to YouTube, Facebook, Instagram, TikTok and LinkedIn. Claude writes a different text for each.'],
+['dub',3,20,'Your video speaks other languages','The same video, with the voice in English, Arabic or Spanish.'],
+['skill',3,10,'Brand skill','Save the brand voice once, so every text sounds the same.'],
+['posts',1,10,'A month of posts','One idea becomes a calendar for the whole month.'],
+['call',2,50,'The phone rings, and it is AI','A student fills in the form, and an AI voice calls them to talk about what they asked for.'],
+['facebook',3,35,'The class comments, Claude answers','Students comment on a post from their phones. Claude suggests replies on the big screen, and you approve them.'],
+['duet',2,30,'Claude Duet writes to you first','Claude sends you a morning summary, finds what you promised people and forgot, and prepares the replies. You approve from your phone.'],
+['computer',2,20,'Hands off: Claude uses your computer','Nobody touches the keyboard. Claude opens a program, moves the mouse and types, and fills in a list of customers by itself.'],
+['ads',2,35,'Battle of the ads','Two teams, the same product. Each team makes an ad with Claude, and the class votes.'],
+['app',2,30,'The class invents an app','Students vote on an idea for a business app. Claude builds it in front of them, and they open it on their phones.'],
+['reports',2,30,'From a messy Excel to a live dashboard','Drop in a messy sales file. Claude builds a dashboard, and students ask it questions.'],
+['pr',2,10,'PR: a press release','Claude writes it, and students hunt for invented facts.'],
+['hiring',2,10,'Practise a job interview','Claude plays the candidate, so you can test your questions. Then it plans the first week at work.'],
+['projects',2,5,'Claude Projects','One place for everything Claude should know about your company.'],
+['prep',2,30,'Final project and presentation','Students finish their project, and prepare the story, the live demo and a backup plan.'],
+['meeting',3,20,'"I have a meeting in 10 minutes"','Claude collects the emails, documents and open tasks about the customer.'],
+['results',3,5,'Which ad won?','Claude reads the results of two ads and says where to spend.'],
+['quality',3,10,'Check before publishing','Find invented numbers and misleading claims.'],
+['form',3,20,'Website form','A form on your own website sends new customers to Monday.'],
+['docs',3,35,'Answers from documents','Claude looks in your document before it answers.'],
+['smart',3,20,'Smart agent','Chooses where to look: a document or a table.'],
+['remind',3,35,'Lead reminders','A message when a customer has waited too long.'],
+['builds',3,15,'Claude builds a workflow','Ask in plain words, then check what it built.'],
+['accounting',3,20,'Accounting: who owes you money?','Drop in invoices and expenses. Claude shows the profit and who has not paid, and drafts payment reminders for you to approve.'],
+['tasks',3,15,'Tasks and deadlines','Claude reads the Monday board, says what is late and who is responsible, and suggests what to do first.'],
+['recruit',3,15,'Hiring and the first weeks at work','A job ad, a way to follow the candidates, and training pages for the new employee.'],
+['strategy',3,15,'Marketing plan and brand','Who the customer is, what makes you different, and the main message.'],
+['images',3,20,'Pictures, banners and a brochure','One product becomes a picture for a post, a banner and a brochure.'],
+['copy',3,10,'Marketing email and blog article','Claude writes both from the same idea.'],
+['campaign',3,30,'One full campaign','Each student takes one business from the plan to posts, an ad and a video.'],
+['handoff',3,10,'A person takes over the chat','The assistant passes a hard question to a person, and every chat is saved in a list.'],
+['privacy',3,5,'Customer privacy in Israel','What you may send to customers on WhatsApp, and what you may keep. Not legal advice.']
+];
+const STATUS={monday:'Slides need a change',leads:'Slides ready',telegram:'Slides need a change',form:'Slides ready',docs:'Slides ready',smart:'Slides ready',remind:'Slides not tested',builds:'Slides not tested',cloud:'Slides not tested'};
+const DEMO=['telegram','whatsapp','livetest','assistant','cloud','video','film','clip','oneclick','call','duet','computer','app','reports','ads'];
+// promised in the syllabus and not in any lesson: id -> [syllabus lesson, where it can go without adding much time]
+const MISS={accounting:[9,'Use it in "From a messy Excel to a live dashboard"'],tasks:[9,'Use it in "A quick look at Monday"'],meeting:[9,'Use it in the Claude Duet demo'],recruit:[9,'Add to "Practise a job interview"'],strategy:[10,'Use it before "Battle of the ads"'],skill:[10,'Add to "A month of posts"'],images:[10,'Use it in "Battle of the ads"'],copy:[10,'Add to "A month of posts"'],results:[10,'Use it after "Battle of the ads"'],quality:[10,'Add to "PR: a press release"'],campaign:[10,'Needs its own time, or make it homework'],handoff:[8,'Add to "Can you fool the assistant?"'],privacy:[8,'Add to "Talk to WhatsApp"']};
+const missing=()=>Object.keys(MISS).map(i=>T.find(t=>t[0]===i)).filter(t=>where(t)===3),skipped=()=>inL(3).filter(t=>!MISS[t[0]]);
+const $=i=>document.getElementById(i),KEY='last-three-lessons-2';
+// notes written on the first version of the page are kept
+let S={},edit=false;try{S=JSON.parse(localStorage.getItem(KEY))||{notes:(JSON.parse(localStorage.getItem('last-three-lessons'))||{}).notes}}catch(e){}
+const where=t=>S[t[0]]??t[1],inL=n=>T.filter(t=>where(t)===n);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const sel=t=>edit?`<select data-id="${t[0]}" aria-label="Move: ${t[3].replace(/"/g,'')}">${['Lesson 8','Lesson 9','Lesson 10','Skip'].map((o,i)=>`<option value="${i}"${where(t)===i?' selected':''}>${o}</option>`).join('')}</select>`:'';
+const table=a=>`<div class="wrap"><table><thead><tr><th>Topic</th><th>What happens</th><th>Time</th><th>Ready?</th>${edit?'<th>Move to</th>':''}</tr></thead><tbody>${a.map(t=>`<tr><td>${DEMO.includes(t[0])?'<span class="star" role="img" aria-label="Demo">★</span> ':''}${t[3]}</td><td>${t[4]}</td><td>${t[2]} min</td><td>${STATUS[t[0]]||'To build'}</td>${edit?`<td>${sel(t)}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
+function draw(){
+  const demos=n=>inL(n).filter(t=>DEMO.includes(t[0]));
+  // first only the demos of every lesson, then the full details
+  const m=missing();
+  $('lessons').innerHTML=(m.length?`<section class="lesson"><h2>Missing from the syllabus</h2><p class="lead">The syllabus promises these ${m.length} topics, and no lesson has them yet. Together they are about ${m.reduce((a,t)=>a+t[2],0)} minutes.</p><div class="demos">${m.map(t=>`<div class="demo"><div><h3>${t[3]}</h3><p>${t[4]}</p></div><div class="fit">Syllabus lesson ${MISS[t[0]][0]}, ${t[2]} min<br>${MISS[t[0]][1]}${edit?'<br>'+sel(t):''}</div></div>`).join('')}</div></section>`:'')
+   +L.map((l,n)=>`<section class="lesson"><h2>${l}</h2><div class="demos">${demos(n).map(t=>`<div class="demo"><div><h3>${t[3]}</h3><p>${t[4]}</p></div></div>`).join('')}</div></section>`).join('')
+   +`<section class="lesson"><h2 id="full">The full plan</h2><p>The minutes are estimates. A lesson has room for about 200, plus a break.</p>${L.map((l,n)=>`<h3 class="sub">${l}, ${inL(n).reduce((a,t)=>a+t[2],0)} minutes</h3>${table(inL(n))}`).join('')}<h3 class="sub">Not in the plan</h3>${table(skipped())}</section>`;
+}
+document.addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;S[id]=+e.target.value;save();draw();document.querySelector(`[data-id="${id}"]`).focus({preventScroll:true})});
+$('edit').onclick=()=>{edit=!edit;$('edit').textContent=edit?'Finish moving':'Move topics';$('edit').setAttribute('aria-pressed',edit);draw();$(edit?'full':'edit').scrollIntoView()};
+$('notes').value=S.notes||'';$('notes').oninput=e=>{S.notes=e.target.value;save()};
+$('reset').onclick=()=>{S={notes:S.notes};save();draw();$('msg').textContent='Suggested plan is back. Your notes are kept.'};
+$('copy').onclick=async()=>{
+  const txt=L.map((l,n)=>l+'\n'+inL(n).map(t=>'- '+t[3]).join('\n')).join('\n\n')+'\n\nMissing from the syllabus\n'+missing().map(t=>'- '+t[3]).join('\n')+'\n\nNot in the plan\n'+skipped().map(t=>'- '+t[3]).join('\n')+(S.notes?'\n\nNotes\n'+S.notes:'');
+  try{await navigator.clipboard.writeText(txt);$('msg').textContent='Copied. Paste it to Claude.'}catch(e){$('msg').textContent='Copy did not work in this browser.'}
+};
+draw();
+</script>
+</body>
+</html>
