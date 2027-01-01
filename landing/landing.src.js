@@ -158,7 +158,10 @@ function start() {
   });
 
   // ---------- layout
-  let W = 1, H = 1, tall = false, heroD = 10, focusD = 10, tops = [];
+  const front = document.querySelector('.front'), rect = q => (typeof q === 'string' ? document.querySelector(q) : q).getBoundingClientRect();
+  let W = 1, H = 1, tall = false, team = { d: 10, x: 0, y: 0 }, solo = team, tops = [], widths = [];
+  // place the characters inside a free area of the screen (in pixels), so they never cover the text
+  const fit = (top, bottom, cx, width, unitsW, unitsH, low) => { const px = Math.max(8, Math.min((bottom - top) / unitsH, width / unitsW)); return { d: H / (2 * half * px), x: (W / 2 - cx) / px, y: low + (bottom - Math.max(0, (bottom - top - px * unitsH) * .35) - H / 2) / px }; };
   const half = Math.tan(THREE.MathUtils.degToRad(12));
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; tall = W / H < .85;
@@ -166,8 +169,11 @@ function start() {
     camera.aspect = W / H; camera.updateProjectionMatrix();
     const spots = tall ? [[1.95, .7], [1.08, -1.9], [0, .9], [-1.08, -1.9], [-1.95, .7]] : [[4.5, .2], [2.25, -.35], [0, .25], [-2.25, -.35], [-4.5, .2]];
     agents.forEach((a, i) => a.home.set(spots[i][0], 0, spots[i][1]));
-    heroD = Math.max((tall ? 6.5 : 12.3) / (2 * half * camera.aspect), (tall ? 9.4 : 6.1) / (2 * half));
-    focusD = Math.max((tall ? 5.2 : 8.6) / (2 * half * camera.aspect), (tall ? 7.9 : 5.3) / (2 * half));
+    widths = tags.map(t => t.offsetWidth);
+    const more = rect('.more'), label = tags[0].offsetHeight, floorY = more.height ? more.top - 10 : front.offsetHeight - 10, text = rect('.hero p').bottom;
+    team = tall ? fit(text + label + 16, floorY - label - 10, W / 2, W, 6.5, 4.15, -.4) : fit(text + 8, floorY - label - 22, W / 2, W, 12.3, 3.25, -.1);
+    const line = Math.min(...panels.map(p => rect(p.firstElementChild).top)), nav = front.offsetHeight - 84;
+    solo = tall ? fit(10, line - 20, W / 2, W, 5.1, 4.25, -.1) : fit(16, nav - 6, W * .27, W * .5, 5.1, 4.35, -.1);
     tops = sections.map(s => [s.offsetTop, s.offsetTop + s.offsetHeight - H]);
     dirty = true;
   }
@@ -183,6 +189,15 @@ function start() {
   const pick = () => { ray.setFromCamera(mouse, camera); const h = ray.intersectObjects(agents.filter(a => a.v > .6).map(a => a.hit))[0]; return h ? h.object.userData.i : -1; };
   const aim = e => { mouse.set(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2); };
   const free = e => !e.target.closest('a,button,.basics');
+  // keep the labels of one row next to each other, never on top of each other, and inside the screen
+  const spots = [], placeTags = () => {
+    for (const row of tall ? [[4, 2, 0], [3, 1]] : [[4, 3, 2, 1, 0]]) {
+      const w = row.map(i => widths[i]), gap = Math.max(2, Math.min(8, (W - 8 - w.reduce((a, b) => a + b, 0)) / (row.length - 1)));
+      let edge = 4; row.forEach((i, k) => { spots[i].x = Math.max(spots[i].x, edge + w[k] / 2); edge = spots[i].x + w[k] / 2 + gap; });
+      edge = W - 4; for (let k = row.length - 1; k >= 0; k--) { const q = spots[row[k]]; q.x = Math.min(q.x, edge - w[k] / 2); edge = q.x - w[k] / 2 - gap; }
+    }
+    tags.forEach((t, i) => { const q = spots[i]; t.style.transform = `translate(-50%,${q.up ? '-100%' : '0'}) translate(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px)`; });
+  };
   const wake = i => { if (i !== over) { over = i; if (i >= 0 && !still) agents[i].v0 = 4.6; tags.forEach((t, k) => t.classList.toggle('on', k === i)); } };
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; aim(e); pointerIn = free(e); dirty = true; });
   addEventListener('click', e => { if (!free(e) || getSelection().toString()) return; aim(e); const i = pick(); if (i >= 0) location.href = tags[i].href; });
@@ -216,8 +231,8 @@ function start() {
     root.style.setProperty('--bg', k ? `color-mix(in oklab, ${shades[n + 1]} ${(k * 100).toFixed(1)}%, ${shades[n]})` : shades[n]);
 
     const hero = 1 - smooth(s, .12, .62), f = smooth(s, .1, .9);
-    const d = mix(heroD, focusD, f), vw = 2 * half * d * camera.aspect, vh = 2 * half * d;
-    target.set(mix(0, tall ? 0 : vw * .22, f), mix(tall ? vh * .27 : vh * .315, tall ? -vh * .05 : vh * .31, f), 0);
+    const d = mix(team.d, solo.d, f), vw = 2 * half * d * camera.aspect;
+    target.set(mix(team.x, solo.x, f), mix(team.y, solo.y, f), 0);
     camera.position.set(target.x + (still ? 0 : mouse.x * .35), target.y + d * mix(tall ? .3 : .13, .16, f), d); camera.lookAt(target);
     if (pointerIn && !tags.some(x => x.matches(':hover,:focus-visible'))) wake(pick());
     document.body.style.cursor = over >= 0 && pointerIn ? 'pointer' : '';
@@ -228,7 +243,7 @@ function start() {
       const slide = home || (i === 0 && s < 1) ? 0 : away * vw * 1.02;
       a.v = i === 0 ? (s < 1.98 ? 1 : 0) : home ? hero : near && s > .98 ? 1 : 0;
       const size = mix(1, 1.28, toMid) * mix(.02, 1, a.v);
-      a.g.visible = a.v > .01; if (!a.g.visible) return;
+      a.g.visible = a.v > .06; if (!a.g.visible) return;
       a.g.position.set(mix(a.home.x, 0, toMid) + slide, (a.v - 1) * 1.1, mix(a.home.z, 0, toMid)); a.g.scale.setScalar(size);
       // drop in once, then only jump when someone points at it
       if (a.y > 0 || a.v0) { a.v0 = (a.v0 || 0) - 17 * dt; a.y += a.v0 * dt; if (a.y <= 0) { a.land = Math.min(1, -a.v0 / 9); a.y = 0; a.v0 = a.v0 < -5.5 ? -a.v0 * .3 : 0; } }
@@ -245,15 +260,17 @@ function start() {
       const lid = a.blink < 0 ? Math.max(.08, Math.abs(a.blink + .08) / .08) : 1;
       a.eyes.forEach(({ e, look, k }) => { e.scale.y = lid; look.position.set(a.gaze.x * .075 * k, a.gaze.y * .07 * k, 0); });
       a.tick(t + i * 1.7 + (still ? 1.2 : 0));
-      if (hero > .02) { const up = tall && i % 2; v3.set(a.home.x, up ? 3.05 : 0, a.home.z + (up ? 0 : .55)).project(camera); tags[i].style.transform = `translate(-50%,${up ? '-100%' : '0'}) translate(${((v3.x + 1) / 2 * W).toFixed(1)}px,${((1 - v3.y) / 2 * H + (up ? 0 : 12)).toFixed(1)}px)`; }
+      if (hero > .02) { const up = tall && i % 2; v3.set(a.home.x, up ? 3.05 : 0, a.home.z + (up ? 0 : .55)).project(camera); spots[i] = { x: (v3.x + 1) / 2 * W, y: (1 - v3.y) / 2 * H + (up ? 0 : 12), up }; }
     });
-    panels.forEach((p, i) => { const away = s - i - 1, o = 1 - smooth(Math.abs(away), .18, .6); p.style.transform = `translateX(${(away * W * .8).toFixed(1)}px)`; p.style.opacity = o; p.style.visibility = o > .04 ? 'visible' : 'hidden'; });
+    panels.forEach((p, i) => { const away = s - i - 1, o = 1 - smooth(Math.abs(away), .06, tall ? .4 : .27); p.style.transform = `translateX(${(away * W).toFixed(1)}px)`; p.style.opacity = o; p.style.visibility = o > .04 ? 'visible' : 'hidden'; });
     const now5 = Math.round(s); pager.classList.toggle('on', s > .5); pager.classList.toggle('light', now5 > 0 && sections[now5 - 1].classList.contains('light'));
     dots.forEach((b, i) => b.toggleAttribute('aria-current', i + 1 === now5)); pager.lastElementChild.disabled = now5 === 5;
-    const tagsOn = hero * (still ? 1 : smooth(t, 1.3, 1.9)); tags[0].parentNode.style.opacity = tagsOn; tags[0].parentNode.style.visibility = tagsOn > .05 ? 'visible' : 'hidden';
+    const shown = 1 - smooth(s, .06, .4); front.style.opacity = shown; front.style.visibility = shown > .04 ? 'visible' : 'hidden';
+    if (hero > .02) placeTags();
+    const tagsOn = shown * (still ? 1 : smooth(t, 1.3, 1.9)); tags[0].parentNode.style.opacity = tagsOn; tags[0].parentNode.style.visibility = tagsOn > .05 ? '' : 'hidden';
     renderer.render(scene, camera);
     root.dataset.ready = '1';
   }
-  new ResizeObserver(resize).observe(canvas); resize(); s = where(); requestAnimationFrame(frame);
+  new ResizeObserver(resize).observe(canvas); document.fonts.ready.then(resize); resize(); s = where(); requestAnimationFrame(frame);
   canvas.addEventListener('webglcontextlost', () => root.classList.remove('gl'));
 }
